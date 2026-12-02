@@ -16,4 +16,4 @@ Ils sont donc arrivés au Temple, où Ursula a pu leur dégoter une petite cellu
 
 Une fois réveillés, relativement tard dans la matinée, Thucydion est parti chercher à manger auprès de quelqu'initiés, Ursula ne s'étant pas encore manifestée. Il a trouvé cela, et en revenant dans la cellule, alors que Ludwig a essayé d'attraper la nourriture sur le plateau rapporté, ses camarades ont pu déjà constater le début de sa mutation. Ils se sont accordés sur le fait qu'ils devaient cacher à tout prix le visage de Ludwig, d'autant plus qu'ils se trouvent dans un repère de nouveaux ennemis si les Sigmarites venaient à découvrir la présence d'un mutant. Ils ont donc enroulé Ludwig dans des bandages et l'ont fait sortir, rejoignant des égouts aussitôt que possible et l'escortant jusqu'en dehors de la ville. Thucydion est ensuite reparti acheter quelques provisions pour le groupe. 
 
-Kaspar, lui, était resté dans le Temple, par peur de se faire retrouver par Otto. 
+Kaspar, lui, était resté dans le Temple, par peur de se faire retrouver par Otto. Mais Ursula est revenue, après avoir corroboré les dires des PJs auprès du Marteau Tordu et de la Guilde des Attrapeurs de Rats. 
