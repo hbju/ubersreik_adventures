@@ -25,3 +25,20 @@ Pour la prochaine session : nous ferons probablement d'abord le combat contre Ei
 Pour les musiques de cette session : certaines suggestions étaient vraiment supers. J'ai énormément apprécié Instruments of Surrender pour le côté mélancholique de la sortie de prison. Bridge of Death et Lipstick to Void ont parfaitement mis en valeur le côté chaotique (au sens Warhammer-esque), tendu et étrange de la chandellerie et du culte de Slaanesh (Lipstick to Void a particulièrement été encensé). Le reste je n'ai pas pu utiliser, bien qu'à la simple écoute aucun des morceaux ne m'ait particulièrement marqué ou semblé aussi bien que les morceaux précédemment évoqués. 
 
 Dernière chose : les joueurs ont demandé s'ils pouvaient tous perdre un point de corruption, puisqu'ils ont aidé à détruire un culte de Slaanesh. Je leur ai dit que j'y réfléchirais. Avis là-dessus ? 
+
+| PJ | Point Blessure | Destin | Résilience | Corruption | Argent |
+| Ludwig | 10/10 | 2 | 0 | 3/6 | 3/- |
+| Silas | 6/13 | 2 | 2 | 9/7 | 0 |
+| Kaspar | 12/15 | 2 (vérifié) | 2 | 7/7 | 9/- |
+| Pieter | 17/28 | 3 | 3 | 7/8 | 0 |
+| Thucydion | 16/23 | 0 | 1 | 7/9 | 1/- |
+
+## Q&A (GM answers, 4 Dec)
+
+1. The table above is correct. Silas took a second Corruption test and passed it (no mutation). Kaspar must have taken two further tests, Thucydion one.
+2. Every Corruption point gained above threshold triggers a new test. By the rules it should be an Endurance test, not Cool; to be discussed with the players at the next session (switch now or keep the table's habit).
+3. The money column is in silver shillings.
+4. Ursula did say that Hannah killed Jannik and that she was at the tower herself.
+5. The PCs told Ursula nearly everything, except the Barracks and the noise under the gaol — they have not made those connections themselves.
+6. Ursula let Kaspar kill the unconscious men: wretched cultists, in her eyes. They were off-duty Watchmen; the Temple will inform the Watch. GM intent: Watch and Temple burn Geldrecht together on Sigmartag to salvage the Watch's reputation; brave watchmen are promoted for solving the case instead of the PCs; Ursula is congratulated in person and may miss the sewer expedition because of it.
+7. Felix's return and what Otto knows of it await play with Pieter's evening at the Tin Spur.

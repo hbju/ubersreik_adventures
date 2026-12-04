@@ -28,12 +28,12 @@ Guide: `campaign_docs/output/Session 22 - Debts Come Due.docx` (generator: `camp
 
 ## To confirm at the table (carried from S21)
 - Did the PCs really denounce Vielfrass to Pfeffer? (Assumed yes.)
-- Did Thucydion tell the others about the noise under the gaol?
+- The noise under the gaol: as of S22 nobody has linked it to the Barracks, and Ursula was not told.
 - Who carries Engel's lead coffer and tongs?
 
 ## Still to record after the timelines meet
 - Eisfange: fought / forfeited / cheated; Pieter's wounds and purse; summons served or not.
-- Confirm current Wounds, the price of the mail (4 or 5 shillings), and whether to grant a Corruption reduction for the raid.
+- Sheets are confirmed in CAMPAIGN_STATE §3 (Silas 9/7, Kaspar 7/7, Thucydion 16/23; 13 shillings in all). Still to rule: the −1 Corruption for the raid, and Endurance instead of Cool for tests above threshold (ask the players).
 - Elsa: did Ludwig and Silas go; did they warn Kaspar; did she see Ludwig's face.
 - Pfennig and the second ledger: found, copied, used?
 - Pious Cup: Hannah's fate, Ingrid's choice, Thucydion alive, bounty and Giordano paid.
@@ -45,7 +45,7 @@ Guide: `campaign_docs/output/Session 22 - Debts Come Due.docx` (generator: `camp
 - Goal of the crawl: find where the bomb is and stop the detonation.
 - Roster: Wahlund, Anders, Rickard, Melina (Mårten out); Gunnar if told the hour (guest-NPC candidate); the Bastards of the Reik only if Giordano got his 20 GC. Giordano's Skaven lore opens that session if paid. Ursula confirmed after checking with the Crooked Hammer and Rat Catchers’ Guild.
 - Engel's kit in play: lead talismans (Thucydion, Kaspar, Ludwig — Kaspar's is taken off him at the Stiegler house with his armour; decide whether he gets it back), grey-mist vial (Thucydion), lead coffer and tongs.
-- Still open for the finale: Pfeffer's reaction on the 18th; Rudi at breaking point; Otto's promise to take Johanna to the review; Ingrid in the crowd if she stayed with Ricker. Sigmartag option: Geldrecht publicly burned, with Vielfrass alongside him or hiding below with his remaining cultists. Pfeffer could publicly credit guards and Ursula to demonstrate Temple–Watch cooperation. K&H intend to stay above ground and humiliate Pfeffer after the blast.
+- Still open for the finale: Pfeffer's reaction on the 18th; Rudi at breaking point; Otto's promise to take Johanna to the review; Ingrid in the crowd if she stayed with Ricker. Sigmartag, GM intent: Geldrecht publicly burned by Watch and Temple together (Vielfrass alongside him or hiding below with his remaining cultists — to decide). "Brave watchmen" are promoted for the case in the PCs' place and Ursula is congratulated in person, so she may miss the expedition. Ursula told the four that Hannah killed Jannik and that she was at the tower; Pieter still has to hear it. K&H intend to stay above ground and humiliate Pfeffer after the blast.
 
 ## Epilogue material (after Sigmartag)
 Elsa's account with Ludwig and Silas (and Ludwig's mutation under the Baron's brand); Otto and the ledger; Reikhardt's hearing if summoned; the Herald's last issue; the fallout from the Circle’s exposure; Ursula; the Lowhaven reinforcements and Mercy's bounty; Rolf the mole.
