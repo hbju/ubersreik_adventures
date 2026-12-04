@@ -42,3 +42,5 @@ Dernière chose : les joueurs ont demandé s'ils pouvaient tous perdre un point 
 5. The PCs told Ursula nearly everything, except the Barracks and the noise under the gaol — they have not made those connections themselves.
 6. Ursula let Kaspar kill the unconscious men: wretched cultists, in her eyes. They were off-duty Watchmen; the Temple will inform the Watch. GM intent: Watch and Temple burn Geldrecht together on Sigmartag to salvage the Watch's reputation; brave watchmen are promoted for solving the case instead of the PCs; Ursula is congratulated in person and may miss the sewer expedition because of it.
 7. Felix's return and what Otto knows of it await play with Pieter's evening at the Tin Spur.
+8. Vielfrass has taken to the sewers with his remaining men; the players might stumble upon him during the dungeon crawl.
+9. The −1 Corruption for the raid is granted to Thucydion, Silas, Ludwig and Kaspar only, not Pieter (table above is before this: now Ludwig 2/6, Silas 8/7, Kaspar 6/7, Thucydion 6/9). Endurance vs Cool: to be decided at the next session.

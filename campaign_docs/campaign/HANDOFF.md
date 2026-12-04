@@ -33,7 +33,7 @@ Guide: `campaign_docs/output/Session 22 - Debts Come Due.docx` (generator: `camp
 
 ## Still to record after the timelines meet
 - Eisfange: fought / forfeited / cheated; Pieter's wounds and purse; summons served or not.
-- Sheets are confirmed in CAMPAIGN_STATE §3 (Silas 9/7, Kaspar 7/7, Thucydion 16/23; 13 shillings in all). Still to rule: the −1 Corruption for the raid, and Endurance instead of Cool for tests above threshold (ask the players).
+- Sheets are confirmed in CAMPAIGN_STATE §3 (Silas 8/7, Kaspar 6/7, Thucydion 16/23; 13 shillings in all), including the −1 Corruption granted to the four raiders (not Pieter) — to announce at the table. Still to settle with the players: Endurance instead of Cool for tests above threshold.
 - Elsa: did Ludwig and Silas go; did they warn Kaspar; did she see Ludwig's face.
 - Pfennig and the second ledger: found, copied, used?
 - Pious Cup: Hannah's fate, Ingrid's choice, Thucydion alive, bounty and Giordano paid.
