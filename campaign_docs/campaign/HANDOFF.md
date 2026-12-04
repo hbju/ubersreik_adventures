@@ -1,14 +1,14 @@
-# HANDOFF — Session 22 prepared, not yet played
+# HANDOFF — Session 23
 
-State files are current as of the end of Session 21 (Backertag 16th, c. 19:00, outside the Barracks). **Nothing below is canon until played.**
+Resume Pieter’s Tin Spur bout on the evening of the 16th and play his morning on the 17th. The rest of the party has reached early afternoon. Kaspar holds Johanna’s note on the Great Bridge, Silas accompanies Ludwig outside the city, and Thucydion has gone for provisions. The Pious Cup and the Stiegler house are open branches. Kaspar proposed entering the sewers tonight. Confirm timing with the expedition roster.
 
 Guide: `campaign_docs/output/Session 22 - Debts Come Due.docx` (generator: `campaign_docs/tools/generate_session_22_guide.mjs`). Scope: Backertag 16th 19:00 → Bezahltag 17th late night. May split in two sessions; natural cut at the end of the night of the 16th.
 
-## GM decisions taken in S22 prep
+## Session 22 guide material (prep unless confirmed in the state files)
 - **Purpose**: close the remaining threads before the dungeon crawl. No new side quests, no extra outs. If the PCs leave the city, they leave.
 - **Eisfange**: diminished but lethal (two-thirds Wounds, fresh scar on the left flank from *Saif al-Janub*). Friends may cheat; the bout is in front of the whole city. Purse: **10 GC for a win, 2 GC otherwise**. If Pieter does not fight, **Reikhardt files charges on the 17th**: summons for a hearing in a week.
 - **Silvi**: if Pieter fights, she gives one cold fact and nothing else — **Otto's second ledger and his bookkeeper Kurt Pfennig** (garret above the Gilded Cage). No money, no reconciliation.
-- **Chandlery**: built on *A Heart of Glass* pp. 57–59 (bar, chalk circle, Vielfrass's cabinet, flesh icon, black marble statuette under purple velvet, gold-leaf sheet, Vielfrass's half-finished page about Heske Glazer). Garrison Geldrecht + 4; the Circle returns at 22:30. Slaanesh is never named. Ursula pays at once: the **Pious Cup**, Hannah and Ingrid; she says Hannah killed Jannik and that she was there.
+- **Chandlery resolved**. Four guards and two street thugs killed by Kaspar, Geldrecht in Sigmarite custody. Ursula took the statuette and delivered her information. See campaign state for consequences.
 - **Elsa's price**: Ludwig and Silas must stand among Otto's men at the Stiegler house on the 17th and hold Kaspar. If they hide, nothing happens before Sigmartag; the consequence is for the epilogue. Rolf carries her summons.
 - **Ludwig's face on the 17th**: visible but can be hidden without much trouble (hood, scarf). On the 18th it cannot.
 - **Pious Cup**: Hannah and Ingrid alone during the evening office (17:00–18:00). Ingrid has joined the Zealots and tries to talk Pieter into leaving them alone or helping. **Hannah's head: 20 GC** — exactly Giordano's price for the Bastards of the Reik.
@@ -24,16 +24,16 @@ Guide: `campaign_docs/output/Session 22 - Debts Come Due.docx` (generator: `camp
 - Kurt Pfennig's lodging (garret above the Gilded Cage) and the ledger's hiding place (loose stair-tread).
 - Elsa's meeting place: "the same back room as the branding" — no location named.
 - Hearing date on the summons: Marktag 22nd Sigmarzeit.
-- **Who pays Hannah's bounty** is not stated in the guide ("where the bounty was posted") — fill in at the table.
+- The Watch will pay Hannah’s 20 GC bounty. The PCs doubt they can collect.
 
 ## To confirm at the table (carried from S21)
 - Did the PCs really denounce Vielfrass to Pfeffer? (Assumed yes.)
 - Did Thucydion tell the others about the noise under the gaol?
 - Who carries Engel's lead coffer and tongs?
 
-## To record after S22 (drives the expedition and the finale)
+## Still to record after the timelines meet
 - Eisfange: fought / forfeited / cheated; Pieter's wounds and purse; summons served or not.
-- Chandlery: Geldrecht's fate; Watchmen killed; Corruption gained (Silas's threshold, Pieter); who holds the Circle's ledger and the eye-sealed letter; were the PCs recognised.
+- Confirm current Wounds, the price of the mail (4 or 5 shillings), and whether to grant a Corruption reduction for the raid.
 - Elsa: did Ludwig and Silas go; did they warn Kaspar; did she see Ludwig's face.
 - Pfennig and the second ledger: found, copied, used?
 - Pious Cup: Hannah's fate, Ingrid's choice, Thucydion alive, bounty and Giordano paid.
@@ -43,12 +43,12 @@ Guide: `campaign_docs/output/Session 22 - Debts Come Due.docx` (generator: `camp
 ## Next prep — the expedition (dedicated dungeon-crawl session)
 - VTT app to be adapted for the crawl; needs dev time.
 - Goal of the crawl: find where the bomb is and stop the detonation.
-- Roster: Wahlund, Anders, Rickard, Melina (Mårten out); Gunnar if told the hour (guest-NPC candidate); the Bastards of the Reik only if Giordano got his 20 GC. Giordano's Skaven lore opens that session if paid.
+- Roster: Wahlund, Anders, Rickard, Melina (Mårten out); Gunnar if told the hour (guest-NPC candidate); the Bastards of the Reik only if Giordano got his 20 GC. Giordano's Skaven lore opens that session if paid. Ursula confirmed after checking with the Crooked Hammer and Rat Catchers’ Guild.
 - Engel's kit in play: lead talismans (Thucydion, Kaspar, Ludwig — Kaspar's is taken off him at the Stiegler house with his armour; decide whether he gets it back), grey-mist vial (Thucydion), lead coffer and tongs.
-- Still open for the finale: Pfeffer's reaction on the 18th; Rudi at breaking point; Otto's promise to take Johanna to the review; Ingrid in the crowd if she stayed with Ricker.
+- Still open for the finale: Pfeffer's reaction on the 18th; Rudi at breaking point; Otto's promise to take Johanna to the review; Ingrid in the crowd if she stayed with Ricker. Sigmartag option: Geldrecht publicly burned, with Vielfrass alongside him or hiding below with his remaining cultists. Pfeffer could publicly credit guards and Ursula to demonstrate Temple–Watch cooperation. K&H intend to stay above ground and humiliate Pfeffer after the blast.
 
 ## Epilogue material (after Sigmartag)
-Elsa's account with Ludwig and Silas (and Ludwig's mutation under the Baron's brand); Otto and the ledger; Reikhardt's hearing if summoned; the Herald's last issue; Vielfrass alive for *A Heart of Glass* and Geldrecht's grudge; Ursula; the Lowhaven reinforcements and Mercy's bounty; Rolf the mole.
+Elsa's account with Ludwig and Silas (and Ludwig's mutation under the Baron's brand); Otto and the ledger; Reikhardt's hearing if summoned; the Herald's last issue; the fallout from the Circle’s exposure; Ursula; the Lowhaven reinforcements and Mercy's bounty; Rolf the mole.
 
 ## Dormant threads (still open)
 Günther in Wahlund's custody; Grodni's favour; docker "ghost" bounty (10 GC, Thucydion); Doktor Grat; Oswin's memory of Kaspar's name; the fled Carmello goon; Jacob's Temple inquiry (answered only if the Pious Cup is played); Nacht's eventual summons via Franz; Engel knowing the PCs lied (he says so if they seek him); Friedrich / the Unblinking Eye; the Resistance and "Ryan"; "Dordean"; Ottokar's file on the PCs.
