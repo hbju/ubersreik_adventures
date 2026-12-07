@@ -227,7 +227,7 @@ export const NotesTab: React.FC<NotesTabProps> = ({
             {/* GM Secrets Manager - rendered via prop for app-specific component */}
             {isGM && renderSecretsManager && (
                 <div className="notes-panel secrets-panel">
-                    <h3 className="panel-title">🔒 Knowledge & Secrets</h3>
+                    <h3 className="panel-title">Knowledge & Secrets</h3>
                     {renderSecretsManager({ character, users, onCharacterUpdate })}
                 </div>
             )}
@@ -290,7 +290,7 @@ const PlayerLoreSection: React.FC<{
         <>
             {/* Player's Personal Notes */}
             <div className="notes-panel player-notes-panel">
-                <h3 className="panel-title">📝 My Notes</h3>
+                <h3 className="panel-title">My Notes</h3>
                 <p className="notes-description">
                     Write your own notes, theories, and reminders. Only you and the GM can see this.
                 </p>
@@ -306,7 +306,7 @@ const PlayerLoreSection: React.FC<{
             {/* Discovered Knowledge */}
             {visibleEntries.length > 0 && (
                 <div className="notes-panel discovered-lore-panel">
-                    <h3 className="panel-title">📖 Discovered Lore</h3>
+                    <h3 className="panel-title">Discovered Lore</h3>
                     <div className="knowledge-list">
                         {Object.keys(entriesByTopic).sort().map(topic => (
                             <div key={topic} className="topic-group">

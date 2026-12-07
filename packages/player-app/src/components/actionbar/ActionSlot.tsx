@@ -1,5 +1,5 @@
 import React from 'react';
-import { ActionBarEntry } from '@wfrp/shared';
+import { ActionBarEntry, Icon, IconName, iconForWeapon, iconForSkill, iconForCharacteristic } from '@wfrp/shared';
 import './ActionBar.css';
 
 export interface ActionSlotProps {
@@ -56,23 +56,17 @@ export const ActionSlot: React.FC<ActionSlotProps> = ({
         onExecute(entry);
     };
 
-    const getIcon = (): string => {
-        if (!entry) return '';
-        switch (entry.type) {
+    const getIcon = (): IconName => {
+        switch (entry?.type) {
             case 'weapon':
-                return '⚔️';
+                return iconForWeapon({ id: entry.id });
             case 'skill':
-                return '🎲';
+                return iconForSkill(entry.id);
             case 'characteristic':
-                return '📊';
+                return iconForCharacteristic(entry.id);
             default:
-                return '❓';
+                return 'action.help';
         }
-    };
-
-    const getTruncatedLabel = (label: string, maxLength: number = 4): string => {
-        if (label.length <= maxLength) return label;
-        return label.substring(0, maxLength);
     };
 
     const isEmpty = !entry;
@@ -87,15 +81,9 @@ export const ActionSlot: React.FC<ActionSlotProps> = ({
             onClick={handleClick}
             title={entry ? (isDisabled ? `${entry.label} (Must Equip First)` : entry.label) : 'Empty slot - Drag a skill or weapon here'}
         >
-            <div className="slot-content">
-                {entry && (
-                    <>
-                        <span className="slot-icon">{getIcon()}</span>
-                        <span className="slot-label">{getTruncatedLabel(entry.label)}</span>
-                    </>
-                )}
-            </div>
-            <span className="slot-key">[{displayKey}]</span>
+            {entry && <Icon name={getIcon()} size={44} className="slot-icon" />}
+            <span className="slot-key">{displayKey}</span>
+            {entry && <span className="slot-label">{entry.label}</span>}
         </div>
     );
 };

@@ -8,6 +8,7 @@ import MapControls, { MapFilters } from './MapControls';
 import UserPin from './UserPin';
 import TerritoryLayer from './TerritoryLayer';
 import FactionTerritoryLegend from './FactionTerritoryLegend';
+import { Icon } from '../theme/Icon';
 
 interface ViewState {
     scale: number;
@@ -468,7 +469,8 @@ const MapView: React.FC<MapViewProps> = ({
                     onClick={() => setShowTerritories(prev => !prev)}
                     title={showTerritories ? 'Hide Faction Territories' : 'Show Faction Territories'}
                 >
-                    🏰 {showTerritories ? 'Overlay ✓' : 'Overlay'}
+                    <Icon name="nav.reputation" size={18} framed />
+                    {showTerritories ? 'Overlay ✓' : 'Overlay'}
                 </button>
             )}
 
@@ -515,8 +517,8 @@ const MapView: React.FC<MapViewProps> = ({
                         onClick={handleToggleDiscoveryForAll}
                     >
                         {mapPinStates[contextMenu.locationId]?.playerDiscovered.length === characters.length
-                            ? '🔒 Hide from All'
-                            : '🌟 Reveal to All'}
+                            ? <><Icon name="action.locked" size={16} framed /> Hide from All</>
+                            : <><Icon name="action.reveal" size={16} framed /> Reveal to All</>}
                     </button>
                     <div className={styles.contextMenuDivider} />
                     {characters.filter(character => character.userId != null).map((character) => {
@@ -548,7 +550,7 @@ const MapView: React.FC<MapViewProps> = ({
                         className={styles.contextMenuItem}
                         onClick={handleAddPinClick}
                     >
-                        📌 Add Note
+                        <Icon name="action.write" size={16} framed /> Add Note
                     </button>
                 </div>
             )}
@@ -571,11 +573,11 @@ const MapView: React.FC<MapViewProps> = ({
                             autoFocus
                         />
                         <div className={styles.modalButtons}>
-                            <button className={styles.cancelButton} onClick={handleCancelAddPin}>
+                            <button className={`wow-btn ${styles.cancelButton}`} onClick={handleCancelAddPin}>
                                 Cancel
                             </button>
                             <button
-                                className={styles.confirmButton}
+                                className={`wow-btn ${styles.confirmButton}`}
                                 onClick={handleConfirmAddPin}
                                 disabled={!pinLabelInput.trim()}
                             >

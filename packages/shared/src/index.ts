@@ -85,3 +85,6 @@ export type { UseKeyboardShortcutsOptions, UseKeyboardShortcutsReturn } from './
 export { ShortcutsHelpOverlay } from './components/shortcuts/ShortcutsHelpOverlay';
 export { ShortcutsSettings } from './components/shortcuts/ShortcutsSettings';
 
+// Theme
+export * from './theme/Icon';
+export * from './theme/gameIcons';

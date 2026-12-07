@@ -180,10 +180,10 @@ export const TalentSelectionModal: React.FC<TalentSelectionModalProps> = ({
 
     const getRerollButtonText = () => {
         if (rollCount === 1 && fortunePoints - fortuneSpent > 0) {
-            return `🔄 Reroll (Fortune Point)`;
+            return `Reroll (Fortune Point)`;
         }
 
-        return `🔄 Reroll (Corruption)`;
+        return `Reroll (Corruption)`;
     };
 
     const formatSL = (sl: number): string => {
@@ -227,8 +227,9 @@ export const TalentSelectionModal: React.FC<TalentSelectionModalProps> = ({
             <div className={styles.modalBackdrop}>
                 <div className={`${styles.modalContent} ${rollResult.isCritical ? styles.critical : ''} ${rollResult.isFumble ? styles.fumble : ''}`}>
                     <h2>Test Result: {testName}</h2>
+                    <div className={styles.titleRule} />
 
-                    <div className={styles.resultDisplay}>
+                    <div className={`${styles.resultDisplay} ${rollResult.finalSL >= 0 ? styles.success : styles.failure}`}>
                         <div className={styles.rollInfo}>
                             <span className={styles.rollLabel}>Roll:</span>
                             <span className={styles.rollValue}>{rollResult.roll}</span>
@@ -236,11 +237,13 @@ export const TalentSelectionModal: React.FC<TalentSelectionModalProps> = ({
                             <span className={styles.targetValue}>{rollResult.target}</span>
                         </div>
 
+                        <div className={styles.outcome}>{formatSL(rollResult.finalSL)}</div>
+
                         {rollResult.isCritical && (
-                            <div className={styles.criticalBadge}>⚠️ CRITICAL SUCCESS!</div>
+                            <div className={styles.criticalBadge}>CRITICAL SUCCESS!</div>
                         )}
                         {rollResult.isFumble && (
-                            <div className={styles.fumbleBadge}>💥 FUMBLE!</div>
+                            <div className={styles.fumbleBadge}>FUMBLE!</div>
                         )}
 
                         <div className={styles.slBreakdown}>
@@ -276,11 +279,11 @@ export const TalentSelectionModal: React.FC<TalentSelectionModalProps> = ({
 
                     <div className={styles.buttonGroup}>
                         {canReroll() && (
-                            <button onClick={handleReroll} className={styles.secondaryButton}>
+                            <button onClick={handleReroll} className={`wow-btn ${styles.secondaryButton}`}>
                                 {getRerollButtonText()}
                             </button>
                         )}
-                        <button onClick={handleConfirm} className={styles.primaryButton}>
+                        <button onClick={handleConfirm} className={`wow-btn ${styles.primaryButton}`}>
                             Confirm & Send to GM
                         </button>
                     </div>
@@ -292,7 +295,9 @@ export const TalentSelectionModal: React.FC<TalentSelectionModalProps> = ({
     return (
         <div className={styles.modalBackdrop}>
             <div className={styles.modalContent}>
+                <button type="button" className={`wow-close ${styles.closeButton}`} onClick={onClose} aria-label="Close">×</button>
                 <h2>{testName} Test</h2>
+                <div className={styles.titleRule} />
 
                 <div className={styles.testInfo}>
                     <div className={styles.infoRow}>
@@ -361,10 +366,10 @@ export const TalentSelectionModal: React.FC<TalentSelectionModalProps> = ({
                 )}
 
                 <div className={styles.buttonGroup}>
-                    <button onClick={onClose} className={styles.secondaryButton}>
+                    <button onClick={onClose} className={`wow-btn ${styles.secondaryButton}`}>
                         Cancel
                     </button>
-                    <button onClick={handleRoll} className={styles.primaryButton}>
+                    <button onClick={handleRoll} className={`wow-btn ${styles.primaryButton}`}>
                         Roll d100
                     </button>
                 </div>

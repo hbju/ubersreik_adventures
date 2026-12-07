@@ -1,7 +1,7 @@
 import React, { useCallback } from 'react';
 import { QuestObjective, Location, MapPinState } from '@wfrp/shared';
 import styles from './ObjectiveItem.module.css';
-import { useDebouncedCallback } from '@wfrp/shared';
+import { useDebouncedCallback, Icon } from '@wfrp/shared';
 
 interface ObjectiveItemProps {
     objective: QuestObjective;
@@ -85,7 +85,7 @@ export const ObjectiveItem: React.FC<ObjectiveItemProps> = ({
                 />
 
                 <div className={styles.locationRow}>
-                    <span className={styles.locationIcon}>📍</span>
+                    <span className={styles.locationIcon}><Icon name="nav.map" size={18} /></span>
                     <select
                         className={styles.locationSelect}
                         value={objective.locationId || ''}
@@ -105,7 +105,7 @@ export const ObjectiveItem: React.FC<ObjectiveItemProps> = ({
                             onClick={handleGoToMap}
                             type="button"
                         >
-                            🗺️ Go to Map
+                            Go to Map
                         </button>
                     )}
                 </div>

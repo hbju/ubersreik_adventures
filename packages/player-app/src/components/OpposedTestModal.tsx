@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { 
     rolld100, 
-    calculateSuccessLevel
+    calculateSuccessLevel,
+    Icon
 } from '@wfrp/shared';
 import styles from './OpposedTestModal.module.css';
 
@@ -112,12 +113,12 @@ export const OpposedTestModal: React.FC<OpposedTestModalProps> = ({
     const getRerollButtonText = () => {
         if (rollCount === 1) {
             if (fortunePoints - fortuneSpent > 0) {
-                return `🔄 Reroll (Fortune Point)`;
+                return `Reroll (Fortune Point)`;
             } else {
-                return `🔄 Reroll (Corruption Point)`;
+                return `Reroll (Corruption Point)`;
             }
         }
-        return `🔄 Reroll (Corruption Point)`;
+        return `Reroll (Corruption Point)`;
     };
 
     const getRoleText = () => {
@@ -135,8 +136,9 @@ export const OpposedTestModal: React.FC<OpposedTestModalProps> = ({
         <div className={styles.modalBackdrop} onClick={onClose}>
             <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
                 <div className={styles.header}>
+                    <Icon name={role === 'attacker' ? 'action.attack' : 'action.defend'} size={36} framed />
                     <h2 className={getRoleClass()}>{getRoleText()}</h2>
-                    <button className={styles.closeButton} onClick={onClose}>×</button>
+                    <button className={`wow-close ${styles.closeButton}`} onClick={onClose}>×</button>
                 </div>
 
                 <div className={styles.body}>
@@ -163,10 +165,12 @@ export const OpposedTestModal: React.FC<OpposedTestModalProps> = ({
 
                     <div className={styles.resourceInfo}>
                         <div className={styles.resourceItem}>
+                            <Icon name="stat.fate" size={20} framed />
                             <span className={styles.resourceLabel}>Fortune:</span>
                             <span className={styles.resourceValue}>{fortunePoints - fortuneSpent}</span>
                         </div>
                         <div className={styles.resourceItem}>
+                            <Icon name="stat.corruption" size={20} framed />
                             <span className={styles.resourceLabel}>Corruption:</span>
                             <span className={styles.resourceValue}>{corruptionCurrent + corruptionGained} / {corruptionMax}</span>
                         </div>
@@ -174,10 +178,10 @@ export const OpposedTestModal: React.FC<OpposedTestModalProps> = ({
 
                     {!rolled ? (
                         <button className={styles.rollButton} onClick={handleRoll}>
-                            🎲 Roll d100
+                            <Icon name="action.roll" size={24} framed /> Roll d100
                         </button>
                     ) : (
-                        <div className={styles.resultSection}>
+                        <div className={`${styles.resultSection} ${successLevel! >= 0 ? styles.success : styles.failure}`}>
                             <div className={styles.rollDisplay}>
                                 <span className={styles.rollLabel}>Your Roll:</span>
                                 <span className={styles.rollValue}>{rollResult}</span>

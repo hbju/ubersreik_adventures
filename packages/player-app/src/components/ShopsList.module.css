@@ -1,94 +1,105 @@
+/* List of the shops the party has found: a dark window with one row per shop. */
 .container {
     position: absolute;
-    padding: 20px;
-    max-height: 90vh;
-    overflow-y: auto;
-    background: var(--color-parchment);
     left: 50%;
     transform: translateX(-50%);
+    width: min(560px, 80vw);
+    max-height: calc(100vh - var(--actionbar-space, 96px) - 30px);
+    box-sizing: border-box;
+    padding: 10px 14px 14px;
+    overflow-y: auto;
+    border: 12px solid transparent;
+    border-image: var(--skin-dialog);
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.8));
+    color: var(--c-text);
 }
 
 .title {
-    font-family: var(--font-heading);
-    font-size: 1.8rem;
-    color: var(--color-gold);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-    margin-bottom: 24px;
-    padding-bottom: 12px;
-    border-bottom: 3px double var(--color-gold);
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--c-gold);
+    text-align: center;
+    text-shadow: var(--shadow-text);
 }
 
 .shopsList {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 6px;
 }
 
 .shopCard {
-    background: var(--color-paper, #f5f5dc);
-    border: 2px solid var(--color-leather);
-    padding: 16px;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-align: left;
     width: 100%;
+    min-height: 0;
+    padding: 6px 10px 7px;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-slate);
+    background: none;
+    filter: none;
+    text-align: left;
+    color: var(--c-text);
+    cursor: var(--cursor-pointer);
+    transition: filter 0.12s ease;
 }
 
-.shopCard:hover {
-    border-color: var(--color-gold);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    transform: translateY(-2px);
+.shopCard:hover:not(:disabled),
+.shopCard:active:not(:disabled) {
+    border-image: var(--skin-panel-slate);
+    color: var(--c-text);
+    filter: brightness(1.25) drop-shadow(0 0 5px rgba(255, 196, 60, 0.45));
 }
 
 .shopHeader {
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 12px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
 }
 
 .shopIcon {
-    font-size: 2rem;
+    display: flex;
+    flex: none;
 }
 
 .shopInfo {
     flex: 1;
+    min-width: 0;
 }
 
 .shopName {
     margin: 0;
-    font-family: var(--font-heading);
-    font-size: 1.3rem;
-    color: var(--color-leather-dark);
+    font-family: var(--font-ui);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .shopLocation {
-    font-size: 0.9rem;
-    color: var(--color-ink);
-    opacity: 0.7;
+    font-size: 0.83rem;
+    color: var(--c-text-dim);
 }
 
 .shopMeta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 12px;
-    border-top: 1px solid var(--color-leather);
+    padding-top: 5px;
+    border-top: 1px solid rgba(0, 0, 0, 0.8);
+    box-shadow: inset 0 1px 0 rgba(160, 150, 130, 0.2);
 }
 
 .itemCount {
-    font-size: 0.9rem;
-    color: var(--color-ink);
+    font-size: 0.83rem;
+    color: var(--c-text-dim);
 }
 
 .viewButton {
-    font-family: var(--font-heading);
-    font-size: 0.9rem;
-    color: var(--color-gold);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-size: 0.87rem;
+    color: var(--c-gold);
 }
 
 /* Empty state */
@@ -103,21 +114,24 @@
 }
 
 .emptyIcon {
-    font-size: 4rem;
-    margin-bottom: 20px;
-    opacity: 0.5;
+    display: flex;
+    margin-bottom: 16px;
+    opacity: 0.6;
+    filter: grayscale(0.6);
 }
 
 .emptyState h3 {
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    color: var(--color-leather-dark);
-    margin-bottom: 12px;
+    margin: 0 0 8px;
+    font-family: var(--font-ui);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .emptyState p {
-    font-size: 1rem;
-    color: var(--color-ink);
-    opacity: 0.7;
-    max-width: 300px;
+    max-width: 320px;
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--c-text-dim);
 }

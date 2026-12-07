@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { JournalEntry } from '@wfrp/shared';
+import { JournalEntry, Icon } from '@wfrp/shared';
 import styles from './JournalView.module.css';
 
 interface JournalViewProps {
@@ -17,68 +17,91 @@ export const JournalView: React.FC<JournalViewProps> = ({ journal }) => {
 
   if (journal.length === 0) {
     return (
-      <div className={styles.journalView}>
-        <div className={styles.header}>
-          <h1>📜 Your Journal</h1>
-        </div>
-        <div className={styles.emptyState}>
-          Your journal is empty. The GM will share information with you as you discover it during your adventures.
+      <div className={`${styles.journalView} ${styles.empty}`}>
+        <div className={styles.page}>
+          <div className={styles.header}>
+            <h1>Your Journal</h1>
+          </div>
+          <hr className="wow-flourish" />
+          <div className={styles.emptyState}>
+            Your journal is empty. The GM will share information with you as you discover it during your adventures.
+          </div>
         </div>
       </div>
     );
   }
 
+  const expandedEntry = journal.find((entry) => entry.id === expandedEntryId) ?? null;
+
   return (
     <>
       <div className={styles.journalView}>
-        <div className={styles.header}>
-          <h1>📜 Your Journal</h1>
-          <p style={{ margin: '10px 0 0 0', color: '#aaa', fontSize: '14px' }}>
-            {journal.length} {journal.length === 1 ? 'entry' : 'entries'}
-          </p>
+        {/* Left: the list of entries */}
+        <div className={styles.listPanel}>
+          <div className={styles.header}>
+            <Icon name="nav.journal" size={30} framed />
+            <div>
+              <h1>Your Journal</h1>
+              <p className={styles.entryCount}>
+                {journal.length} {journal.length === 1 ? 'entry' : 'entries'}
+              </p>
+            </div>
+          </div>
+
+          <div className={styles.entriesGrid}>
+            {journal.map((entry) => {
+              const isExpanded = expandedEntryId === entry.id;
+
+              return (
+                <div
+                  key={entry.id}
+                  className={`${styles.entryCard} ${isExpanded ? styles.expanded : ''}`}
+                  onClick={() => toggleEntry(entry.id)}
+                >
+                  <div className={styles.entryHeader}>
+                    <h2 className={styles.entryTitle}>{entry.title}</h2>
+                    <span className={`${styles.expandIcon} ${isExpanded ? styles.expanded : ''}`}>
+                      {isExpanded ? '▲' : '▼'}
+                    </span>
+                  </div>
+
+                  {entry.content !== '' && (
+                    <div className={styles.entryPreview}>{entry.content}</div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        <div className={styles.entriesGrid}>
-          {journal.map((entry) => {
-            const isExpanded = expandedEntryId === entry.id;
-
-            return (
-              <div
-                key={entry.id}
-                className={`${styles.entryCard} ${isExpanded ? styles.expanded : ''}`}
-                onClick={() => toggleEntry(entry.id)}
-              >
-                <div className={styles.entryHeader}>
-                  <h2 className={styles.entryTitle}>{entry.title}</h2>
-                  <span className={`${styles.expandIcon} ${isExpanded ? styles.expanded : ''}`}>
-                    {isExpanded ? '▲' : '▼'}
-                  </span>
-                </div>
-
-                {!isExpanded && (
-                  <div className={styles.entryPreview}>{entry.content}</div>
-                )}
-
-                {isExpanded && (
-                  <>
-                    {entry.content !== '' && <div className={styles.entryContent}>{entry.content}</div>}
-                    {entry.imageData && (
-                      <img
-                        src={entry.imageData}
-                        alt={entry.title}
-                        className={styles.entryImage}
-                        onClick={(e) => {
-                          console.log('Image clicked, opening fullscreen');
-                          e.stopPropagation();
-                          setFullscreenImage({ src: entry.imageData!, alt: entry.title });
-                        }}
-                      />
-                    )}
-                  </>
-                )}
-              </div>
-            );
-          })}
+        {/* Right: the open entry, on parchment */}
+        <div className={styles.page}>
+          {expandedEntry ? (
+            <div className={styles.pageScroll} key={expandedEntry.id}>
+              <h2 className={styles.pageTitle}>{expandedEntry.title}</h2>
+              <hr className="wow-flourish" />
+              {expandedEntry.content !== '' && (
+                <div className={styles.entryContent}>{expandedEntry.content}</div>
+              )}
+              {expandedEntry.imageData && (
+                <img
+                  src={expandedEntry.imageData}
+                  alt={expandedEntry.title}
+                  className={styles.entryImage}
+                  onClick={(e) => {
+                    console.log('Image clicked, opening fullscreen');
+                    e.stopPropagation();
+                    setFullscreenImage({ src: expandedEntry.imageData!, alt: expandedEntry.title });
+                  }}
+                />
+              )}
+            </div>
+          ) : (
+            <div className={styles.pagePlaceholder}>
+              <Icon name="nav.journal" size={64} />
+              <hr className="wow-flourish" />
+            </div>
+          )}
         </div>
       </div>
 

@@ -22,12 +22,13 @@ export const CriticalHitModal: React.FC<CriticalHitModalProps> = ({
     return (
       <div className={styles.modalBackdrop}>
         <div className={styles.modalContent}>
-          <h2>⚠️ CRITICAL HIT!</h2>
+          <button type="button" className={`wow-close ${styles.closeButton}`} onClick={onClose} aria-label="Close">×</button>
+          <h2>CRITICAL HIT!</h2>
           <p>Location: {location}</p>
           <p>Wounds Dealt: {wounds}</p>
           <p>Critical hit data not found for this location.</p>
           <div className={styles.buttonGroup}>
-            <button onClick={onClose} className={styles.primaryButton}>Close</button>
+            <button onClick={onClose} className={`wow-btn ${styles.primaryButton}`}>Close</button>
           </div>
         </div>
       </div>
@@ -42,12 +43,13 @@ export const CriticalHitModal: React.FC<CriticalHitModalProps> = ({
     return (
       <div className={styles.modalBackdrop}>
         <div className={styles.modalContent}>
-          <h2>⚠️ CRITICAL HIT!</h2>
+          <button type="button" className={`wow-close ${styles.closeButton}`} onClick={onClose} aria-label="Close">×</button>
+          <h2>CRITICAL HIT!</h2>
           <p>Location: {location}</p>
           <p>Wounds Dealt: {wounds}</p>
           <p>No critical result found for this wound level.</p>
           <div className={styles.buttonGroup}>
-            <button onClick={onClose} className={styles.primaryButton}>Close</button>
+            <button onClick={onClose} className={`wow-btn ${styles.primaryButton}`}>Close</button>
           </div>
         </div>
       </div>
@@ -70,8 +72,9 @@ export const CriticalHitModal: React.FC<CriticalHitModalProps> = ({
   return (
     <div className={styles.modalBackdrop}>
       <div className={styles.modalContent}>
+        <button type="button" className={`wow-close ${styles.closeButton}`} onClick={onClose} aria-label="Close">×</button>
         <div className={styles.header}>
-          <h2>⚠️ CRITICAL HIT!</h2>
+          <h2>CRITICAL HIT!</h2>
         </div>
         
         <div className={styles.criticalInfo}>
@@ -100,11 +103,11 @@ export const CriticalHitModal: React.FC<CriticalHitModalProps> = ({
 
         <div className={styles.buttonGroup}>
           {onApplyEffects && (
-            <button onClick={handleApplyEffects} className={styles.primaryButton}>
+            <button onClick={handleApplyEffects} className={`wow-btn ${styles.primaryButton}`}>
               Apply Effects & Close
             </button>
           )}
-          <button onClick={onClose} className={styles.secondaryButton}>
+          <button onClick={onClose} className={`wow-btn ${styles.secondaryButton}`}>
             Close
           </button>
         </div>

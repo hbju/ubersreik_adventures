@@ -1,5 +1,5 @@
 import React from 'react';
-import { Location, ShopState } from '@wfrp/shared';
+import { Location, ShopState, Icon } from '@wfrp/shared';
 import styles from './LocationInfoPanel.module.css';
 
 interface LocationInfoPanelProps {
@@ -21,7 +21,7 @@ const LocationInfoPanel: React.FC<LocationInfoPanelProps> = ({
 
   return (
     <div className={styles.panel}>
-        <button className={styles.closeButton} onClick={onClose}>
+        <button className={`wow-close ${styles.closeButton}`} onClick={onClose}>
             &times;
         </button>
         <img src={location.image} alt={location.name} className={styles.locationImage} />
@@ -44,10 +44,10 @@ const LocationInfoPanel: React.FC<LocationInfoPanelProps> = ({
             {hasAccessibleShop && onViewWares && locationShop && (
                 <div className={styles.shopSection}>
                     <button 
-                        className={styles.viewWaresButton}
+                        className={`wow-btn ${styles.viewWaresButton}`}
                         onClick={() => onViewWares(locationShop.shopId)}
                     >
-                        🛒 View Wares
+                        <Icon name="action.shop" size={18} /> View Wares
                     </button>
                 </div>
             )}

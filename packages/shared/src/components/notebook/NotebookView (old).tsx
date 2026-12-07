@@ -5,6 +5,7 @@ import type { Notebook, NotebookPage } from '../../types/notebook.types';
 import { createPage, updatePage, deletePage, reorderPages, sortByManual, sortByTitle, sortByUpdatedAt } from '../../utils/notebook';
 import styles from './NotebookView.module.css';
 import { useDebouncedCallback } from '../../hooks/useDebounce';
+import { Icon } from '../../theme/Icon';
 
 type SortMode = 'manual' | 'title' | 'updatedAt';
 
@@ -100,7 +101,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({ notebook, editable, 
             {/* Sidebar */}
             <div className={styles.sidebar}>
                 <div className={styles.sidebarHeader}>
-                    <h3 className={styles.sidebarTitle}>📓 Notebook</h3>
+                    <h3 className={styles.sidebarTitle}><Icon name="nav.notebook" size={20} framed /> Notebook</h3>
                     {editable && (
                         <button className={styles.addPageBtn} onClick={handleAddPage} title="Add page">
                             +
@@ -182,7 +183,8 @@ export const NotebookView: React.FC<NotebookViewProps> = ({ notebook, editable, 
                                 className={`${styles.previewToggle} ${showPreview ? styles.previewToggleActive : ''}`}
                                 onClick={() => setShowPreview(!showPreview)}
                             >
-                                {showPreview ? '✏️ Edit' : '👁️ Preview'}
+                                <Icon name={showPreview ? 'action.write' : 'action.reveal'} size={16} />
+                                {showPreview ? ' Edit' : ' Preview'}
                             </button>
                         </div>
 
@@ -208,7 +210,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({ notebook, editable, 
                     </>
                 ) : (
                     <div className={styles.emptyState}>
-                        <div className={styles.emptyStateIcon}>📓</div>
+                        <div className={styles.emptyStateIcon}><Icon name="nav.notebook" size={48} /></div>
                         <div className={styles.emptyStateTitle}>
                             {localNotebook.pages.length === 0 ? 'No Pages Yet' : 'Select a Page'}
                         </div>

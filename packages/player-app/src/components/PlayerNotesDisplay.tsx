@@ -1,5 +1,5 @@
 import React from 'react';
-import { Character, KnowledgeEntry, CharacterLore } from '@wfrp/shared';
+import { Character, KnowledgeEntry, CharacterLore, Icon } from '@wfrp/shared';
 import styles from './PlayerNotesDisplay.module.css';
 
 interface PlayerNotesDisplayProps {
@@ -51,7 +51,7 @@ export const PlayerNotesDisplay: React.FC<PlayerNotesDisplayProps> = ({
             {/* Player's Own Notes */}
             <div className={styles.section}>
                 <h4 className={styles.sectionTitle}>
-                    <span className={styles.noteIcon}>📝</span>
+                    <span className={styles.noteIcon}><Icon name="action.write" size={22} framed /></span>
                     My Notes
                 </h4>
                 <p className={styles.sectionDescription}>
@@ -69,7 +69,7 @@ export const PlayerNotesDisplay: React.FC<PlayerNotesDisplayProps> = ({
             {/* Discovered Knowledge */}
             <div className={styles.section}>
                 <h4 className={styles.sectionTitle}>
-                    <span className={styles.bookIcon}>📖</span>
+                    <span className={styles.bookIcon}><Icon name="item.book" size={22} framed /></span>
                     Discovered Lore
                 </h4>
                 {visibleEntries.length === 0 ? (

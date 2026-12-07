@@ -7,7 +7,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #1a1410;
+  background: var(--c-void);
 }
 
 .mapImage {

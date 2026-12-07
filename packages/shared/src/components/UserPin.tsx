@@ -40,9 +40,7 @@ const UserPin: React.FC<UserPinProps> = ({
             onContextMenu={handleContextMenu}
             title={label}
         >
-            <div className={styles.pinIcon} style={{ backgroundColor: color }}>
-                📌
-            </div>
+            <div className={styles.pinIcon} style={{ backgroundColor: color }} />
             <div className={styles.pinLabel} style={{ borderColor: color }}>
                 {label}
             </div>

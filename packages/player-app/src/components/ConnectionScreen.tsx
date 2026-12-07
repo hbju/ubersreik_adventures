@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { LanguageSwitcher } from '@wfrp/shared';
+import { LanguageSwitcher, Icon } from '@wfrp/shared';
 import styles from './ConnectionScreen.module.css';
 
 const STORAGE_KEY = 'wfrp_saved_credentials';
@@ -62,10 +62,11 @@ export const ConnectionScreen: React.FC<ConnectionScreenProps> = ({ onConnect, e
   return (
     <div className={styles.connectionContainer}>
       <div className={styles.connectionBox}>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '1rem' }}>
+        <div className={styles.languageRow}>
             <LanguageSwitcher />
         </div>
         <h1 className={styles.title}>{t('connection.title')}</h1>
+        <div className={styles.flourish} />
         <p className={styles.subtitle}>{t('connection.subtitle')}</p>
         
         <div className={styles.formGroup}>
@@ -114,7 +115,7 @@ export const ConnectionScreen: React.FC<ConnectionScreenProps> = ({ onConnect, e
               onClick={() => setShowPassword(!showPassword)}
               disabled={isConnecting}
             >
-              {showPassword ? '👁️' : '🔒'}
+              <Icon name={showPassword ? 'action.reveal' : 'action.locked'} size={22} framed />
             </button>
           </div>
         </div>
@@ -134,7 +135,7 @@ export const ConnectionScreen: React.FC<ConnectionScreenProps> = ({ onConnect, e
 
         {error && (
           <div className={styles.errorMessage}>
-            ⚠️ {error}
+            {error}
           </div>
         )}
 

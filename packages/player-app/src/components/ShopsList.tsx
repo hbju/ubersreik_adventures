@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShopState, ShopDefinition, useGameData, Location } from '@wfrp/shared';
+import { ShopState, ShopDefinition, useGameData, Location, Icon } from '@wfrp/shared';
 import styles from './ShopsList.module.css';
 
 interface ShopsListProps {
@@ -24,7 +24,7 @@ export const ShopsList: React.FC<ShopsListProps> = ({ shops, onSelectShop }) => 
     if (shops.length === 0) {
         return (
             <div className={styles.emptyState}>
-                <div className={styles.emptyIcon}>🏪</div>
+                <div className={styles.emptyIcon}><Icon name="action.shop" size={56} framed /></div>
                 <h3>No Shops Available</h3>
                 <p>You haven't discovered any shops yet. Explore the city to find merchants!</p>
             </div>
@@ -48,11 +48,11 @@ export const ShopsList: React.FC<ShopsListProps> = ({ shops, onSelectShop }) => 
                             onClick={() => onSelectShop(shop.shopId)}
                         >
                             <div className={styles.shopHeader}>
-                                <span className={styles.shopIcon}>🏪</span>
+                                <span className={styles.shopIcon}><Icon name="action.shop" size={36} framed /></span>
                                 <div className={styles.shopInfo}>
                                     <h3 className={styles.shopName}>{shopName}</h3>
                                     {locationName && (
-                                        <span className={styles.shopLocation}>📍 {locationName}</span>
+                                        <span className={styles.shopLocation}>{locationName}</span>
                                     )}
                                 </div>
                             </div>

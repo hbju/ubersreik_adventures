@@ -1,12 +1,9 @@
-/* Modal backdrop and container */
+/* Buy talents — Classic trainer window: dark frame, slate rows, prose descriptions. */
+
 .modalBackdrop {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(4px);
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -14,282 +11,162 @@
 }
 
 .modalContent {
-    background: var(--color-parchment);
-    border: 4px solid var(--color-leather-dark);
-    box-shadow: 
-        inset 0 0 0 2px var(--color-gold),
-        0 12px 32px rgba(0, 0, 0, 0.8);
-    border-radius: 0;
-    width: 90%;
-    max-width: 60vw;
-    max-height: 75vh;
+    position: relative;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    border: 12px solid transparent;
+    border-image: var(--skin-dialog);
+    filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.9));
+    font-family: var(--font-ui);
+    color: var(--c-text);
+    text-shadow: var(--shadow-text-soft);
+    width: 90%;
+    max-width: 60vw;
+    max-height: 82vh;
 }
 
-/* Header */
+.closeButton,
+button.closeButton {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+}
+
 .modalHeader {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 20px;
-    border-bottom: 3px double var(--color-gold);
-    background: repeating-linear-gradient(
-        90deg,
-        var(--color-parchment-dark) 0px,
-        var(--color-parchment) 2px,
-        var(--color-parchment-dark) 4px
-    );
-    border-radius: 0;
+    flex: none;
+    margin: 0 18px;
+    padding: 10px 26px 16px;
+    text-align: center;
+    background: var(--tex-divider) center bottom / 100% 16px no-repeat;
 }
 
 .modalHeader h2 {
     margin: 0;
-    color: var(--color-gold);
-    font-size: 1.6rem;
-    font-family: var(--font-heading);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
-.closeButton {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    color: var(--color-gold);
-    font-size: 2.5rem;
-    line-height: 1;
-    cursor: pointer;
-    padding: 0;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 0;
-    transition: all 0.2s ease;
-    font-weight: 700;
-}
-
-.closeButton:hover {
-    color: var(--color-leather-dark);
-    background: none;
-    box-shadow: none;
-}
-
-/* Search bar */
 .searchBar {
-    padding: 12px 20px;
-    background: var(--color-vellum);
-    border-bottom: 2px solid var(--color-leather-light);
+    flex: none;
+    padding: 8px 18px 0;
 }
 
 .searchInput {
-    width: 30%;
-    padding: 8px 12px;
-    background: var(--color-parchment-light);
-    border: 2px solid var(--color-leather-dark);
-    border-radius: 0;
-    color: var(--color-ink);
+    width: 100%;
+    box-sizing: border-box;
+    padding: 7px 10px;
     font-size: 0.95rem;
-    font-family: var(--font-body);
 }
 
-.searchInput:focus {
-    outline: none;
-    border-color: var(--color-gold);
-    background: var(--color-vellum);
-    box-shadow: 0 0 0 1px var(--color-gold);
-}
-
-/* XP display */
 .xpDisplay {
-    padding: 10px 20px;
-    background: repeating-linear-gradient(
-        90deg,
-        var(--color-parchment-dark) 0px,
-        var(--color-parchment) 2px,
-        var(--color-parchment-dark) 4px
-    );
-    border-bottom: 2px solid var(--color-leather-light);
-    color: var(--color-ink);
-    font-size: 0.95rem;
-    font-family: var(--font-body);
+    flex: none;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    padding: 8px 20px 6px;
+    font-size: 0.93rem;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .xpDisplay strong {
-    color: var(--color-gold);
-    font-size: 1.1rem;
-    font-family: var(--font-heading);
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: #fff;
 }
 
-/* Talent list */
+.xpHint {
+    font-size: 0.85rem;
+    color: var(--c-text-mute);
+    text-shadow: none;
+}
+
 .talentList {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
-    padding: 12px 20px 20px;
+    margin: 0 14px 14px;
+    padding: 8px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
-/* Talent card */
 .talentCard {
-    background: linear-gradient(135deg, var(--color-parchment-dark) 0%, var(--color-parchment-darker) 100%);
-    border: 2px solid var(--color-leather-dark);
-    box-shadow: 
-        inset 0 0 0 1px var(--color-gold-dark),
-        0 2px 4px rgba(0, 0, 0, 0.2);
-    border-radius: 0;
-    padding: 14px;
-    transition: all 0.2s;
-}
-
-.talentCard:hover {
-    border-color: var(--color-gold);
-    background: var(--color-parchment);
-    box-shadow: 
-        inset 0 0 0 1px var(--color-gold),
-        0 4px 8px rgba(212, 175, 55, 0.3);
-    transform: translateY(-2px);
+    flex: none;
+    padding: 6px 12px 8px;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-slate);
 }
 
 .talentHeader {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    margin-bottom: 8px;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 2px;
 }
 
 .talentName {
     margin: 0;
-    color: var(--color-gold);
+    font-family: var(--font-ui);
     font-size: 1.1rem;
-    font-weight: bold;
-    font-family: var(--font-heading);
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    font-weight: 400;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .talentRank {
-    color: var(--color-leather-dark);
-    font-size: 0.9rem;
-    font-weight: 600;
-    font-family: var(--font-heading);
+    flex: none;
+    font-size: 0.87rem;
+    color: var(--c-text-dim);
 }
 
 .talentDescription {
-    margin: 0 0 10px 0;
-    color: var(--color-ink);
-    font-size: 0.9rem;
+    margin: 0 0 6px;
+    font-family: var(--font-prose);
+    font-size: 1.1rem;
     line-height: 1.5;
-    font-family: var(--font-body);
+    color: var(--c-text);
 }
 
 .talentTests {
-    margin-bottom: 10px;
-    padding: 6px 10px;
-    background: var(--color-vellum);
-    border: 3px solid var(--color-gold);
-    font-size: 0.85rem;
-    color: var(--color-ink);
-    font-family: var(--font-body);
+    margin-bottom: 6px;
+    font-size: 0.87rem;
+    color: var(--c-text-dim);
 }
 
 .talentTests strong {
-    color: var(--color-gold);
-    font-family: var(--font-heading);
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    font-weight: 400;
+    color: var(--c-gold);
 }
 
 .talentFooter {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 2px solid var(--color-leather-light);
+    align-items: center;
+    gap: 12px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .talentCost {
-    color: var(--color-leather-dark);
-    font-size: 0.9rem;
-    font-weight: bold;
-    font-family: var(--font-heading);
+    font-size: 0.93rem;
+    color: #fff;
+    text-shadow: var(--shadow-text);
 }
 
 .buyButton {
-    padding: 6px 14px;
-    border: 2px solid var(--color-leather-dark);
-    border-radius: 0;
-    background: linear-gradient(180deg, var(--color-gold-light), var(--color-gold));
-    color: var(--color-leather-dark);
-    font-weight: bold;
-    font-family: var(--font-heading);
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: all 0.2s;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    box-shadow: 
-        0 2px 0 var(--color-leather-dark),
-        0 4px 8px rgba(0, 0, 0, 0.3);
-}
-
-.buyButton:hover:not(:disabled) {
-    background: linear-gradient(180deg, #f4d971, var(--color-gold-light));
-    box-shadow: 
-        0 2px 0 var(--color-leather-dark),
-        0 5px 10px rgba(212, 175, 55, 0.4);
-    transform: translateY(-1px);
-}
-
-.buyButton:disabled {
-    background: linear-gradient(180deg, #6b5d4f, var(--color-leather-dark));
-    color: var(--color-parchment-dark);
-    cursor: not-allowed;
-    opacity: 0.5;
-    box-shadow: none;
-}
-
-/* Scrollbar styling for webkit browsers */
-.talentList::-webkit-scrollbar {
-    width: 10px;
-}
-
-.talentList::-webkit-scrollbar-track {
-    background: var(--color-leather-dark);
-}
-
-.talentList::-webkit-scrollbar-thumb {
-    background: var(--color-gold);
-    border: 2px solid var(--color-leather-dark);
-}
-
-.talentList::-webkit-scrollbar-thumb:hover {
-    background: var(--color-gold-light);
-}
-
-/* Responsive adjustments */
-@media (max-width: 640px) {
-    .modalContent {
-        width: 95%;
-        max-height: 90vh;
-    }
-
-    .talentHeader {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-    }
-
-    .talentFooter {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-    }
-
-    .buyButton {
-        width: 100%;
-    }
+    min-width: 96px;
 }

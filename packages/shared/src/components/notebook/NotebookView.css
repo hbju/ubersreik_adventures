@@ -1,61 +1,58 @@
+/*
+ * Notebook — a parchment book in a metal-edged frame: the list of pages on a
+ * darker leaf to the left, the open page to the right. Everything is ink on
+ * parchment. Colours and skins come from theme/tokens.css.
+ */
+
 .notebook-view {
     display: flex;
-    height: 100%;
-    width: 80vw;
-    background: #1a0f0a;
-    color: #e8dcc8;
-    font-family: 'Cinzel', serif;
-    border: 1px solid #5a3e1b;
-    border-radius: 6px;
+    gap: 10px;
+    /* The host slot runs to the bottom of the window; stop above the action bar. */
+    height: calc(100% - max(var(--actionbar-space, 0px) - 14px, 0px));
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 6px;
+    border: 12px solid transparent;
+    border-image: var(--skin-dialog-parchment);
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.8));
+    font-family: var(--font-ui);
+    color: var(--c-ink);
+    text-shadow: none;
 }
 
-/* Sidebar */
+/* ---- Sidebar: table of contents ------------------------------------------ */
+
 .notebook-sidebar {
-    width: 200px;
+    width: 230px;
     min-width: 160px;
-    background: #150c07;
-    border-right: 1px solid #5a3e1b;
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-parchment-dark);
 }
 
 .notebook-sidebar-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 10px;
-    border-bottom: 1px solid #5a3e1b;
-    background: #1f1008;
+    padding: 6px 8px 6px 10px;
+    border-bottom: 1px solid rgba(43, 26, 11, 0.45);
 }
 
 .notebook-sidebar-title {
-    color: #d4af37;
-    font-size: 0.75rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
+    font-family: var(--font-ui);
+    font-size: 1.05rem;
+    color: var(--c-ink-title);
 }
 
-.notebook-add-btn {
-    background: #2c1810;
-    border: 1px solid #8b6914;
-    color: #d4af37;
-    border-radius: 4px;
-    width: 22px;
-    height: 22px;
-    font-size: 1rem;
+.notebook-add-btn.wow-btn {
+    min-height: 22px;
+    padding: 1px 0 3px;
+    font-size: 1.05rem;
     line-height: 1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-}
-
-.notebook-add-btn:hover {
-    background: #3d2210;
-    border-color: #d4af37;
 }
 
 .notebook-page-list {
@@ -69,58 +66,72 @@
 .notebook-page-item {
     display: flex;
     align-items: center;
-    padding: 6px 10px;
-    cursor: pointer;
-    border-left: 3px solid transparent;
-    transition: background 0.1s;
     gap: 4px;
+    padding: 5px 8px 5px 9px;
+    border-left: 3px solid transparent;
+    border-bottom: 1px dotted rgba(43, 26, 11, 0.25);
+    cursor: var(--cursor-pointer);
+    transition: background 0.12s ease;
 }
 
 .notebook-page-item:hover {
-    background: #2c1810;
+    background: rgba(43, 26, 11, 0.12);
 }
 
 .notebook-page-item.selected {
-    background: #2c1810;
-    border-left-color: #d4af37;
+    background: rgba(43, 26, 11, 0.22);
+    border-left-color: var(--c-ink-title);
 }
 
 .notebook-page-title {
     flex: 1;
-    color: #c8a96e;
-    font-size: 0.8rem;
+    color: var(--c-ink);
+    font-size: 0.93rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .notebook-page-item.selected .notebook-page-title {
-    color: #d4af37;
+    color: var(--c-ink-title);
 }
 
 .notebook-title-input {
     flex: 1;
-    background: #1a0f0a;
-    border: 1px solid #8b6914;
-    color: #d4af37;
-    font-size: 0.8rem;
-    padding: 2px 4px;
-    border-radius: 3px;
-    font-family: inherit;
     min-width: 0;
+    padding: 1px 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(43, 26, 11, 0.55);
+    border-radius: 3px;
+    box-shadow: inset 0 1px 3px rgba(43, 26, 11, 0.25);
+    color: var(--c-ink);
+    font-family: var(--font-ui);
+    font-size: 0.93rem;
+    text-shadow: none;
+}
+
+.notebook-title-input:focus {
+    outline: none;
+    border-color: var(--c-ink-title);
+    box-shadow: inset 0 1px 3px rgba(43, 26, 11, 0.25);
 }
 
 .notebook-delete-btn {
-    background: none;
-    border: none;
-    color: #7a4a3a;
-    cursor: pointer;
-    font-size: 1rem;
-    line-height: 1;
-    padding: 0 2px;
     flex-shrink: 0;
+    min-height: 0;
+    padding: 0 3px;
+    border: 0;
+    border-image: none;
+    background: none;
+    filter: none;
+    color: var(--c-ink-soft);
+    font-family: var(--font-ui);
+    font-size: 1.05rem;
+    line-height: 1;
+    text-shadow: none;
+    cursor: var(--cursor-pointer);
     opacity: 0;
-    transition: opacity 0.1s, color 0.1s;
+    transition: opacity 0.12s ease, color 0.12s ease;
 }
 
 .notebook-page-item:hover .notebook-delete-btn {
@@ -128,19 +139,23 @@
 }
 
 .notebook-delete-btn:hover {
-    color: #c44a4a;
+    color: var(--c-blood);
+    filter: none;
 }
 
 .notebook-empty-list {
     padding: 12px 10px;
-    color: #6b4c2a;
-    font-size: 0.75rem;
+    color: var(--c-ink-soft);
+    font-family: var(--font-prose);
+    font-size: 1rem;
     font-style: italic;
 }
 
-/* Main area */
+/* ---- Main: the open page -------------------------------------------------- */
+
 .notebook-main {
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -150,123 +165,167 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 14px;
-    border-bottom: 1px solid #3a2010;
-    background: #1f1008;
+    gap: 12px;
     flex-shrink: 0;
+    margin: 0 14px;
+    padding: 8px 6px 6px;
+    border-bottom: 1px solid rgba(43, 26, 11, 0.4);
 }
 
 .notebook-page-name {
-    color: #d4af37;
-    font-size: 0.85rem;
-    font-weight: bold;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: var(--c-ink-title);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.notebook-preview-btn {
-    background: #2c1810;
-    border: 1px solid #8b6914;
-    color: #c8a96e;
-    border-radius: 4px;
-    padding: 3px 10px;
-    font-size: 0.75rem;
-    cursor: pointer;
+.notebook-preview-btn.wow-btn {
     flex-shrink: 0;
+    min-width: 96px;
+    white-space: nowrap;
 }
 
-.notebook-preview-btn:hover,
-.notebook-preview-btn.active {
-    background: #3d2210;
-    color: #d4af37;
-    border-color: #d4af37;
+.notebook-preview-btn.wow-btn.active {
+    color: #fff;
+    filter: brightness(1.15) drop-shadow(0 0 4px rgba(255, 196, 60, 0.6));
 }
 
 .notebook-editor {
     flex: 1;
-    background: #1a0f0a;
-    color: #c8a96e;
-    border: none;
-    padding: 14px 16px;
-    font-family: 'Consolas', 'Courier New', monospace;
-    font-size: 0.85rem;
-    line-height: 1.6;
-    resize: none;
+    margin: 0;
+    padding: 14px 20px 18px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
     outline: none;
+    resize: none;
+    color: var(--c-ink);
+    font-family: var(--font-prose);
+    font-size: 1.12rem;
+    line-height: 1.55;
+    text-shadow: none;
+}
+
+.notebook-editor:focus {
+    border: 0;
+    box-shadow: none;
 }
 
 .notebook-editor::placeholder {
-    color: #5a3e1b;
+    color: var(--c-ink-soft);
+    opacity: 0.6;
+    font-style: italic;
 }
 
 .notebook-preview {
     flex: 1;
     overflow-y: auto;
-    padding: 14px 16px;
-    color: #c8a96e;
-    font-size: 0.85rem;
-    line-height: 1.7;
+    padding: 14px 20px 18px;
+    color: var(--c-ink);
+    font-family: var(--font-prose);
+    font-size: 1.12rem;
+    line-height: 1.55;
 }
 
 .notebook-preview h1,
 .notebook-preview h2,
 .notebook-preview h3,
 .notebook-preview h4 {
-    color: #d4af37;
-    margin: 1em 0 0.4em;
-    font-family: 'Palatino Linotype', Palatino, serif;
+    margin: 1em 0 0.35em;
+    font-family: var(--font-ui);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--c-ink-title);
+    text-shadow: none;
 }
 
-.notebook-preview h1 { font-size: 1.4rem; border-bottom: 1px solid #5a3e1b; padding-bottom: 4px; }
-.notebook-preview h2 { font-size: 1.15rem; }
-.notebook-preview h3 { font-size: 1rem; }
+.notebook-preview > :first-child {
+    margin-top: 0;
+}
 
-.notebook-preview p { margin: 0.4em 0; }
+.notebook-preview h1 {
+    font-size: 1.5rem;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(43, 26, 11, 0.4);
+}
 
-.notebook-preview a { color: #8b6914; }
+.notebook-preview h2 { font-size: 1.28rem; }
+.notebook-preview h3 { font-size: 1.12rem; }
+.notebook-preview h4 { font-size: 1rem; }
+
+.notebook-preview p { margin: 0.45em 0; }
+
+.notebook-preview a {
+    color: var(--c-blood);
+    text-decoration: underline;
+}
+
+.notebook-preview a:hover {
+    color: var(--c-ink-title);
+}
 
 .notebook-preview ul,
 .notebook-preview ol {
     padding-left: 1.4em;
-    margin: 0.4em 0;
+    margin: 0.45em 0;
 }
 
 .notebook-preview li { margin: 0.2em 0; }
 
-.notebook-preview strong { color: #e0c060; }
+.notebook-preview strong {
+    color: var(--c-ink-title);
+    font-weight: 700;
+}
 
-.notebook-preview em { color: #b09050; font-style: italic; }
+.notebook-preview em {
+    color: var(--c-ink-soft);
+    font-style: italic;
+}
 
 .notebook-preview code {
-    background: #2a1a0a;
-    border: 1px solid #4a2e10;
-    border-radius: 3px;
     padding: 1px 5px;
-    font-family: 'Consolas', monospace;
+    background: rgba(43, 26, 11, 0.12);
+    border: 1px solid rgba(43, 26, 11, 0.3);
+    border-radius: 3px;
+    color: var(--c-ink);
+    font-family: var(--font-mono);
     font-size: 0.82em;
 }
 
 .notebook-preview pre {
-    background: #2a1a0a;
-    border: 1px solid #4a2e10;
-    border-radius: 4px;
     padding: 10px 12px;
+    background: rgba(43, 26, 11, 0.12);
+    border: 1px solid rgba(43, 26, 11, 0.3);
+    border-radius: 3px;
     overflow-x: auto;
 }
 
+.notebook-preview pre code {
+    padding: 0;
+    background: none;
+    border: 0;
+}
+
 .notebook-preview blockquote {
-    border-left: 3px solid #8b6914;
     margin: 0.6em 0;
-    padding: 4px 10px;
-    color: #a08040;
+    padding: 2px 12px;
+    border-left: 3px solid var(--c-parchment-shade);
+    color: var(--c-ink-soft);
     font-style: italic;
 }
 
 .notebook-preview hr {
-    border: none;
-    border-top: 1px solid #5a3e1b;
-    margin: 1em 0;
+    height: 16px;
+    margin: 0.8em 0;
+    border: 0;
+    background: var(--tex-divider) center / 100% 100% no-repeat;
+    filter: brightness(0.35);
+    opacity: 0.7;
 }
 
 .notebook-preview table {
@@ -277,18 +336,22 @@
 
 .notebook-preview th,
 .notebook-preview td {
-    border: 1px solid #5a3e1b;
     padding: 4px 8px;
-    font-size: 0.82rem;
+    border: 1px solid rgba(43, 26, 11, 0.4);
+    font-size: 1rem;
+    text-align: left;
 }
 
 .notebook-preview th {
-    background: #2a1a0a;
-    color: #d4af37;
+    background: rgba(43, 26, 11, 0.16);
+    color: var(--c-ink-title);
+    font-family: var(--font-ui);
+    font-weight: 400;
+    font-size: 0.9rem;
 }
 
 .notebook-empty-content {
-    color: #5a3e1b;
+    color: var(--c-ink-soft);
     font-style: italic;
 }
 
@@ -297,7 +360,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #6b4c2a;
+    color: var(--c-ink-soft);
+    font-family: var(--font-prose);
+    font-size: 1.12rem;
     font-style: italic;
-    font-size: 0.9rem;
 }

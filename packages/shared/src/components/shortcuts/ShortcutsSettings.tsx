@@ -8,6 +8,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { KeyBinding, ResolvedShortcut, ShortcutConflict } from '../../types/shortcuts.types';
 import { formatBinding, bindingsEqual } from '../../utils/shortcuts';
+import './Shortcuts.css';
 
 interface ShortcutsSettingsProps {
     shortcuts: ResolvedShortcut[];
@@ -84,95 +85,39 @@ export const ShortcutsSettings: React.FC<ShortcutsSettingsProps> = ({
     }, {});
 
     return (
-        <div style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 10000,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'rgba(0, 0, 0, 0.7)',
-        }} onClick={onClose}>
-            <div style={{
-                background: '#1a0e08',
-                border: '2px solid #8b6914',
-                borderRadius: '12px',
-                padding: '24px 32px',
-                maxWidth: '700px',
-                width: '90%',
-                maxHeight: '85vh',
-                overflowY: 'auto',
-                color: '#d4af37',
-            }} onClick={e => e.stopPropagation()}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                    <h2 style={{ margin: 0, fontSize: '1.25rem', color: '#d4af37' }}>
+        <div className="shortcuts-overlay" onClick={onClose}>
+            <div className="shortcuts-dialog shortcuts-dialog--settings" onClick={e => e.stopPropagation()}>
+                <div className="shortcuts-header">
+                    <h2 className="shortcuts-title">
                         {t('shortcuts.settings')}
                     </h2>
-                    <div style={{ display: 'flex', gap: '8px' }}>
-                        <button
-                            onClick={onResetAll}
-                            style={{
-                                background: '#3a1a0a',
-                                border: '1px solid #8b4513',
-                                borderRadius: '4px',
-                                color: '#d4af37',
-                                padding: '4px 12px',
-                                cursor: 'pointer',
-                                fontSize: '0.75rem',
-                            }}
-                        >
+                    <div className="shortcuts-header-actions">
+                        <button className="wow-btn" onClick={onResetAll}>
                             {t('shortcuts.resetAll')}
                         </button>
-                        <button
-                            onClick={onClose}
-                            style={{
-                                background: 'none',
-                                border: 'none',
-                                color: '#d4af37',
-                                fontSize: '1.5rem',
-                                cursor: 'pointer',
-                                padding: '4px 8px',
-                            }}
-                        >
+                        <button className="wow-close" onClick={onClose}>
                             ✕
                         </button>
                     </div>
                 </div>
 
                 {Object.entries(grouped).map(([category, items]) => (
-                    <div key={category} style={{ marginBottom: '20px' }}>
-                        <h3 style={{ margin: '0 0 8px 0', fontSize: '0.85rem', color: '#a08030', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                    <div key={category} className="shortcuts-group">
+                        <h3 className="shortcuts-category">
                             {category}
                         </h3>
                         {items.map(shortcut => {
                             const conflict = getConflictForAction(shortcut.id);
                             const isCapturing = capturing === shortcut.id;
                             return (
-                                <div key={shortcut.id} style={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    padding: '6px 0',
-                                    borderBottom: '1px solid #2c1810',
-                                    gap: '12px',
-                                }}>
-                                    <span style={{ flex: 1, fontSize: '0.85rem', color: '#c8a840' }}>
+                                <div key={shortcut.id} className="shortcuts-row">
+                                    <span className="shortcuts-label">
                                         {t(shortcut.label)}
                                     </span>
 
                                     <button
                                         onClick={() => setCapturing(isCapturing ? null : shortcut.id)}
-                                        style={{
-                                            background: isCapturing ? '#4a2a0a' : '#2c1810',
-                                            border: `1px solid ${conflict ? '#cc3333' : isCapturing ? '#d4af37' : '#5a3a20'}`,
-                                            borderRadius: '4px',
-                                            padding: '4px 12px',
-                                            fontSize: '0.8rem',
-                                            fontFamily: 'monospace',
-                                            color: isCapturing ? '#fff' : '#d4af37',
-                                            cursor: 'pointer',
-                                            minWidth: '80px',
-                                            textAlign: 'center',
-                                        }}
+                                        className={`shortcuts-key${isCapturing ? ' is-capturing' : ''}${conflict ? ' is-conflict' : ''}`}
                                     >
                                         {isCapturing ? t('shortcuts.pressKey') : formatBinding(shortcut.binding)}
                                     </button>
@@ -180,20 +125,13 @@ export const ShortcutsSettings: React.FC<ShortcutsSettingsProps> = ({
                                     <button
                                         onClick={() => onResetBinding(shortcut.id)}
                                         title={t('shortcuts.resetOne')}
-                                        style={{
-                                            background: 'none',
-                                            border: 'none',
-                                            color: '#666',
-                                            cursor: 'pointer',
-                                            fontSize: '0.75rem',
-                                            padding: '4px',
-                                        }}
+                                        className="shortcuts-reset"
                                     >
                                         ↺
                                     </button>
 
                                     {conflict && (
-                                        <span style={{ fontSize: '0.7rem', color: '#cc3333' }}>
+                                        <span className="shortcuts-conflict">
                                             ⚠ {t('shortcuts.conflict')}
                                         </span>
                                     )}
@@ -203,7 +141,7 @@ export const ShortcutsSettings: React.FC<ShortcutsSettingsProps> = ({
                     </div>
                 ))}
 
-                <p style={{ fontSize: '0.75rem', color: '#666', marginTop: '16px', textAlign: 'center' }}>
+                <p className="shortcuts-hint">
                     {t('shortcuts.settingsHint')}
                 </p>
             </div>

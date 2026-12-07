@@ -6,6 +6,7 @@ import {
     calculateCharacteristicValue
 } from '@wfrp/shared';
 import './SkillsPanel.css';
+import { Icon } from '../../theme/Icon';
 
 interface SkillsPanelProps {
     character: Character;
@@ -145,7 +146,7 @@ export const SkillsPanel: React.FC<SkillsPanelProps> = ({
                     onClick={() => onSkillClick?.(skill.id, skill.name, total)}
                     title={`Roll ${skill.name}`}
                 >
-                    🎲
+                    <Icon name="action.roll" size={20} framed />
                 </button>
             </div>
         );

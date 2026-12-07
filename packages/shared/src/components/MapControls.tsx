@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from './MapControls.module.css';
+import { Icon } from '../theme/Icon';
 
 export interface MapFilters {
     showLocations: boolean;
@@ -29,7 +30,7 @@ const MapControls: React.FC<MapControlsProps> = ({
     return (
         <div className={styles.controlsPanel}>
             <div className={styles.header}>
-                <span className={styles.icon}>🗺️</span>
+                <span className={styles.icon}><Icon name="nav.map" size={18} /></span>
                 Map Filters
             </div>
             <div className={styles.filterList}>
@@ -40,7 +41,7 @@ const MapControls: React.FC<MapControlsProps> = ({
                         onChange={() => handleToggle('showLocations')}
                         className={styles.checkbox}
                     />
-                    <span className={styles.filterIcon}>📍</span>
+                    <span className={styles.filterIcon}><Icon name="action.search" size={16} framed /></span>
                     <span className={styles.filterLabel}>
                         {isGM ? 'All Locations' : 'Discovered Locations'}
                     </span>
@@ -53,7 +54,7 @@ const MapControls: React.FC<MapControlsProps> = ({
                         onChange={() => handleToggle('showTokens')}
                         className={styles.checkbox}
                     />
-                    <span className={styles.filterIcon}>👤</span>
+                    <span className={styles.filterIcon}><Icon name="nav.character" size={16} framed /></span>
                     <span className={styles.filterLabel}>Player Tokens</span>
                 </label>
 
@@ -64,7 +65,7 @@ const MapControls: React.FC<MapControlsProps> = ({
                         onChange={() => handleToggle('showMyPins')}
                         className={styles.checkbox}
                     />
-                    <span className={styles.filterIcon}>📌</span>
+                    <span className={styles.filterIcon}><Icon name="action.write" size={16} framed /></span>
                     <span className={styles.filterLabel}>My Notes</span>
                 </label>
 
@@ -75,7 +76,7 @@ const MapControls: React.FC<MapControlsProps> = ({
                         onChange={() => handleToggle('showTerritories')}
                         className={styles.checkbox}
                     />
-                    <span className={styles.filterIcon}>🏰</span>
+                    <span className={styles.filterIcon}><Icon name="nav.reputation" size={16} framed /></span>
                     <span className={styles.filterLabel}>Faction Territories</span>
                 </label>
             </div>

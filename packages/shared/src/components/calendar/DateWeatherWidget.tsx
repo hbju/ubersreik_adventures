@@ -35,19 +35,18 @@ export const DateWeatherWidget: React.FC<DateWeatherWidgetProps> = ({
 
   return (
     <div className={styles.widget} onClick={onClick} title="Open Calendar">
-      <span className={styles.dateText}>📅 {formattedDate}</span>
+      <span className={styles.dateText}>{formattedDate}</span>
 
       {weather && (
         <>
           <span className={styles.separator}>|</span>
-          <span className={styles.weatherText}>🌤️ {weather}</span>
+          <span className={styles.weatherText}>{weather}</span>
         </>
       )}
 
       <span className={styles.separator}>|</span>
       <span className={`${styles.moonText} ${morrsliebDanger ? styles.dangerMoon : ''}`}>
         {getMoonEmoji(mannsliebPhase)} {getMoonEmoji(morrsliebPhase)}
-        {morrsliebDanger && ' ⚠️'}
       </span>
     </div>
   );

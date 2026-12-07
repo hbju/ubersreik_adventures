@@ -1,128 +1,141 @@
-/* PlayerNotesDisplay.module.css */
+/* Player notes and discovered lore: reading text, so parchment and ink. */
+
 .playerNotesDisplay {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    padding: 1rem;
+    gap: 10px;
+    padding: 10px;
 }
 
 .section {
-    background: linear-gradient(to bottom, rgba(44, 24, 16, 0.9), rgba(26, 20, 16, 0.95));
-    border: 2px solid #5a3d1f;
-    border-radius: 8px;
-    padding: 1rem;
+    padding: 8px 14px 12px;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-parchment);
+    color: var(--c-ink);
+    text-shadow: none;
 }
 
 .sectionTitle {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    color: #d4af37;
+    gap: 8px;
+    margin: 0 0 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(43, 26, 11, 0.4);
+    font-family: var(--font-ui);
     font-size: 1.1rem;
-    margin: 0 0 0.5rem 0;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid rgba(139, 105, 20, 0.3);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--c-ink-title);
+    text-shadow: none;
 }
 
 .sectionDescription {
-    color: rgba(232, 220, 196, 0.7);
-    font-size: 0.85rem;
-    margin: 0 0 0.75rem 0;
+    margin: 0 0 8px;
+    font-family: var(--font-prose);
+    font-size: 1rem;
     font-style: italic;
+    color: var(--c-ink-soft);
 }
 
 .noteIcon,
 .bookIcon {
-    font-size: 1.2rem;
+    display: flex;
+    flex: none;
 }
 
-/* Notes Textarea */
+/* Notes textarea: written straight onto the page */
 .notesTextarea {
+    display: block;
     width: 100%;
     min-height: 120px;
-    padding: 0.75rem;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid #5a3d1f;
-    border-radius: 4px;
-    color: #e8dcc4;
-    font-family: 'IM Fell English', Georgia, serif;
-    font-size: 0.95rem;
+    box-sizing: border-box;
+    padding: 8px 10px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(43, 26, 11, 0.35);
+    border-radius: 3px;
+    box-shadow: inset 0 1px 3px rgba(43, 26, 11, 0.2);
+    color: var(--c-ink);
+    font-family: var(--font-prose);
+    font-size: 1.1rem;
+    line-height: 1.55;
+    text-shadow: none;
     resize: vertical;
-    line-height: 1.5;
 }
 
 .notesTextarea::placeholder {
-    color: rgba(232, 220, 196, 0.5);
+    color: var(--c-ink-soft);
+    opacity: 0.65;
+    font-style: italic;
 }
 
 .notesTextarea:focus {
     outline: none;
-    border-color: #8b6914;
-    box-shadow: 0 0 5px rgba(139, 105, 20, 0.3);
+    border-color: rgba(43, 26, 11, 0.6);
+    background: rgba(255, 255, 255, 0.24);
+    box-shadow: inset 0 1px 3px rgba(43, 26, 11, 0.25);
 }
 
-/* Empty Message */
 .emptyMessage {
-    color: rgba(232, 220, 196, 0.6);
-    font-style: italic;
+    margin: 0;
+    padding: 20px 14px;
     text-align: center;
-    padding: 2rem 1rem;
-    line-height: 1.6;
+    font-family: var(--font-prose);
+    font-size: 1.1rem;
+    font-style: italic;
+    line-height: 1.55;
+    color: var(--c-ink-soft);
 }
 
-/* Knowledge List */
+/* Knowledge list */
 .knowledgeList {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 12px;
 }
 
-/* Topic Group */
 .topicGroup {
-    background: rgba(0, 0, 0, 0.15);
-    border-radius: 6px;
-    padding: 0.75rem;
+    min-width: 0;
 }
 
 .topicTitle {
-    color: #d4af37;
-    font-size: 0.95rem;
-    margin: 0 0 0.75rem 0;
-    padding-left: 0.5rem;
-    border-left: 3px solid #8b6914;
+    margin: 0 0 4px;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--c-ink-title);
+    text-shadow: none;
 }
 
 .entriesContainer {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
 }
 
-/* Knowledge Entry */
 .knowledgeEntry {
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(90, 61, 31, 0.5);
-    border-radius: 4px;
-    padding: 0.75rem;
-    transition: border-color 0.2s;
+    padding: 5px 8px 6px;
+    border-left: 3px solid var(--c-parchment-shade);
+    border-bottom: 1px dotted rgba(43, 26, 11, 0.3);
+    transition: background 0.12s ease;
 }
 
 .knowledgeEntry:hover {
-    border-color: #5a3d1f;
+    background: rgba(43, 26, 11, 0.07);
 }
 
 .entryContent {
-    color: #e8dcc4;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin: 0 0 0.5rem 0;
+    margin: 0 0 2px;
+    font-family: var(--font-prose);
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: var(--c-ink);
     white-space: pre-wrap;
 }
 
 .discoveredDate {
     display: block;
-    color: rgba(232, 220, 196, 0.5);
-    font-size: 0.75rem;
-    font-style: italic;
     text-align: right;
+    font-size: 0.75rem;
+    color: var(--c-ink-soft);
 }

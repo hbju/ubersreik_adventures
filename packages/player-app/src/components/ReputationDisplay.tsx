@@ -4,13 +4,34 @@ import {
   Faction,
   ReputationEntry,
   getReputationLabel,
-  getReputationColorStyle,
-  getFactionCategoryIcon,
   getFactionCategoryName,
-  useGameData
+  useGameData,
+  Icon,
+  IconName
 } from '@wfrp/shared';
 import styles from './ReputationDisplay.module.css';
 import { useTranslation } from 'react-i18next';
+
+/** Icon shown for a faction that has no emblem of its own. */
+const CATEGORY_ICONS: Record<string, IconName> = {
+  government: 'item.scroll',
+  noble_house: 'item.jewelry',
+  guild: 'skill.trade',
+  criminal: 'weapon.dagger',
+  religious: 'skill.pray',
+  military: 'skill.melee',
+  cult: 'stat.corruption',
+};
+
+/** Colour band of the reputation bar (see the data-tier rules in the CSS). */
+const getStandingTier = (value: number): string => {
+  if (value <= -60) return 'hostile';
+  if (value <= -20) return 'wary';
+  if (value < 20) return 'neutral';
+  if (value < 60) return 'friendly';
+  if (value < 100) return 'trusted';
+  return 'champion';
+};
 
 interface ReputationDisplayProps {
   character: Character;
@@ -59,7 +80,6 @@ export const ReputationDisplay: React.FC<ReputationDisplayProps> = ({
   const renderKnownFaction = (faction: Faction) => {
     const rep = getCharacterReputation(faction.id);
     const value = rep?.value ?? 0;
-    const colorStyle = getReputationColorStyle(value);
 
     return (
       <div key={faction.id} className={styles.factionCard}>
@@ -71,7 +91,7 @@ export const ReputationDisplay: React.FC<ReputationDisplayProps> = ({
                 alt={faction.name}
                 className={styles.factionIconImage}
               />
-            ) : getFactionCategoryIcon(faction.category)}
+            ) : <Icon name={CATEGORY_ICONS[faction.category] ?? 'nav.reputation'} size={40} framed />}
           </span>
           <div className={styles.factionInfo}>
             <div className={styles.factionName}>{faction.name}</div>
@@ -79,18 +99,17 @@ export const ReputationDisplay: React.FC<ReputationDisplayProps> = ({
               {getFactionCategoryName(faction.category)}
             </div>
           </div>
-          <div
-            className={styles.standingBadge}
-            style={{
-              color: colorStyle.color,
-              backgroundColor: colorStyle.backgroundColor
-            }}
-          >
+          <div className={styles.standingBadge} data-tier={getStandingTier(value)}>
+            <div
+              className={`wow-bar ${styles.standingBar}`}
+              style={{ '--bar-value': (value + 100) / 200 } as React.CSSProperties}
+            >
+              <span className={styles.standingLabel}>
+                {t(`reputations.reputationLevels.${getReputationLabel(value).toLowerCase()}`)}
+              </span>
+            </div>
             <span className={styles.standingValue}>
               {value > 0 ? '+' : ''}{value}
-            </span>
-            <span className={styles.standingLabel}>
-              {t(`reputations.reputationLevels.${getReputationLabel(value).toLowerCase()}`)}
             </span>
           </div>
         </div>
@@ -99,9 +118,9 @@ export const ReputationDisplay: React.FC<ReputationDisplayProps> = ({
             {faction.description}
           </div>
           <div className={styles.factionNotes}>
-            <b style={{color: "#d4af37"}}>Faction Leader :</b> {faction.head || t('reputations.unknown')}
+            <b className={styles.noteLabel}>Faction Leader :</b> {faction.head || t('reputations.unknown')}
             <br />
-            <b style={{color: "#d4af37"}}>Faction HQ :</b> {mapData.locations.find(loc => loc.id === faction.hq)?.name || t('reputations.unknown')}
+            <b className={styles.noteLabel}>Faction HQ :</b> {mapData.locations.find(loc => loc.id === faction.hq)?.name || t('reputations.unknown')}
           </div>
         </div>
       </div>
@@ -112,7 +131,7 @@ export const ReputationDisplay: React.FC<ReputationDisplayProps> = ({
     return (
       <div key={faction.id} className={`${styles.factionCard} ${styles.rumoredCard}`}>
         <div className={styles.factionHeader}>
-          <span className={styles.factionIcon}>❔</span>
+          <span className={styles.factionIcon}><Icon name="action.help" size={40} framed /></span>
           <div className={styles.factionInfo}>
             <div className={styles.factionName}>{faction.name}</div>
             <div className={styles.factionCategory}>
@@ -134,7 +153,7 @@ export const ReputationDisplay: React.FC<ReputationDisplayProps> = ({
     return (
       <div className={`${styles.factionCard} ${styles.unknownCard}`}>
         <div className={styles.factionHeader}>
-          <span className={styles.factionIcon}>❓</span>
+          <span className={styles.factionIcon}><Icon name="action.help" size={40} framed /></span>
           <div className={styles.factionInfo}>
             <div className={styles.factionName}>{t('reputations.undiscovered')}</div>
             <div className={styles.factionCategory}>
@@ -152,7 +171,7 @@ export const ReputationDisplay: React.FC<ReputationDisplayProps> = ({
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h2>⚖️ {t('reputations.standings')}</h2>
+        <h2><Icon name="nav.reputation" size={30} framed /> {t('reputations.standings')}</h2>
         <p className={styles.subtitle}>{t('reputations.standingsDescription')}</p>
       </div>
 
@@ -173,9 +192,9 @@ export const ReputationDisplay: React.FC<ReputationDisplayProps> = ({
         {rumoredFactions.length > 0 && (
           <div className={styles.section}>
             <h3 className={styles.sectionTitle}>
-              ❔ {t('reputations.rumoredFactions')} ({rumoredFactions.length})
+              <Icon name="action.help" size={18} /> {t('reputations.rumoredFactions')} ({rumoredFactions.length})
             </h3>
-            <div className={styles.factionsGrid}>
+            <div className={`${styles.factionsGrid} ${styles.factionsGridCompact}`}>
               {rumoredFactions.map(renderRumoredFaction)}
             </div>
           </div>
@@ -185,9 +204,9 @@ export const ReputationDisplay: React.FC<ReputationDisplayProps> = ({
         {unknownFactions.length > 0 && (
           <div className={styles.section}>
             <h3 className={styles.sectionTitle}>
-              ❓ {t('reputations.undiscoveredFactions')} ({unknownFactions.length})
+              <Icon name="action.help" size={18} /> {t('reputations.undiscoveredFactions')} ({unknownFactions.length})
             </h3>
-            <div className={styles.factionsGrid}>
+            <div className={`${styles.factionsGrid} ${styles.factionsGridCompact}`}>
               {unknownFactions.map(() => renderUnknownFaction())}
             </div>
           </div>

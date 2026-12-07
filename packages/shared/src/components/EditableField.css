@@ -3,39 +3,34 @@
     min-width: 1.5em;
 }
 
-.editable-field-input {
+.editable-field-input,
+.editable-field-input[type="text"],
+.editable-field-input[type="number"] {
     font-family: inherit;
     font-size: inherit;
-    color: inherit;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(139, 105, 20, 0.6);
+    color: #fff;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid var(--c-stone-500);
     border-radius: 3px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9);
     padding: 2px 4px;
     width: 100%;
     box-sizing: border-box;
 }
 
-.editable-field-input[type="text"] {
-    border: 1px solid rgba(139, 105, 20, 0.6);
-    background: rgba(255, 255, 255, 0.1);
-    color: #e8dcc4;
-}
-
 .editable-field-input:focus {
     outline: none;
-    border-color: #d4af37;
-    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--c-gold-dim);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 5px rgba(255, 196, 60, 0.35);
 }
 
 .editable-field-input[type="number"] {
     width: 4em;
     text-align: center;
-    border: 1px solid rgba(139, 105, 20, 0.6);
-    background: rgba(255, 255, 255, 0.1);
-    color: #e8dcc4;
 }
 
 .editable-field-textarea {
     resize: vertical;
     min-height: 2em;
+    font-family: var(--font-prose);
 }

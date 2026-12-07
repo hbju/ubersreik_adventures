@@ -69,3 +69,5 @@ packages/*/playwright-report/
 packages/*/playwright/.cache/
 
 out/
+# WoW-derived theme assets (Blizzard-owned; rebuilt locally by scripts/wow-theme/build_assets.py)
+packages/shared/src/theme/wow/

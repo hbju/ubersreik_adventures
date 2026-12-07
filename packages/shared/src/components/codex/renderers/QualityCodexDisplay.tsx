@@ -13,7 +13,7 @@ export function QualityCodexDisplay({ data }: QualityCodexDisplayProps) {
     <div className={styles.jsonDisplay}>
       <div className={styles.tagList}>
         <span className={styles.tag}>
-          {quality.type === 'quality' ? '✅ Quality' : '⚠️ Flaw'}
+          {quality.type === 'quality' ? 'Quality' : 'Flaw'}
         </span>
         {quality.equipment && (
           <span className={styles.tag}>

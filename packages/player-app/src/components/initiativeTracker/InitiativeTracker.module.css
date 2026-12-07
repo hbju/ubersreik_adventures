@@ -1,346 +1,147 @@
+/* Initiative tracker — a column of unit rows, like Classic party frames. */
+
 .trackerContainer {
-    position: absolute;
-    bottom: 60px;
-    left: 1%;
-    width: 16%;
-    background: linear-gradient(to bottom, var(--color-parchment), var(--color-parchment-dark));
-    border: 3px solid var(--color-leather-medium);
-    border-radius: 0;
-    box-shadow: 
-        0 0 0 1px var(--color-gold),
-        0 8px 32px rgba(0, 0, 0, 0.7),
-        inset 0 0 40px rgba(139, 26, 26, 0.05);
+    position: fixed;
+    left: 8px;
+    bottom: 10px;
     z-index: 1012;
+    width: var(--nav-width, 190px);
+    max-height: calc(100vh - 540px);
+    min-height: 120px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel);
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8));
+    cursor: move;
 }
 
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    padding: 3px 8px 4px;
+    border-bottom: 1px solid #000;
+    box-shadow: 0 1px 0 rgba(160, 150, 130, 0.3);
+    background: linear-gradient(180deg, rgba(140, 16, 16, 0.55), rgba(140, 16, 16, 0.15));
     text-align: center;
-    padding: 12px 16px;
-    background: linear-gradient(to bottom, var(--color-leather-medium), var(--color-leather-dark));
-    border-bottom: 2px solid var(--color-gold);
-    font-size: 0.5rem;
 }
 
 .header h3 {
     margin: 0;
-    color: var(--color-gold);
-    font-family: var(--font-heading);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 1rem;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
+    text-transform: none;
+    letter-spacing: 0;
 }
 
-.actions {
-    display: flex;
-    gap: 8px;
-    font-size: 0.5rem;
-}
-
-.actions button {
-    padding: 6px 12px;
-    font-size: 0.75rem;
-    /* Inherits from global button styles */
-}
-
-.actions button.active {
-    background: linear-gradient(to bottom, var(--color-gold), var(--color-gold-dark));
-    color: var(--color-leather-dark);
-    border-color: var(--color-gold-dark);
-}
-
-.clearBtn {
-    background: linear-gradient(to bottom, var(--color-blood-red), var(--color-blood-red-dark)) !important;
-    border-color: var(--color-blood-red-dark) !important;
-    color: var(--color-parchment) !important;
-}
-
-.clearBtn:hover {
-    background: linear-gradient(to bottom, var(--color-seal-red), var(--color-blood-red)) !important;
+.advantageDisplay {
+    padding: 3px 8px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.8);
+    font-size: 0.72rem;
+    color: var(--c-text-dim);
+    text-align: center;
 }
 
 .combatantList {
     list-style: none;
     margin: 0;
-    padding: 0;
-    max-height: 450px;
+    padding: 2px;
     overflow-y: auto;
-    font-size: 0.85rem;
-    background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(139, 26, 26, 0.02) 2px,
-        rgba(139, 26, 26, 0.02) 4px
-    );
+    flex: 1;
 }
 
 .combatantList li {
-    display: flex;
-    flex-direction: column;
-    padding: 10px 16px;
-    border-bottom: 2px solid var(--color-leather-light);
-    transition: background-color 0.2s ease;
+    padding: 3px 5px;
+    border-radius: 2px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.combatantList li:last-child {
+    border-bottom: 0;
 }
 
 .combatantList li:hover {
-    background-color: rgba(212, 175, 55, 0.05);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Whose turn it is */
+.combatantList li.activeTurn {
+    background: linear-gradient(90deg, rgba(255, 196, 60, 0.42), rgba(255, 196, 60, 0.08));
+    box-shadow: inset 2px 0 0 var(--c-gold);
+}
+
+.activeTurn .name {
+    color: #fff;
 }
 
 .combatantRow {
     display: grid;
-    grid-template-columns: 45px 1fr auto;
+    grid-template-columns: 24px 1fr auto;
     align-items: center;
-    gap: 12px;
-}
-
-li.activeTurn {
-    background: linear-gradient(to right, rgba(212, 175, 55, 0.15), transparent);
-    border-left: 4px solid var(--color-gold);
-    padding-left: 12px;
-    box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.1);
+    gap: 6px;
 }
 
 .initiative {
-    font-size: 1.6rem;
-    font-weight: 900;
+    font-size: 0.95rem;
+    color: var(--c-gold);
     text-align: center;
-    color: var(--color-blood-red);
-    font-family: var(--font-heading);
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    text-shadow: var(--shadow-text);
 }
 
 .name {
-    font-weight: 700;
-    color: var(--color-ink);
-    font-family: var(--font-body);
-    font-size: 0.95rem;
+    font-size: 0.8rem;
+    line-height: 1.15;
+    color: var(--c-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .wounds {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 700;
-    color: var(--color-ink);
+    font-size: 0.72rem;
+    text-align: right;
+    white-space: nowrap;
 }
 
-.wounds input {
-    width: 45px;
-    background: var(--color-vellum);
-    border: 2px solid var(--color-leather-light);
-    color: var(--color-ink);
-    border-radius: 2px;
-    text-align: center;
-    padding: 4px;
-    font-family: var(--font-body);
-    font-weight: 700;
-}
-
-.wounds input:focus {
-    outline: none;
-    border-color: var(--color-gold);
-    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+.woundsDisplay {
+    color: #fff;
 }
 
 .woundHealthy {
-    color: rgb(34, 139, 34);
+    color: var(--c-good);
 }
+
 .woundInjured {
-    color: var(--color-gold-dark);
+    color: var(--c-gold);
 }
+
 .woundWounded {
-    color: var(--color-blood-red);
+    color: var(--c-warn);
 }
+
 .woundCritical {
-    color: var(--color-seal-red);
+    color: var(--c-bad);
 }
 
-.expandBtn {
-    background: var(--color-leather-medium);
-    border: 2px solid var(--color-leather-light);
-    color: var(--color-parchment);
-    border-radius: 2px;
-    cursor: pointer;
-    padding: 4px 8px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    transition: all 0.2s ease;
-}
-
-.expandBtn:hover {
-    background: var(--color-leather-light);
-    border-color: var(--color-gold);
-}
-
-/* Condition badges */
 .conditionBadges {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
+    gap: 3px;
+    margin: 3px 0 1px 30px;
 }
 
 .conditionBadge {
-    background: linear-gradient(to bottom, var(--color-seal-red), var(--color-blood-red-dark));
-    color: var(--color-parchment);
-    padding: 3px 10px;
-    border-radius: 0;
-    border: 2px solid var(--color-leather-dark);
-    font-size: 0.7rem;
-    font-weight: 700;
+    padding: 0 4px;
+    border: 1px solid #000;
+    border-radius: 2px;
+    background: rgba(140, 16, 16, 0.6);
+    font-size: 0.66rem;
+    color: #ffd0c8;
     cursor: help;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .conditionBadge:hover {
-    background: linear-gradient(to bottom, var(--color-blood-red), var(--color-seal-red));
-}
-
-/* Advantage display */
-.advantageDisplay {
-    margin-top: 6px;
-    color: var(--color-gold-dark);
-    font-weight: 700;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
-}
-
-/* Condition management panel */
-.conditionPanel {
-    margin-top: 10px;
-    padding: 12px;
-    background: var(--color-parchment-darker);
-    border-radius: 0;
-    border: 2px solid var(--color-leather-light);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.panelSection {
-    margin-bottom: 12px;
-}
-
-.panelSection:last-child {
-    margin-bottom: 0;
-}
-
-.panelSection label {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 0.75rem;
-    color: var(--color-ink-faded);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.conditionSelect {
-    width: 100%;
-    background: var(--color-vellum);
-    border: 2px solid var(--color-leather-light);
-    color: var(--color-ink);
-    padding: 6px;
-    border-radius: 2px;
-    font-size: 0.8rem;
-    font-family: var(--font-body);
-    font-weight: 600;
-}
-
-.conditionSelect:focus {
-    outline: none;
-    border-color: var(--color-gold);
-    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
-}
-
-.activeConditionsList {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.activeConditionItem {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: var(--color-vellum);
-    padding: 6px 10px;
-    border-radius: 2px;
-    border: 2px solid var(--color-leather-light);
-}
-
-.conditionText {
-    font-size: 0.8rem;
-    cursor: help;
-    font-weight: 600;
-    color: var(--color-ink);
-}
-
-.removeConditionBtn {
-    background: linear-gradient(to bottom, var(--color-blood-red), var(--color-blood-red-dark));
-    border: 2px solid var(--color-leather-dark);
-    color: var(--color-parchment);
-    border-radius: 2px;
-    cursor: pointer;
-    padding: 3px 8px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    transition: all 0.2s ease;
-}
-
-.removeConditionBtn:hover {
-    background: linear-gradient(to bottom, var(--color-seal-red), var(--color-blood-red));
-    transform: translateY(-1px);
-}
-
-.advantageControls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-}
-
-.advantageBtn {
-    background: linear-gradient(to bottom, var(--color-gold), var(--color-gold-dark));
-    border: 2px solid var(--color-leather-medium);
-    color: var(--color-leather-dark);
-    border-radius: 2px;
-    cursor: pointer;
-    padding: 6px 12px;
-    font-size: 1rem;
-    font-weight: 900;
-    transition: all 0.2s ease;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-.advantageBtn:hover:not(:disabled) {
-    background: linear-gradient(to bottom, var(--color-gold-dark), var(--color-gold));
-    transform: translateY(-1px);
-    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
-}
-
-.advantageBtn:disabled {
-    background: var(--color-parchment-darker);
-    border-color: var(--color-ink-faded);
-    color: var(--color-ink-faded);
-    cursor: not-allowed;
-    opacity: 0.5;
-}
-
-.advantageValue {
-    font-size: 1.2rem;
-    font-weight: 900;
-    color: var(--color-gold-dark);
-    min-width: 35px;
-    text-align: center;
-    font-family: var(--font-heading);
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+    background: rgba(211, 43, 30, 0.7);
 }

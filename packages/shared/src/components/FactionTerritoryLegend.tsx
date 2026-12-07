@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import styles from './FactionTerritoryLegend.module.css';
+import { Icon } from '../theme/Icon';
 import { Location, Faction, KnowledgeLevel, ReputationEntry, LocationTerritory } from '../types/wfrp.types';
 
 export interface FactionTerritoryLegendProps {
@@ -70,7 +71,7 @@ const FactionTerritoryLegend: React.FC<FactionTerritoryLegendProps> = ({
     return (<>{factions.length > 0 && (
         <div className={styles.legend}>
             <div className={styles.legendHeader}>
-                <span>🏰</span> Territories
+                <Icon name="nav.reputation" size={16} /> Territories
             </div>
             <div className={styles.legendItems}>
                 {legendFactions.map(f => (

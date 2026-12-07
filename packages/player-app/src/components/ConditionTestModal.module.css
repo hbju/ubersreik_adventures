@@ -1,470 +1,367 @@
-.modalBackdrop {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.85);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2000;
-  backdrop-filter: blur(3px);
-  animation: fadeIn 0.2s ease;
-}
+/* Condition test prompt — same dialog recipe as the opposed test. */
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.modalBackdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
 }
 
 .modalContent {
-  background: linear-gradient(to bottom, var(--color-parchment), var(--color-parchment-dark));
-  padding: 0;
-  border-radius: 8px;
-  border: 4px solid var(--color-leather-medium);
-  width: 580px;
-  max-height: 85vh;
-  overflow-y: auto;
-  box-shadow: 
-    0 0 0 2px var(--color-gold),
-    0 16px 48px rgba(0, 0, 0, 0.9);
-  position: relative;
-  animation: slideUp 0.3s ease;
+    position: relative;
+    box-sizing: border-box;
+    width: 520px;
+    max-width: 94vw;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 12px 20px 16px;
+    border: 12px solid transparent;
+    border-image: var(--skin-dialog);
+    filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.9));
+    font-family: var(--font-ui);
+    color: var(--c-text);
+    text-shadow: var(--shadow-text-soft);
 }
 
-@keyframes slideUp {
-  from {
-    transform: translateY(30px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.closeButton {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: none;
-  border: none;
-  color: var(--color-leather-dark);
-  font-size: 2rem;
-  cursor: pointer;
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
-  z-index: 10;
-}
-
-.closeButton:hover {
-  color: var(--color-blood-red);
-  transform: rotate(90deg);
+.closeButton,
+button.closeButton {
+    position: absolute;
+    top: 4px;
+    right: 4px;
 }
 
 .header {
-  background: linear-gradient(to bottom, var(--color-parchment-dark), var(--color-parchment-darker));
-  padding: 24px;
-  border-bottom: 3px solid var(--color-leather-medium);
+    margin-bottom: 8px;
+    padding: 0 26px 16px;
+    text-align: center;
+    background: var(--tex-divider) center bottom / 100% 16px no-repeat;
+}
+
+.headerTitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
 }
 
 .header h2 {
-  margin: 0;
-  color: var(--color-blood-red-dark);
-  font-family: var(--font-heading);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 1.6rem;
-  text-align: center;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .conditionCount {
-  margin: 8px 0 0 0;
-  text-align: center;
-  color: var(--color-ink-faded);
-  font-size: 1rem;
-  font-weight: 600;
+    margin: 2px 0 0;
+    font-size: 0.87rem;
+    color: var(--c-warn);
 }
 
 .conditionInfo {
-  padding: 20px;
-  background: rgba(0, 0, 0, 0.08);
-  border-bottom: 2px solid var(--color-leather-light);
+    padding: 4px 12px;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-slate);
 }
 
 .infoRow {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-}
-
-.infoRow:last-child {
-  border-bottom: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 4px 0;
 }
 
 .label {
-  font-weight: 600;
-  color: var(--color-ink-faded);
-  text-transform: uppercase;
-  font-size: 0.9rem;
-  letter-spacing: 0.05em;
+    font-size: 0.93rem;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .value {
-  font-weight: 700;
-  color: var(--color-ink);
-  font-size: 1.1rem;
-  font-family: var(--font-heading);
+    font-size: 1.05rem;
+    color: #fff;
+    text-shadow: var(--shadow-text);
 }
 
 .description {
-  padding: 20px;
-  background: var(--color-parchment);
+    margin: 10px 2px;
 }
 
 .description h3 {
-  margin: 0 0 12px 0;
-  color: var(--color-leather-dark);
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+    margin: 0 0 2px;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .description p {
-  margin: 0;
-  color: var(--color-ink);
-  line-height: 1.6;
-  font-size: 0.95rem;
+    margin: 0;
+    font-family: var(--font-prose);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--c-text);
 }
 
 .preparePhase {
-  padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .targetAdjust {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-  padding: 16px;
-  background: rgba(0, 0, 0, 0.05);
-  border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
 .targetAdjust label {
-  font-weight: 600;
-  color: var(--color-ink);
-  font-size: 0.95rem;
+    flex: 1;
+    font-size: 0.93rem;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .targetAdjust input {
-  width: 80px;
-  padding: 8px;
-  background: var(--color-vellum);
-  border: 2px solid var(--color-leather-light);
-  border-radius: 3px;
-  color: var(--color-ink);
-  font-size: 1rem;
-  font-weight: 700;
-  text-align: center;
-  font-family: var(--font-body);
-}
-
-.targetAdjust input:focus {
-  outline: none;
-  border-color: var(--color-gold);
-  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+    width: 78px;
+    box-sizing: border-box;
+    padding: 5px 6px;
+    font-size: 1rem;
+    text-align: center;
 }
 
 .effectiveTarget {
-  font-size: 0.9rem;
-  color: var(--color-ink-faded);
-  font-weight: 600;
-  margin-left: auto;
+    font-size: 0.93rem;
+    color: #fff;
 }
 
 .rollButton {
-  width: 100%;
-  padding: 16px;
-  background: linear-gradient(to bottom, var(--color-gold), var(--color-gold-dark));
-  border: 3px solid var(--color-leather-medium);
-  border-radius: 4px;
-  color: var(--color-leather-dark);
-  font-size: 1.3rem;
-  font-weight: 900;
-  font-family: var(--font-heading);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-.rollButton:hover {
-  background: linear-gradient(to bottom, #e8c04d, var(--color-gold));
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.5);
-}
-
-.rollButton:active {
-  transform: translateY(0);
+    align-self: center;
+    min-width: 62%;
+    min-height: 40px;
+    font-size: 1.15rem;
 }
 
 .resultPhase {
-  padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .rollResult {
-  display: flex;
-  justify-content: space-around;
-  padding: 20px;
-  background: linear-gradient(to bottom, var(--color-parchment-darker), var(--color-parchment-dark));
-  border: 2px solid var(--color-leather-medium);
-  border-radius: 6px;
-  margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 12px;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-slate);
 }
 
-.rollDisplay, .slDisplay {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+.rollDisplay,
+.slDisplay {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 12px;
 }
 
-.rollLabel, .slLabel {
-  font-size: 0.9rem;
-  color: var(--color-ink-faded);
-  text-transform: uppercase;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+.rollLabel,
+.slLabel {
+    font-size: 0.93rem;
+    color: var(--c-text-dim);
 }
 
 .rollValue {
-  font-size: 2.5rem;
-  font-weight: 900;
-  color: var(--color-ink);
-  font-family: var(--font-heading);
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    font-family: var(--font-display);
+    font-size: 4.4rem;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 2px 0 #000, 0 0 3px #000;
+}
+
+.rollResult.success .rollValue {
+    color: var(--c-good);
+}
+
+.rollResult.failure .rollValue {
+    color: var(--c-bad);
 }
 
 .slValue {
-  font-size: 2rem;
-  font-weight: 900;
-  font-family: var(--font-heading);
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    font-size: 1.5rem;
+    text-shadow: var(--shadow-text);
 }
 
 .slValue.success {
-  color: #2e7d32;
+    color: var(--c-good);
 }
 
 .slValue.failure {
-  color: var(--color-blood-red);
+    color: var(--c-bad);
 }
 
-.successMessage, .failureMessage {
-  padding: 16px;
-  border-radius: 6px;
-  margin-bottom: 20px;
-  text-align: center;
+.successMessage,
+.failureMessage {
+    padding: 6px 12px 8px;
+    text-align: center;
+    border: 1px solid #000;
+    border-radius: 3px;
 }
 
 .successMessage {
-  background: linear-gradient(135deg, #43a047, #2e7d32);
-  color: white;
-  border: 2px solid #1b5e20;
+    background: rgba(31, 92, 34, 0.35);
+    box-shadow: 0 0 0 1px rgba(51, 201, 74, 0.45);
 }
 
 .failureMessage {
-  background: linear-gradient(135deg, var(--color-blood-red), var(--color-blood-red-dark));
-  color: white;
-  border: 2px solid var(--color-blood-red-dark);
+    background: rgba(140, 16, 16, 0.4);
+    box-shadow: 0 0 0 1px rgba(255, 64, 52, 0.45);
 }
 
-.successMessage h3, .failureMessage h3 {
-  margin: 0 0 8px 0;
-  font-size: 1.4rem;
-  font-family: var(--font-heading);
-  text-transform: uppercase;
+.successMessage h3,
+.failureMessage h3 {
+    margin: 0 0 2px;
+    font-family: var(--font-ui);
+    font-size: 1.2rem;
+    font-weight: 400;
+    text-shadow: var(--shadow-text);
 }
 
-.successMessage p, .failureMessage p {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.4;
+.successMessage h3 {
+    color: var(--c-good);
+}
+
+.failureMessage h3 {
+    color: var(--c-bad);
+}
+
+.successMessage p,
+.failureMessage p {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--c-text);
+}
+
+.successMessage strong {
+    font-weight: 400;
+    color: #fff;
 }
 
 .rollHistory {
-  background: rgba(0, 0, 0, 0.08);
-  padding: 16px;
-  border-radius: 6px;
-  margin-bottom: 20px;
+    padding: 6px 10px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
 .rollHistory h4 {
-  margin: 0 0 12px 0;
-  color: var(--color-ink);
-  font-size: 0.95rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+    margin: 0 0 4px;
+    font-family: var(--font-ui);
+    font-size: 0.87rem;
+    font-weight: 400;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .historyEntry {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 12px;
-  background: var(--color-parchment);
-  border: 1px solid var(--color-leather-light);
-  border-radius: 3px;
-  margin-bottom: 6px;
-  font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 0.9rem;
 }
 
 .historyEntry:last-child {
-  margin-bottom: 0;
+    border-bottom: 0;
 }
 
 .historyType {
-  flex: 1;
-  font-weight: 600;
-  color: var(--color-ink);
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--c-text-dim);
 }
 
 .historyRoll {
-  font-weight: 700;
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  margin: 0 12px;
+    min-width: 2em;
+    text-align: right;
+    color: #fff;
 }
 
 .historySL {
-  font-weight: 700;
-  font-family: var(--font-heading);
+    min-width: 3.5em;
+    text-align: right;
 }
 
 .historySL.success {
-  color: #2e7d32;
+    color: var(--c-good);
 }
 
 .historySL.failure {
-  color: var(--color-blood-red);
+    color: var(--c-bad);
 }
 
 .rerollSection {
-  margin-bottom: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
 }
 
 .rerollButton {
-  padding: 12px 20px;
-  background: linear-gradient(to bottom, #9c27b0, #7b1fa2);
-  border: 2px solid #6a1b9a;
-  border-radius: 4px;
-  color: white;
-  font-size: 1rem;
-  font-weight: 700;
-  font-family: var(--font-heading);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    filter: grayscale(1) brightness(1.15);
 }
 
-.rerollButton:hover {
-  background: linear-gradient(to bottom, #ab47bc, #9c27b0);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(156, 39, 176, 0.5);
-}
-
-.rerollButton:active {
-  transform: translateY(0);
+.rerollButton:hover:not(:disabled) {
+    filter: grayscale(1) brightness(1.45);
 }
 
 .rerollUsed {
-  margin: 0;
-  padding: 12px;
-  text-align: center;
-  color: var(--color-ink-faded);
-  font-size: 0.9rem;
-  font-style: italic;
+    margin: 0;
+    font-family: var(--font-prose);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--c-text-mute);
 }
 
 .actionButtons {
-  display: flex;
-  gap: 12px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
 }
 
 .confirmButton {
-  flex: 1;
-  padding: 14px;
-  background: linear-gradient(to bottom, var(--color-gold), var(--color-gold-dark));
-  border: 2px solid var(--color-leather-medium);
-  border-radius: 4px;
-  color: var(--color-leather-dark);
-  font-size: 1.1rem;
-  font-weight: 700;
-  font-family: var(--font-heading);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
-}
-
-.confirmButton:hover {
-  background: linear-gradient(to bottom, #e8c04d, var(--color-gold));
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.5);
+    order: 2;
+    min-width: 130px;
+    min-height: 30px;
+    font-size: 0.95rem;
 }
 
 .cancelButton {
-  padding: 14px 24px;
-  background: rgba(0, 0, 0, 0.2);
-  border: 2px solid var(--color-leather-light);
-  border-radius: 4px;
-  color: var(--color-ink);
-  font-size: 1rem;
-  font-weight: 700;
-  font-family: var(--font-heading);
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.2s ease;
+    min-height: 30px;
+    filter: grayscale(1) brightness(1.15);
 }
 
-.cancelButton:hover {
-  background: rgba(0, 0, 0, 0.3);
-  border-color: var(--color-ink);
-}
-
-/* Scrollbar styling */
-.modalContent::-webkit-scrollbar {
-  width: 10px;
-}
-
-.modalContent::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.1);
-}
-
-.modalContent::-webkit-scrollbar-thumb {
-  background: var(--color-leather-medium);
-  border-radius: 5px;
-}
-
-.modalContent::-webkit-scrollbar-thumb:hover {
-  background: var(--color-leather-dark);
+.cancelButton:hover:not(:disabled) {
+    filter: grayscale(1) brightness(1.45);
 }

@@ -19,7 +19,7 @@ export const GameLog: React.FC<GameLogProps> = ({ entries, onClose }) => {
     const { t } = useTranslation();
     return (
         <div className="gameLogContainer">
-            <button className="closeButton" onClick={onClose}>✖</button>
+            <button className="wow-close closeButton" onClick={onClose}>✖</button>
             <ul className="logList">
                 {entries.map(entry => (
                     <li key={entry.id} className={`logEntry ${entry.type}`}>

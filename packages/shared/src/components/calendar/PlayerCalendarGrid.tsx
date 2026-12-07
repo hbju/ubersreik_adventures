@@ -149,15 +149,15 @@ export const PlayerCalendarGrid: React.FC<PlayerCalendarGridProps> = ({
 
       <div className={styles.calendarLegend}>
         <div className={styles.legendItem}>
-          <span className={styles.legendMarker}>📍</span>
+          <span className={`${styles.legendMarker} ${styles.legendToday}`} />
           <span>Current Day</span>
         </div>
         <div className={styles.legendItem}>
-          <span className={styles.legendMarker}>🔹</span>
+          <span className={`${styles.legendMarker} ${styles.legendEvent}`} />
           <span>Public Event</span>
         </div>
         <div className={styles.legendItem}>
-          <span className={styles.legendMarker}>📝</span>
+          <span className={`${styles.legendMarker} ${styles.legendNote}`} />
           <span>Personal Note</span>
         </div>
       </div>

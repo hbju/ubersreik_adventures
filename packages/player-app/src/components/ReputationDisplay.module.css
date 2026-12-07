@@ -1,259 +1,280 @@
+/* Reputation: a dark window between the nav rail and the action bar. Each
+   faction is a stone card with a Classic reputation bar; the faction's
+   description is reading text, so it sits on parchment. */
 .container {
-    color: #d4af37;
-    font-family: 'Cinzel', serif;
+    position: fixed;
+    top: 10px;
+    bottom: var(--actionbar-space);
+    left: calc(var(--nav-width) + 22px);
+    right: 22px;
+    max-width: 1180px;
     margin: 0 auto;
-    height: 100%;
-    width: 70%;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    overflow-y: auto;
-    left: 50%;
-    transform: translateX(-50%);
-    position: absolute;
+    border: 12px solid transparent;
+    border-image: var(--skin-dialog);
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.8));
+    font-family: var(--font-ui);
+    color: var(--c-text);
 }
 
 .header {
+    flex: none;
+    padding: 6px 16px 10px;
     text-align: center;
-    margin-bottom: 30px;
-    padding-bottom: 20px;
-    border-bottom: 2px solid #8b6914;
+    background: var(--tex-divider) center bottom / min(100%, 520px) 12px no-repeat;
 }
 
 .header h2 {
-    margin: 0 0 10px 0;
-    font-size: 28px;
-    color: #d4af37;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 2px;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .subtitle {
-    color: #888;
-    font-size: 14px;
-    margin: 0;
+    margin: 0 0 6px;
+    font-size: 0.87rem;
+    color: var(--c-text-dim);
 }
 
 .content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 14px;
+    padding: 10px 12px 12px;
 }
 
 .section {
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 12px;
-    padding: 20px;
-    border: 2px solid #555;
+    flex: none;
 }
 
 .sectionTitle {
-    margin: 0 0 15px 0;
-    font-size: 18px;
-    color: #d4af37;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #555;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 8px;
+    padding: 0 2px 5px;
+    border-bottom: 1px solid #000;
+    box-shadow: 0 1px 0 rgba(160, 150, 130, 0.25);
+    font-family: var(--font-ui);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .factionsGrid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 15px;
+    gap: 8px;
+}
+
+.factionsGridCompact {
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
 }
 
 .factionCard {
-    background: linear-gradient(135deg, #2c1810 0%, #3e2723 100%);
-    border: 2px solid #8b6914;
-    border-radius: 10px;
-    padding: 15px;
-    transition: all 0.2s;
-}
-
-.factionCard:hover {
-    border-color: #d4af37;
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
-    transform: translateY(-2px);
+    padding: 6px 8px 8px;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-slate);
 }
 
 .factionHeader {
     display: flex;
     align-items: center;
-    margin-bottom: 12px;
+    gap: 12px;
 }
 
 .factionIcon {
-    font-size: 36px;
-    margin-right: 12px;
-    min-width: 45px;
-    text-align: center;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
 }
 
 .factionIconImage {
-    width: 40px;
-    height: 40px;
-    scale: 1.3;
-    border-radius: 20px;
+    width: 42px;
+    height: 42px;
+    border-radius: 3px;
     object-fit: cover;
+    border: 1px solid #000;
+    box-shadow: 0 0 0 1px rgba(150, 140, 120, 0.6), 0 1px 3px rgba(0, 0, 0, 0.8);
+    box-sizing: border-box;
 }
 
 .factionInfo {
     flex: 1;
+    min-width: 0;
 }
 
 .factionName {
-    font-weight: bold;
-    font-size: 16px;
-    color: #d4af37;
-    margin-bottom: 2px;
+    font-size: 1.05rem;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .factionCategory {
-    font-size: 12px;
-    color: #888;
+    font-size: 0.8rem;
+    color: var(--c-text-dim);
 }
+
+/* ---- Standing: a reputation bar with the level name inside it ----------- */
 
 .standingBadge {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    padding: 10px 15px;
-    border-radius: 8px;
-    min-width: 80px;
+    gap: 10px;
+    flex: none;
+    --bar-color: var(--c-gold);
+}
+
+.standingBar {
+    width: 260px;
+    height: 18px;
+}
+
+.standingBadge .standingLabel {
+    font-size: 0.78rem;
+    line-height: 16px;
 }
 
 .standingValue {
-    font-size: 22px;
-    font-weight: bold;
-    line-height: 1;
+    min-width: 40px;
+    font-size: 1.05rem;
+    text-align: right;
+    color: #fff;
+    text-shadow: var(--shadow-text);
 }
 
-.standingLabel {
-    font-size: 10px;
-    text-transform: uppercase;
-    margin-top: 4px;
-    letter-spacing: 0.5px;
-}
+.standingBadge[data-tier='hostile'] { --bar-color: var(--c-bad); }
+.standingBadge[data-tier='wary'] { --bar-color: var(--c-warn); }
+.standingBadge[data-tier='neutral'] { --bar-color: var(--c-gold); }
+.standingBadge[data-tier='friendly'] { --bar-color: var(--c-good); }
+.standingBadge[data-tier='trusted'] { --bar-color: var(--c-good); }
+.standingBadge[data-tier='champion'] { --bar-color: var(--c-info); }
+
+/* ---- What the party knows about the faction: parchment ------------------ */
 
 .factionContent {
     display: flex;
     flex-direction: row;
-    gap: 10px;
+    gap: 18px;
+    margin-top: 8px;
+    padding: 6px 12px 8px;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-parchment);
+    color: var(--c-ink);
+    text-shadow: none;
 }
 
 .factionDescription {
-    font-size: 13px;
-    color: #ccc;
-    line-height: 1.5;
-    font-family: 'Georgia', serif;
-    padding-top: 10px;
-    border-top: 1px solid #555;
-    width: 60%;
-    min-width: 60%;
+    flex: 3;
+    min-width: 0;
+    font-family: var(--font-prose);
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: var(--c-ink);
 }
 
 .factionNotes {
-    font-size: 15px;
-    font-family: 'Georgia', serif;
-    color: #999;
-    padding-top: 10px;
-    width: 40%;
-    min-width: 40%;
+    flex: 2;
+    min-width: 0;
+    padding-left: 16px;
+    border-left: 1px solid rgba(43, 26, 11, 0.3);
+    font-family: var(--font-prose);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--c-ink);
 }
 
-/* Rumored Faction Styles */
-.rumoredCard {
-    background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%);
-    border-color: #666;
+.noteLabel {
+    font-family: var(--font-ui);
+    font-size: 0.87rem;
+    font-weight: 400;
+    color: var(--c-ink-title);
 }
+
+/* ---- Rumoured factions --------------------------------------------------- */
 
 .rumoredCard .factionName {
-    color: #aaa;
+    color: var(--c-text);
+}
+
+.rumoredCard .factionIcon,
+.unknownCard .factionIcon {
+    filter: grayscale(0.7);
 }
 
 .rumoredBadge {
-    background: rgba(100, 100, 100, 0.4);
-    color: #999;
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    flex: none;
+    padding: 1px 8px 2px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(160, 150, 130, 0.35);
+    font-size: 0.78rem;
+    color: var(--c-text-dim);
 }
 
-.rumoredDescription {
-    font-size: 13px;
-    color: #777;
+.rumoredDescription,
+.unknownDescription {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(0, 0, 0, 0.8);
+    box-shadow: inset 0 1px 0 rgba(160, 150, 130, 0.18);
+    font-family: var(--font-prose);
+    font-size: 1.02rem;
     font-style: italic;
-    line-height: 1.5;
-    font-family: 'Georgia', serif;
-    padding-top: 10px;
-    border-top: 1px solid #444;
-    filter: blur(0px);
+    line-height: 1.45;
+    color: var(--c-text-dim);
 }
 
-/* Unknown Faction Styles */
+/* ---- Undiscovered factions ----------------------------------------------- */
+
 .unknownCard {
-    background: linear-gradient(135deg, #1a1a1a 0%, #252525 100%);
-    border-color: #444;
     opacity: 0.7;
 }
 
-.unknownCard .factionIcon {
-    filter: blur(1px);
-}
-
 .unknownCard .factionName {
-    color: #666;
+    color: var(--c-text-dim);
 }
 
 .unknownDescription {
-    font-size: 13px;
-    color: #555;
-    font-style: italic;
-    line-height: 1.5;
-    font-family: 'Georgia', serif;
-    padding-top: 10px;
-    border-top: 1px solid #333;
+    color: var(--c-text-mute);
 }
 
-/* Empty State */
 .emptyState {
-    text-align: center;
     padding: 60px 20px;
-    color: #666;
+    text-align: center;
     font-style: italic;
+    color: var(--c-text-mute);
 }
 
-/* Scrollbar styling */
-.content::-webkit-scrollbar {
-    width: 10px;
-}
-
-.content::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.3);
-}
-
-.content::-webkit-scrollbar-thumb {
-    background: #8b6914;
-    border-radius: 5px;
-}
-
-.content::-webkit-scrollbar-thumb:hover {
-    background: #d4af37;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .factionsGrid {
-        grid-template-columns: 1fr;
+@media (max-width: 1100px) {
+    .standingBar {
+        width: 170px;
     }
 
-    .factionCard {
-        padding: 12px;
+    .factionContent {
+        flex-direction: column;
+        gap: 8px;
     }
 
-    .factionIcon {
-        font-size: 28px;
-        min-width: 35px;
+    .factionNotes {
+        padding-left: 0;
+        border-left: 0;
     }
 }

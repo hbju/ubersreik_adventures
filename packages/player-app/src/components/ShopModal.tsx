@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Armor, Weapon, Item, Currency, useGameData } from '@wfrp/shared';
+import { Armor, Weapon, Item, Currency, useGameData, Icon, IconName, iconForArmor, iconForWeapon, iconForItem } from '@wfrp/shared';
 import styles from './ShopModal.module.css';
 
 interface ShopModalProps {
@@ -60,6 +60,12 @@ export const ShopModal: React.FC<ShopModalProps> = ({
         return 'Item';
     };
 
+    const getItemIcon = (item: Armor | Weapon | Item): IconName => {
+        if ('ap' in item) return iconForArmor(item);
+        if ('damage' in item) return iconForWeapon(item);
+        return iconForItem(item);
+    };
+
     const getItemDetails = (item: Armor | Weapon | Item): React.ReactNode => {
         if ('ap' in item) {
             // It's armor
@@ -106,12 +112,12 @@ export const ShopModal: React.FC<ShopModalProps> = ({
             <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
                 <div className={styles.header}>
                     <h2>Shop Inventory</h2>
-                    <button className={styles.closeButton} onClick={onClose}>×</button>
+                    <button className={`wow-close ${styles.closeButton}`} onClick={onClose}>×</button>
                 </div>
 
                 <div className={styles.body}>
                     <div className={styles.currencyDisplay}>
-                        <span className={styles.label}>Your Currency:</span>
+                        <span className={styles.label}><Icon name="item.coin" size={22} framed />Your Currency:</span>
                         <div className={styles.currency}>
                             <span className={styles.gc}>{playerCurrency.gc} GC</span>
                             <span className={styles.ss}>{playerCurrency.ss} SS</span>
@@ -128,9 +134,12 @@ export const ShopModal: React.FC<ShopModalProps> = ({
                                 return (
                                     <div key={item.id} className={styles.shopItem}>
                                         <div className={styles.itemHeader}>
-                                            <div>
-                                                <h3 className={styles.itemName}>{item.name}</h3>
-                                                <span className={styles.itemType}>{getItemType(item)}</span>
+                                            <div className={styles.itemTitle}>
+                                                <Icon name={getItemIcon(item)} size={36} framed />
+                                                <div>
+                                                    <h3 className={styles.itemName}>{item.name}</h3>
+                                                    <span className={styles.itemType}>{getItemType(item)}</span>
+                                                </div>
                                             </div>
                                             <div className={styles.priceSection}>
                                                 <span className={styles.price}>{item.price}</span>

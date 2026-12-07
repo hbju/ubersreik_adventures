@@ -30,7 +30,7 @@ export function SkillCodexDisplay({ data }: SkillCodexDisplayProps) {
         </span>
         {skill.classification && (
           <span className={styles.tag}>
-            {skill.classification === 'advanced' ? '⚡ Advanced' : '📗 Basic'}
+            {skill.classification === 'advanced' ? 'Advanced' : 'Basic'}
           </span>
         )}
       </div>

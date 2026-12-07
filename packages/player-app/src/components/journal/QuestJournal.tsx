@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
-import { Quest, QuestStatus, QuestObjective, Location, MapPinState, useDebouncedCallback } from '@wfrp/shared';
+import { Quest, QuestStatus, QuestObjective, Location, MapPinState, useDebouncedCallback, Icon } from '@wfrp/shared';
 import { ObjectiveItem } from './ObjectiveItem';
 import styles from './QuestJournal.module.css';
 
@@ -170,7 +170,7 @@ export const QuestJournal: React.FC<QuestJournalProps> = ({
             {/* Left Panel - Quest List */}
             <div className={styles.questListPanel}>
                 <div className={styles.panelHeader}>
-                    <h2>📜 Quest Journal</h2>
+                    <h2><Icon name="nav.quests" size={26} framed /> Quest Journal</h2>
                     <input
                         type="text"
                         className={styles.searchInput}
@@ -236,7 +236,7 @@ export const QuestJournal: React.FC<QuestJournalProps> = ({
             <div className={styles.questDetailPanel}>
                 {!selectedQuest ? (
                     <div className={styles.emptyState}>
-                        <p>📜</p>
+                        <p><Icon name="nav.quests" size={56} /></p>
                         <p>Select a quest or create a new one</p>
                     </div>
                 ) : (
@@ -312,7 +312,7 @@ export const QuestJournal: React.FC<QuestJournalProps> = ({
                                 className={styles.deleteButton}
                                 onClick={handleDeleteQuest}
                             >
-                                🗑️ Delete
+                                Delete
                             </button>
                         </div>
                     </div>

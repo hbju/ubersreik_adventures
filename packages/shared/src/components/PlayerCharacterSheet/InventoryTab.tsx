@@ -14,6 +14,8 @@ import {
     toggleItemEquipped
 } from '@wfrp/shared';
 import './InventoryTab.css';
+import { Icon } from '../../theme/Icon';
+import { iconForWeapon, iconForArmor, iconForItem } from '../../theme/gameIcons';
 
 interface InventoryTabProps {
     character: Character;
@@ -312,7 +314,7 @@ export const InventoryTab: React.FC<InventoryTabProps> = ({
                                                 onClick={() => handleWeaponEquipToggle(weapon.id)}
                                                 title={isWeaponEquipped(weapon.id) ? 'Unequip' : 'Equip'}
                                             >
-                                                {isWeaponEquipped(weapon.id) ? '⚔️' : '✖️'}
+                                                <Icon name={iconForWeapon(weapon)} size={34} />
                                             </button>
                                         </div>
                                         <div className="item-main">
@@ -390,7 +392,7 @@ export const InventoryTab: React.FC<InventoryTabProps> = ({
                                                 onClick={() => handleArmorEquipToggle(armor.id)}
                                                 title={isArmorEquipped(armor.id) ? 'Unequip' : 'Equip'}
                                             >
-                                                {isArmorEquipped(armor.id) ? '🛡️' : '✖️'}
+                                                <Icon name={iconForArmor(armor)} size={34} />
                                             </button>
                                         </div>
                                         <div className="item-main">
@@ -470,7 +472,7 @@ export const InventoryTab: React.FC<InventoryTabProps> = ({
                                                 onClick={() => handleItemEquipToggle(item.id)}
                                                 title={isItemEquipped(item.id) ? 'Unequip' : 'Equip'}
                                             >
-                                                {isItemEquipped(item.id) ? '✓' : '✖️'}
+                                                <Icon name={iconForItem(item)} size={34} />
                                             </button>
                                         </div>
                                         <div className="item-main">
@@ -519,7 +521,7 @@ export const InventoryTab: React.FC<InventoryTabProps> = ({
             {showPurchaseButton && onPurchaseClick && (
                 <div className="shop-section">
                     <button className="shop-button" onClick={onPurchaseClick}>
-                        🛒 Visit Shop
+                        <Icon name="action.shop" size={22} framed /> Visit Shop
                     </button>
                 </div>
             )}

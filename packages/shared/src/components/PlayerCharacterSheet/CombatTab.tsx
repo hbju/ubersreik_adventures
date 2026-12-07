@@ -12,6 +12,8 @@ import {
     getTalentDamageBonus
 } from '@wfrp/shared';
 import './CombatTab.css';
+import { Icon } from '../../theme/Icon';
+import { iconForWeapon, iconForCondition } from '../../theme/gameIcons';
 import { CodexPopupTrigger } from '../codex/CodexPopup';
 
 interface CombatTabProps {
@@ -283,7 +285,7 @@ export const CombatTab: React.FC<CombatTabProps> = ({
                             onClick={handleDodge}
                             title={`Dodge (${getDodgeSkill().value})`}
                         >
-                            🏃 Dodge ({getDodgeSkill().value})
+                            <Icon name="action.dodge" size={22} framed /> Dodge ({getDodgeSkill().value})
                         </button>
                         {equippedWeapons.filter(w => !isRangedWeapon(w)).length > 0 && (
                             <button
@@ -291,7 +293,7 @@ export const CombatTab: React.FC<CombatTabProps> = ({
                                 onClick={() => handleParry(getBestMeleeSkill().weapon!)}
                                 title={`Parry with ${getBestMeleeSkill().weapon?.name}`}
                             >
-                                🛡️ Parry ({getBestMeleeSkill().value})
+                                <Icon name="action.parry" size={22} framed /> Parry ({getBestMeleeSkill().value})
                             </button>
                         )}
                     </div>
@@ -317,6 +319,7 @@ export const CombatTab: React.FC<CombatTabProps> = ({
                                     title="Drag to Action Bar to create quick slot"
                                 >
                                     <div className="weapon-header">
+                                        <Icon name={iconForWeapon(weapon)} size={36} framed className="weapon-icon" />
                                         <span className="weapon-name">{weapon.name}</span>
                                         <span className="weapon-group">{weapon.group}</span>
                                     </div>
@@ -354,7 +357,7 @@ export const CombatTab: React.FC<CombatTabProps> = ({
                                                 onClick={() => handleWeaponAttack(weapon)}
                                                 title="Roll to Attack"
                                             >
-                                                ⚔️ Attack
+                                                Attack
                                             </button>
                                             {!isRanged && (
                                                 <button
@@ -362,7 +365,7 @@ export const CombatTab: React.FC<CombatTabProps> = ({
                                                     onClick={() => handleParry(weapon)}
                                                     title="Roll to Parry"
                                                 >
-                                                    🛡️ Parry
+                                                    Parry
                                                 </button>
                                             )}
                                         </div>
@@ -453,10 +456,10 @@ export const CombatTab: React.FC<CombatTabProps> = ({
                             style={{
                                 width: `${(character.status.wounds.current / character.status.wounds.max) * 100}%`,
                                 backgroundColor: character.status.wounds.current <= character.status.wounds.max * 0.25
-                                    ? '#dc2626'
+                                    ? 'var(--c-bad)'
                                     : character.status.wounds.current <= character.status.wounds.max * 0.5
-                                        ? '#f59e0b'
-                                        : '#22c55e'
+                                        ? 'var(--c-warn)'
+                                        : 'var(--c-good)'
                             }}
                         />
                     </div>
@@ -476,6 +479,7 @@ export const CombatTab: React.FC<CombatTabProps> = ({
                         <div className="conditions-list">
                             {character.conditions.map((condition, index) => (
                                 <div key={`${condition.id}-${index}`} className="condition-item" title={getConditionDescription(condition.id)}>
+                                    <Icon name={iconForCondition(condition.id)} size={26} framed />
                                     <CodexPopupTrigger lookupId={`condition:${condition.id}`}>
                                         <span className="condition-name">{getConditionName(condition.id)}</span>
                                     </CodexPopupTrigger>

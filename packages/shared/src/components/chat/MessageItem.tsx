@@ -1,5 +1,6 @@
 import React from 'react';
 import { ChatMessage, DiceRollData } from '../../types/chat.types';
+import { Icon } from '../../theme/Icon';
 import styles from './MessageItem.module.css';
 
 export interface MessageItemProps {
@@ -29,7 +30,7 @@ const RollCard: React.FC<{ data: DiceRollData; senderName: string; isPrivate: bo
                 isPrivate && <span className={styles.privateLabel}>Private Roll</span>
             }
             <div className={styles.rollHeader}>
-                <span className={styles.diceIcon}>🎲</span>
+                <span className={styles.diceIcon}><Icon name="action.roll" size={20} framed /></span>
                 <span
                     className={styles.senderName}
                     style={senderColor ? { color: senderColor } : undefined}
@@ -80,8 +81,8 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message }) => {
 
     if (type === 'error') {
         return (
-            <div className={'styles.messageItem ${styles.errorMessage}'}>
-                <span className={styles.messageContent}>⚠️ {content}</span>
+            <div className={`${styles.messageItem} ${styles.errorMessage}`}>
+                <span className={styles.messageContent}>{content}</span>
             </div>
         );
     }

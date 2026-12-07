@@ -1,14 +1,14 @@
 .combat-tab {
     display: grid;
     grid-template-columns: 1fr 300px 300px;
-    gap: 1rem;
+    gap: 10px;
 }
 
 @media (max-width: 1200px) {
     .combat-tab {
         grid-template-columns: 1fr 1fr;
     }
-    
+
     .silhouette-panel {
         grid-column: 1 / -1;
     }
@@ -21,25 +21,25 @@
 }
 
 .combat-panel {
-    background: rgba(44, 24, 16, 0.8);
-    border: 2px solid #5a3d1f;
-    border-radius: 4px;
-    padding: 1rem;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-slate);
+    padding: 8px 12px 10px;
 }
 
 /* ========== WEAPONS PANEL ========== */
 .weapons-list {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 8px;
 }
 
 .weapon-card {
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid #5a3d1f;
-    border-radius: 4px;
-    padding: 0.75rem;
-    cursor: grab;
+    padding: 8px 10px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+    transition: box-shadow 0.12s;
 }
 
 .weapon-card:active {
@@ -47,360 +47,358 @@
 }
 
 .weapon-card[draggable="true"]:hover {
-    border-color: #8b6914;
-    background: rgba(30, 20, 10, 0.4);
+    cursor: grab;
+    box-shadow: 0 0 0 1px rgba(255, 209, 0, 0.45);
 }
 
 .weapon-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 0.5rem;
+    gap: 10px;
+    margin-bottom: 6px;
 }
 
 .weapon-name {
-    color: #d4af37;
-    font-weight: bold;
-    font-size: 1rem;
+    flex: 1;
+    font-size: 1.05rem;
+    color: #fff;
+    text-shadow: var(--shadow-text-soft);
 }
 
 .weapon-group {
-    color: #8b6914;
-    font-size: 0.85rem;
-    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--c-text-mute);
 }
 
 .weapon-stats {
     display: flex;
-    gap: 1rem;
-    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin-bottom: 4px;
 }
 
 .weapon-stat {
     display: flex;
-    gap: 0.25rem;
+    gap: 5px;
+    align-items: baseline;
 }
 
 .stat-label {
-    color: #6b5c4c;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    color: var(--c-gold-soft);
 }
 
 .stat-value {
-    color: #e8dcc4;
-    font-size: 0.85rem;
-    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--c-text);
 }
 
 .weapon-qualities {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
 }
 
 .qualities-label {
-    color: #6b5c4c;
-    margin-right: 0.25rem;
+    margin-right: 5px;
+    font-size: 0.8rem;
+    color: var(--c-gold-soft);
 }
 
 .qualities-list {
-    color: #b8a88c;
-    font-style: italic;
+    color: var(--c-text-dim);
 }
 
 .quality-tag {
+    color: var(--c-q-uncommon);
+    border-bottom: 1px dotted rgba(30, 255, 0, 0.5);
     cursor: help;
-    border-bottom: 1px dotted #8b6914;
-    transition: color 0.2s, border-color 0.2s;
 }
 
 .quality-tag:hover {
-    color: #c9a227;
-    border-color: #c9a227;
+    color: #fff;
 }
 
-/* ========== SILHOUETTE PANEL ========== */
+/* ========== ARMOUR SILHOUETTE ========== */
 .silhouette-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: 10px;
 }
 
 .body-silhouette {
-    width: 180px;
-    height: auto;
+    width: 100%;
+    max-width: 200px;
 }
 
 .body-part {
-    fill: rgba(90, 61, 31, 0.5);
-    stroke: #8b6914;
+    fill: rgba(0, 0, 0, 0.55);
+    stroke: var(--c-metal);
     stroke-width: 2;
-    transition: fill 0.2s;
+    transition: fill 0.12s, stroke 0.12s;
 }
 
 .body-part:hover {
-    fill: rgba(139, 105, 20, 0.5);
+    fill: rgba(255, 196, 60, 0.18);
+    stroke: var(--c-gold);
 }
 
 .ap-text {
-    fill: #d4af37;
-    font-size: 18px;
-    font-weight: bold;
+    fill: #fff;
+    font-family: var(--font-ui);
+    font-size: 20px;
     text-anchor: middle;
-    dominant-baseline: middle;
-    font-family: 'IM Fell English', Georgia, serif;
+    pointer-events: none;
 }
 
 .ap-text-small {
-    font-size: 14px;
+    font-size: 15px;
 }
 
 .silhouette-legend {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 0.5rem;
+    gap: 4px;
     width: 100%;
 }
 
 .legend-item {
     display: flex;
     justify-content: space-between;
-    padding: 0.25rem 0.5rem;
-    background: rgba(0, 0, 0, 0.2);
+    padding: 3px 8px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #000;
     border-radius: 3px;
 }
 
 .legend-label {
-    color: #8b6914;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    color: var(--c-gold-soft);
 }
 
 .legend-value {
-    color: #d4af37;
-    font-weight: bold;
+    color: #fff;
 }
 
-/* ========== STATUS PANEL ========== */
+/* ========== COMBAT STATUS ========== */
 .wounds-section {
-    margin-bottom: 1rem;
+    margin-bottom: 12px;
 }
 
 .wounds-label {
-    color: #8b6914;
-    font-size: 0.9rem;
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: 2px;
+    font-size: 0.8rem;
+    color: var(--c-gold-soft);
 }
 
 .wounds-control {
     display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 1.5rem;
-    margin-bottom: 0.5rem;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 6px;
 }
 
 .wounds-current {
-    color: #e8dcc4;
-    font-weight: bold;
+    font-size: 1.7rem;
+    line-height: 1;
+    color: #fff;
+    text-shadow: var(--shadow-text);
 }
 
 .wounds-separator {
-    color: #6b5c4c;
+    color: var(--c-text-mute);
 }
 
 .wounds-max {
-    color: #8b6914;
+    font-size: 1.2rem;
+    color: var(--c-text-dim);
 }
 
 .wounds-input {
-    width: 60px;
-    padding: 0.25rem;
+    width: 58px;
+    padding: 2px 4px;
+    font-family: var(--font-ui);
+    font-size: 1.3rem;
     text-align: center;
-    font-family: inherit;
-    font-size: 1.25rem;
-    font-weight: bold;
-    color: #e8dcc4;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid #5a3d1f;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid var(--c-stone-500);
     border-radius: 3px;
 }
 
+/* Health bar, as on a Classic unit frame */
 .wounds-bar {
-    height: 12px;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid #5a3d1f;
-    border-radius: 6px;
+    height: 14px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #000;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(160, 150, 130, 0.45), inset 0 0 4px #000;
     overflow: hidden;
 }
 
 .wounds-fill {
     height: 100%;
-    transition: width 0.3s, background-color 0.3s;
+    background-image: var(--tex-statusbar);
+    background-size: 100% 100%;
+    background-blend-mode: multiply;
+    transition: width 0.3s ease;
 }
 
 .advantage-section {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.5rem;
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 4px;
-    margin-bottom: 1rem;
+    padding: 5px 10px;
+    margin-bottom: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #000;
+    border-radius: 3px;
 }
 
 .advantage-label {
-    color: #8b6914;
+    font-size: 0.85rem;
+    color: var(--c-gold-soft);
 }
 
 .advantage-value {
-    color: #d4af37;
-    font-size: 1.25rem;
-    font-weight: bold;
+    font-size: 1.3rem;
+    color: #fff;
 }
 
-/* ========== CONDITIONS ========== */
 .conditions-section {
-    border-top: 1px solid #5a3d1f;
-    padding-top: 0.75rem;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.8);
+    box-shadow: inset 0 1px 0 rgba(160, 150, 130, 0.2);
 }
 
 .conditions-title {
-    margin: 0 0 0.5rem 0;
-    color: #8b6914;
-    font-size: 0.9rem;
+    margin: 0 0 6px;
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--c-gold-soft);
+    text-transform: none;
+    letter-spacing: 0;
 }
 
 .conditions-list {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    flex-direction: column;
+    gap: 4px;
 }
 
+/* A debuff row */
 .condition-item {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
-    padding: 0.25rem 0.5rem;
-    background: rgba(139, 0, 0, 0.3);
-    border: 1px solid #8b0000;
-    border-radius: 4px;
+    gap: 8px;
+    padding: 3px 8px 3px 3px;
+    background: linear-gradient(90deg, rgba(140, 16, 16, 0.5), rgba(140, 16, 16, 0.12));
+    border: 1px solid #000;
+    border-radius: 3px;
+    cursor: help;
 }
 
 .condition-item:hover {
-    background: rgba(139, 0, 0, 0.5);
-    border-color: #a00000;
+    background: linear-gradient(90deg, rgba(211, 43, 30, 0.6), rgba(140, 16, 16, 0.2));
 }
 
 .condition-name {
-    color: #ff6b6b;
-    font-size: 0.85rem;
+    flex: 1;
+    color: #ffd0c8;
 }
 
 .condition-stack {
-    color: #ffb3b3;
-    font-size: 0.75rem;
+    color: #fff;
+    font-size: 0.95rem;
 }
 
-.empty-message {
-    color: #6b5c4c;
+.combat-tab .empty-message {
+    font-family: var(--font-prose);
     font-style: italic;
+    color: var(--c-text-mute);
     text-align: center;
-    padding: 1rem;
+    padding: 0.8rem;
+    margin: 0;
 }
 
-/* ========== DEFENSE ACTIONS PANEL ========== */
+/* ========== QUICK DEFENSE ========== */
 .defense-actions-panel {
     grid-column: 1 / -1;
 }
 
 .defense-actions {
     display: flex;
-    gap: 1rem;
     justify-content: center;
+    gap: 14px;
     flex-wrap: wrap;
 }
 
-.defense-button {
-    display: flex;
+/* Shared red-button skin for the combat actions (explicit, so it also works in the GM app) */
+.defense-button,
+.weapon-action-button {
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
+    justify-content: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 5px 14px 6px;
+    border: 0 solid transparent;
+    border-width: 0 12px;
+    border-image: var(--skin-button);
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
+    text-transform: none;
+    letter-spacing: 0;
+    cursor: var(--cursor-pointer);
+    transition: filter 0.12s, color 0.12s;
+}
+
+.defense-button {
+    min-width: 180px;
+    min-height: 36px;
     font-size: 1rem;
-    font-weight: bold;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border: 2px solid;
 }
 
-.defense-button.dodge-button {
-    background: linear-gradient(to bottom, #2d5a27, #1e3d1a);
-    border-color: #4a8c42;
-    color: #c8e6c5;
+.defense-button:hover,
+.weapon-action-button:hover {
+    color: #fff;
+    filter: brightness(1.22);
 }
 
-.defense-button.dodge-button:hover {
-    background: linear-gradient(to bottom, #3a7332, #2a5224);
-    box-shadow: 0 0 12px rgba(74, 140, 66, 0.5);
-    transform: translateY(-2px);
+.defense-button:active,
+.weapon-action-button:active {
+    border-image: var(--skin-button-down);
 }
 
-.defense-button.parry-button {
-    background: linear-gradient(to bottom, #4a3d8c, #362e66);
-    border-color: #6b5cb8;
-    color: #d4cef0;
+/* Defensive actions are steel-blue rather than blood-red */
+.defense-button.dodge-button,
+.defense-button.parry-button,
+.weapon-action-button.parry-button {
+    filter: hue-rotate(205deg) saturate(0.5) brightness(1.1);
 }
 
-.defense-button.parry-button:hover {
-    background: linear-gradient(to bottom, #5c4da8, #443980);
-    box-shadow: 0 0 12px rgba(107, 92, 184, 0.5);
-    transform: translateY(-2px);
+.defense-button.dodge-button:hover,
+.defense-button.parry-button:hover,
+.weapon-action-button.parry-button:hover {
+    filter: hue-rotate(205deg) saturate(0.6) brightness(1.4);
 }
 
-/* ========== WEAPON ACTIONS ========== */
 .weapon-actions {
     display: flex;
-    gap: 0.5rem;
-    margin-top: 0.75rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid rgba(90, 61, 31, 0.5);
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.8);
+    box-shadow: inset 0 1px 0 rgba(160, 150, 130, 0.15);
 }
 
 .weapon-action-button {
     flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.85rem;
-    font-weight: bold;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    border: 1px solid;
-}
-
-.weapon-action-button.attack-button {
-    background: linear-gradient(to bottom, #8c2727, #5a1a1a);
-    border-color: #b33333;
-    color: #f0c8c8;
-}
-
-.weapon-action-button.attack-button:hover {
-    background: linear-gradient(to bottom, #a82d2d, #6e2020);
-    box-shadow: 0 0 10px rgba(179, 51, 51, 0.5);
-    transform: translateY(-1px);
-}
-
-.weapon-action-button.parry-button {
-    background: linear-gradient(to bottom, #4a3d8c, #362e66);
-    border-color: #6b5cb8;
-    color: #d4cef0;
-}
-
-.weapon-action-button.parry-button:hover {
-    background: linear-gradient(to bottom, #5c4da8, #443980);
-    box-shadow: 0 0 10px rgba(107, 92, 184, 0.5);
-    transform: translateY(-1px);
 }

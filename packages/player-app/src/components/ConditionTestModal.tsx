@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styles from './ConditionTestModal.module.css';
-import { Character } from '@wfrp/shared';
+import { Character, Icon, iconForCondition } from '@wfrp/shared';
 import { rolld100, calculateSuccessLevel } from '@wfrp/shared';
 
 interface ConditionTestModalProps {
@@ -77,10 +77,13 @@ export const ConditionTestModal: React.FC<ConditionTestModalProps> = ({
   return (
     <div className={styles.modalBackdrop}>
       <div className={styles.modalContent}>
-        <button className={styles.closeButton} onClick={handleCancel}>×</button>
+        <button className={`wow-close ${styles.closeButton}`} onClick={handleCancel}>×</button>
 
         <div className={styles.header}>
-          <h2>Condition Test: {conditionName}</h2>
+          <div className={styles.headerTitle}>
+            <Icon name={iconForCondition(conditionId)} size={36} framed />
+            <h2>Condition Test: {conditionName}</h2>
+          </div>
           {conditionCount > 1 && <p className={styles.conditionCount}>({conditionCount} instances)</p>}
         </div>
 
@@ -129,7 +132,7 @@ export const ConditionTestModal: React.FC<ConditionTestModalProps> = ({
 
         {phase === 'result' && roll !== null && (
           <div className={styles.resultPhase}>
-            <div className={styles.rollResult}>
+            <div className={`${styles.rollResult} ${successLevel >= 0 ? styles.success : styles.failure}`}>
               <div className={styles.rollDisplay}>
                 <span className={styles.rollLabel}>Roll:</span>
                 <span className={styles.rollValue}>{roll}</span>
@@ -163,7 +166,8 @@ export const ConditionTestModal: React.FC<ConditionTestModalProps> = ({
                 {rollHistory.map((entry, index) => (
                   <div key={index} className={styles.historyEntry}>
                     <span className={styles.historyType}>
-                      {entry.type === 'fortune' ? '🍀 Fortune Reroll' : entry.type === 'corruption' ? '💀 Corruption Reroll' : '🎲 Initial Roll'}
+                      <Icon name={entry.type === 'fortune' ? 'stat.fate' : entry.type === 'corruption' ? 'stat.corruption' : 'action.roll'} size={18} framed />
+                      {entry.type === 'fortune' ? 'Fortune Reroll' : entry.type === 'corruption' ? 'Corruption Reroll' : 'Initial Roll'}
                     </span>
                     <span className={styles.historyRoll}>{entry.roll}</span>
                     <span className={`${styles.historySL} ${entry.sl >= 0 ? styles.success : styles.failure}`}>
@@ -177,12 +181,12 @@ export const ConditionTestModal: React.FC<ConditionTestModalProps> = ({
             <div className={styles.rerollSection}>
               {canReroll && character.status.fortune.current > 0 && (
                 <button className={styles.rerollButton} onClick={() => handleReroll('fortune')}>
-                  🍀 Spend Fortune Point to Reroll
+                  <Icon name="stat.fate" size={18} framed /> Spend Fortune Point to Reroll
                 </button>
               )}
               {canReroll && character.status.corruption.current > 0 && (
                 <button className={styles.rerollButton} onClick={() => handleReroll('corruption')}>
-                  💀 Spend Corruption Point to Reroll
+                  <Icon name="stat.corruption" size={18} framed /> Spend Corruption Point to Reroll
                 </button>
               )}
               {!canReroll && <p className={styles.rerollUsed}>Reroll already used for this test</p>}

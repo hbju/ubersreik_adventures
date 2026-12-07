@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '@wfrp/shared';
 import styles from './MapTransitionOverlay.module.css';
 
 interface MapTransitionOverlayProps {
@@ -46,7 +47,7 @@ export const MapTransitionOverlay: React.FC<MapTransitionOverlayProps> = ({
     return (
         <div className={`${styles.transitionOverlay} ${isFadingOut ? styles.fadeOut : ''}`}>
             <div className={styles.transitionContent}>
-                <div className={styles.travelIcon}>🚶</div>
+                <div className={styles.travelIcon}><Icon name="item.boots" size={56} framed /></div>
                 <div className={styles.travelText}>
                     {t('map.transition.traveling', 'Traveling...')}
                 </div>

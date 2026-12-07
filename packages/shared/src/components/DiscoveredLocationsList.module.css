@@ -1,189 +1,247 @@
+/* Side list of discovered locations. The host slot draws the dark frame;
+   this fills it with a header, the type filters and an inset scrolling list. */
 .listContainer {
     position: absolute;
-    top: 0;
-    right: 0;
-    height: 100%;
-    width: 25vw;
-    background: linear-gradient(135deg, #2c1810 0%, #1a1410 100%);
-    border-left: 2px solid #8b6914;
-    color: #d4af37;
-    font-family: 'Cinzel', serif;
-    overflow-y: auto;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+    padding: 10px 18px 14px 10px;
+    overflow: hidden;
+    font-family: var(--font-ui);
+    color: var(--c-text);
 }
 
 .listHeader {
-    padding: 20px;
-    border-bottom: 2px solid #8b6914;
-    background: rgba(0, 0, 0, 0.3);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 2px 10px;
 }
 
 .title {
-    margin: 0 0 8px 0;
-    font-size: 20px;
-    font-weight: bold;
-    color: #d4af37;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .count {
     margin: 0;
-    font-size: 14px;
-    color: #b8941f;
+    font-size: 0.8rem;
+    color: var(--c-text-dim);
+    white-space: nowrap;
 }
 
 .searchBar {
-    margin-top: 12px;
+    grid-column: 1 / -1;
+    margin-top: 6px;
 }
 
 .searchInput {
-    width: 90%;
-    padding: 8px 12px;
-    border: 1px solid #8b6914;
-    border-radius: 4px;
-    background: rgba(0, 0, 0, 0.2);
-    color: #d4af37;
-    font-size: 14px;
-    font-family: inherit;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px 8px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid var(--c-stone-500);
+    border-radius: 3px;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.9);
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    color: #fff;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.searchInput::placeholder {
+    color: var(--c-text-mute);
+}
+
+.searchInput:focus {
+    border-color: var(--c-gold-dim);
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 6px rgba(255, 196, 60, 0.35);
+}
+
+/* ---- Type filters -------------------------------------------------------- */
+
 .filterSection {
-    padding: 16px 20px;
-    border-bottom: 1px solid #8b6914;
-    background: rgba(0, 0, 0, 0.2);
+    padding-top: 6px;
+    border-top: 1px solid #000;
+    box-shadow: inset 0 1px 0 rgba(160, 150, 130, 0.22);
 }
 
 .filterHeader {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    min-height: 20px;
+    margin-bottom: 6px;
 }
 
 .filterLabel {
-    font-size: 14px;
-    font-weight: bold;
-    color: #d4af37;
+    font-size: 0.8rem;
+    color: var(--c-text-dim);
 }
 
-.clearButton {
-    padding: 4px 12px;
-    background: transparent;
-    border: 1px solid #8b6914;
-    border-radius: 4px;
-    color: #d4af37;
-    font-size: 12px;
-    cursor: pointer;
-    transition: all 0.2s;
+.clearButton,
+button.clearButton {
+    min-height: 0;
+    padding: 0 2px;
+    border: 0;
+    border-image: none;
+    background: none;
+    filter: none;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
+    cursor: var(--cursor-pointer, pointer);
 }
 
-.clearButton:hover {
-    background: rgba(139, 105, 20, 0.3);
+.clearButton:hover:not(:disabled),
+.clearButton:active:not(:disabled) {
+    padding: 0 2px;
+    border-image: none;
+    filter: none;
+    color: #fff;
 }
 
 .tagFilters {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 4px;
 }
 
+/* Each type is a small toggle; the real checkbox is hidden. */
 .tagCheckbox {
+    position: relative;
     display: flex;
     align-items: center;
-    padding: 6px 12px;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid #8b6914;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.2s;
+    padding: 2px 8px 2px 3px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(160, 150, 130, 0.3);
+    cursor: var(--cursor-pointer, pointer);
+    transition: background-color 0.12s ease, box-shadow 0.12s ease;
 }
 
 .tagCheckbox:hover {
-    background: rgba(139, 105, 20, 0.2);
+    background: rgba(255, 196, 60, 0.14);
 }
 
 .tagCheckbox input[type="checkbox"] {
-    margin-right: 8px;
-    cursor: pointer;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tagCheckbox:has(input:checked) {
+    background: linear-gradient(180deg, rgba(255, 196, 60, 0.38), rgba(255, 196, 60, 0.12));
+    box-shadow: 0 0 0 1px var(--c-gold-dim);
+}
+
+.tagCheckbox:has(input:focus-visible) {
+    box-shadow: 0 0 0 1px var(--c-gold);
 }
 
 .tagLabel {
-    font-size: 13px;
-    color: #d4af37;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    color: var(--c-text-dim);
+    text-shadow: var(--shadow-text);
     text-transform: capitalize;
 }
 
+.tagCheckbox:hover .tagLabel,
+.tagCheckbox:has(input:checked) .tagLabel {
+    color: #fff;
+}
+
+/* ---- The list ------------------------------------------------------------ */
+
 .locationsList {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
-    padding: 12px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
-.locationsList::-webkit-scrollbar {
-    width: 8px;
-}
-
-.locationsList::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.3);
-}
-
-.locationsList::-webkit-scrollbar-thumb {
-    background: #8b6914;
-    border-radius: 4px;
-}
-
-.locationsList::-webkit-scrollbar-thumb:hover {
-    background: #b8941f;
-}
-
-.locationItem {
+.locationItem,
+button.locationItem {
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding: 12px;
-    margin-bottom: 8px;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid #8b6914;
-    border-radius: 6px;
-    color: #d4af37;
+    gap: 8px;
+    min-height: 0;
+    padding: 4px 8px 4px 5px;
+    border: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+    border-image: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    filter: none;
+    font-family: var(--font-ui);
+    font-size: 0.9rem;
+    line-height: 1.2;
+    color: var(--c-gold);
     text-align: left;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-family: inherit;
-    font-size: 14px;
+    text-shadow: var(--shadow-text);
+    cursor: var(--cursor-pointer, pointer);
+    transition: background-color 0.12s ease;
 }
 
-.locationItem:hover {
-    background: rgba(139, 105, 20, 0.3);
-    color: #d4af37;
-    border-color: #b8941f;
-    transform: translateX(4px);
+.locationItem:nth-child(even) {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.locationItem:hover:not(:disabled),
+.locationItem:active:not(:disabled) {
+    padding: 4px 8px 4px 5px;
+    border-image: none;
+    filter: none;
+    color: #fff;
+    background: linear-gradient(90deg, rgba(255, 196, 60, 0.3), rgba(255, 196, 60, 0.05));
 }
 
 .locationIcon {
-    font-size: 20px;
+    display: flex;
     flex-shrink: 0;
 }
 
 .locationName {
     flex: 1;
-    font-weight: 600;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .locationTag {
-    font-size: 11px;
-    padding: 4px 8px;
-    background: rgba(139, 105, 20, 0.3);
-    border-radius: 4px;
-    text-transform: uppercase;
-    color: #b8941f;
+    flex: none;
+    font-size: 0.74rem;
+    color: var(--c-text-mute);
+    text-transform: capitalize;
 }
 
 .emptyState {
-    padding: 40px 20px;
+    padding: 32px 18px;
     text-align: center;
-    color: #8b6914;
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--c-text-mute);
 }

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ChatMessage } from '../../types/chat.types';
 import MessageItem from './MessageItem';
+import { Icon } from '../../theme/Icon';
 import styles from './ChatBox.module.css';
 
 export interface ChatBoxProps {
@@ -61,10 +62,10 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
         <div className={styles.chatBox}>
             {showHeader && (
                 <div className={styles.chatHeader}>
-                    <span className={styles.chatTitle}>Chat</span>
+                    <span className={styles.chatTitle}><Icon name="nav.chat" size={18} framed />Chat</span>
                     {onClose && (
                         <button
-                            className={styles.closeButton}
+                            className={`wow-close ${styles.closeButton}`}
                             onClick={onClose}
                             aria-label="Close chat"
                         >
@@ -101,7 +102,7 @@ export const ChatBox: React.FC<ChatBoxProps> = ({
                     />
                     <button
                         type="submit"
-                        className={styles.sendButton}
+                        className={`wow-btn ${styles.sendButton}`}
                         disabled={!inputValue.trim()}
                     >
                         Send

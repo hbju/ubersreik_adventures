@@ -1,77 +1,78 @@
 /* ========================================
-   Player Timeline - Main Container
+   Player Timeline - a dark window between the nav rail and the action bar
    ======================================== */
 
 .playerTimeline {
   position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -57%);
-  width: 95%;
-  max-width: 1200px;
-  height: 85vh;
-  background: linear-gradient(135deg, #2c1810 0%, #3e2723 100%);
-  border: 3px solid #8b6914;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+  top: 10px;
+  bottom: var(--actionbar-space);
+  left: calc(var(--nav-width) + 22px);
+  right: 22px;
+  max-width: 1240px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  border: 12px solid transparent;
+  border-image: var(--skin-dialog);
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.8));
   display: flex;
   flex-direction: column;
   z-index: 1050;
-  color: #d4af37;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-ui);
+  color: var(--c-text);
 }
 
+/* Click-away area. It stops short of the nav rail and the action bar so
+   both stay usable while the calendar is open. */
 .overlay {
   position: fixed;
   top: 0;
-  left: 0;
+  left: calc(var(--nav-width) + 16px);
   right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
+  bottom: var(--actionbar-space);
+  background: none;
   z-index: 1049;
 }
 
 .header {
+  flex: none;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 25px;
-  background: rgba(0, 0, 0, 0.3);
-  border-bottom: 2px solid #8b6914;
+  padding: 2px 4px 8px 8px;
+  border-bottom: 1px solid #000;
+  box-shadow: 0 1px 0 rgba(160, 150, 130, 0.25);
 }
 
 .header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  color: #d4af37;
-  font-size: 22px;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--c-gold);
+  text-shadow: var(--shadow-text);
 }
 
 .closeButton {
-  background: #8b0000;
-  color: #fff;
-  border: 2px solid #660000;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-}
-
-.closeButton:hover {
-  background: #a00000;
-  transform: scale(1.1);
+  align-self: flex-start;
 }
 
 .content {
   display: flex;
   flex: 1;
+  min-height: 0;
   overflow: hidden;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ========================================
@@ -79,53 +80,61 @@
    ======================================== */
 
 .sidebar {
-  width: 300px;
-  min-width: 300px;
-  background: rgba(0, 0, 0, 0.2);
-  border-right: 2px solid #8b6914;
+  width: 290px;
+  min-width: 290px;
+  box-sizing: border-box;
+  padding: 8px 10px 8px 6px;
+  border-right: 1px solid #000;
+  box-shadow: 1px 0 0 rgba(160, 150, 130, 0.22);
   display: flex;
   flex-direction: column;
+  gap: 12px;
   overflow-y: auto;
 }
 
 .sidebarSection {
-  padding: 15px;
-  border-bottom: 1px solid rgba(139, 105, 20, 0.5);
+  flex: none;
 }
 
 .sectionTitle {
-  margin: 0 0 12px 0;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #b8860b;
+  margin: 0 0 5px;
+  font-family: var(--font-ui);
+  font-size: 0.87rem;
+  font-weight: 400;
+  color: var(--c-gold);
+  text-shadow: var(--shadow-text);
 }
 
 /* Current Date Display */
+.currentDateDisplay,
+.weatherDisplay,
+.moonPhase,
+.eventItem {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid #000;
+  border-radius: 3px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
 .currentDateDisplay {
-  background: rgba(0, 0, 0, 0.3);
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid rgba(139, 105, 20, 0.5);
-  margin-bottom: 8px;
+  padding: 7px 10px 8px;
 }
 
 .dateWeekday {
-  font-size: 12px;
-  color: #a0a0a0;
-  margin-bottom: 4px;
+  font-size: 0.8rem;
+  color: var(--c-text-dim);
 }
 
 .dateMain {
-  font-size: 18px;
-  font-weight: bold;
-  color: #d4af37;
+  font-size: 1.2rem;
+  color: #fff;
+  text-shadow: var(--shadow-text);
 }
 
 .dateSeason {
-  font-size: 12px;
-  color: #8b8b8b;
-  margin-top: 4px;
+  margin-top: 2px;
+  font-size: 0.8rem;
+  color: var(--c-text-dim);
 }
 
 /* Weather Display */
@@ -133,19 +142,17 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px;
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 6px;
+  padding: 6px 10px;
 }
 
 .weatherText {
-  font-size: 14px;
-  color: #d4af37;
+  font-size: 0.93rem;
+  color: var(--c-text);
 }
 
 .noWeather {
-  font-size: 14px;
-  color: #666;
+  font-size: 0.9rem;
+  color: var(--c-text-mute);
   font-style: italic;
 }
 
@@ -153,16 +160,14 @@
 .moonDisplay {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
 }
 
 .moonPhase {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px;
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 6px;
+  padding: 5px 10px;
 }
 
 .moonIcon {
@@ -170,25 +175,27 @@
 }
 
 .moonName {
-  font-size: 13px;
-  color: #a0a0a0;
-  min-width: 70px;
+  min-width: 74px;
+  font-size: 0.87rem;
+  color: var(--c-text-dim);
 }
 
 .moonDesc {
-  font-size: 13px;
-  color: #d4af37;
+  font-size: 0.87rem;
+  color: #fff;
 }
 
 .moonDanger {
-  background: rgba(139, 0, 0, 0.3);
-  border: 1px solid #8b0000;
+  border-color: var(--c-blood);
+  box-shadow: inset 0 0 12px rgba(140, 16, 16, 0.7), 0 0 0 1px rgba(0, 0, 0, 0.8);
 }
 
 .dangerBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   margin-left: 8px;
-  color: #ff4444;
-  font-weight: bold;
+  color: var(--c-bad);
 }
 
 /* Upcoming Events Section */
@@ -196,195 +203,183 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  min-height: 140px;
 }
 
 .eventsList {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
 }
 
 .noEvents {
-  color: #666;
+  color: var(--c-text-mute);
   font-style: italic;
   text-align: center;
   padding: 20px;
 }
 
+/* The left edge carries the event's own colour. */
 .eventItem {
-  padding: 10px;
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 6px;
-  border-left: 3px solid #d4af37;
+  flex: none;
+  padding: 5px 9px 6px;
+  border-left: 3px solid var(--c-gold);
   cursor: default;
 }
 
 .eventHeader {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 4px;
+  margin-bottom: 1px;
 }
 
-.eventDate {
-  font-size: 11px;
-  color: #a0a0a0;
-}
-
+.eventDate,
 .eventDaysAway {
-  font-size: 11px;
-  color: #888;
+  font-size: 0.76rem;
+  color: var(--c-text-dim);
 }
 
 .eventTitle {
-  font-size: 14px;
-  font-weight: bold;
-  color: #d4af37;
+  font-size: 0.95rem;
+  color: var(--c-gold);
+  text-shadow: var(--shadow-text);
 }
 
 .eventTags {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   margin-top: 4px;
 }
 
+/* Tag colours come from the event data. */
 .eventTag {
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 8px;
+  padding: 0 6px 1px;
+  border: 1px solid #000;
+  border-radius: 3px;
+  font-size: 0.7rem;
   color: #fff;
+  text-shadow: 1px 1px 0 #000;
 }
 
 .goToTodayButton {
-  width: 100%;
-  padding: 8px;
-  background: rgba(139, 105, 20, 0.3);
-  color: #d4af37;
-  border: 1px solid #8b6914;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 12px;
-  margin-bottom: 10px;
-  transition: all 0.2s;
-}
-
-.goToTodayButton:hover {
-  background: rgba(139, 105, 20, 0.5);
+  align-self: stretch;
+  margin-bottom: 8px;
 }
 
 /* ========================================
-   Personal Notes
+   Selected day: events and personal notes
    ======================================== */
 
 .noteSection {
-  padding: 15px;
-  border-top: 2px solid #8b6914;
-  background: rgba(0, 0, 0, 0.15);
+  flex: none;
+  max-height: 46%;
+  overflow-y: auto;
+  padding: 8px 12px 6px;
+  border-top: 1px solid #000;
+  box-shadow: inset 0 1px 0 rgba(160, 150, 130, 0.22);
+}
+
+.eventDetail h5 {
+  margin: 0 0 6px;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  font-weight: 400;
+  color: #fff;
+  text-shadow: var(--shadow-text);
 }
 
 .noteHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .noteHeader h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin: 0;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #b8860b;
+  font-family: var(--font-ui);
+  font-size: 0.87rem;
+  font-weight: 400;
+  color: var(--c-gold);
+  text-shadow: var(--shadow-text);
 }
 
 .noteDate {
-  font-size: 12px;
-  color: #a0a0a0;
+  font-size: 0.8rem;
+  color: var(--c-text-dim);
   margin-bottom: 8px;
 }
 
 .noteInput {
+  display: block;
   width: 100%;
-  padding: 8px 10px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid #8b6914;
-  border-radius: 6px;
-  color: #d4af37;
-  font-family: 'Cinzel', serif;
-  font-size: 13px;
+  box-sizing: border-box;
+  min-height: 56px;
+  padding: 6px 8px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--c-stone-500);
+  border-radius: 3px;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.9);
+  font-family: var(--font-prose);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: #fff;
   resize: vertical;
-  min-height: 60px;
 }
 
 .noteInput:focus {
   outline: none;
-  border-color: #d4af37;
-  box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+  border-color: var(--c-gold-dim);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 6px rgba(255, 196, 60, 0.35);
 }
 
 .noteInput::placeholder {
-  color: #666;
+  color: var(--c-text-mute);
 }
 
 .noteActions {
   display: flex;
+  justify-content: flex-end;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .saveNoteButton {
-  flex: 1;
-  padding: 6px 12px;
-  background: #2d5016;
-  color: #d4af37;
-  border: 1px solid #3d6f1f;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: bold;
-  transition: all 0.2s;
-}
-
-.saveNoteButton:hover {
-  background: #3d6f1f;
+  min-width: 130px;
 }
 
 .deleteNoteButton {
-  padding: 6px 12px;
-  background: #8b0000;
-  color: #fff;
-  border: 1px solid #660000;
-  border-radius: 4px;
-  cursor: pointer;
-  font-size: 12px;
-  transition: all 0.2s;
-}
-
-.deleteNoteButton:hover {
-  background: #a00000;
+  min-width: 90px;
 }
 
 .existingNotes {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: 4px;
+  margin-bottom: 8px;
 }
 
+/* A note the player wrote: a slip of parchment. */
 .existingNote {
-  padding: 8px;
-  background: rgba(212, 175, 55, 0.1);
-  border: 1px solid rgba(212, 175, 55, 0.3);
-  border-radius: 4px;
-  font-size: 13px;
-  color: #d4af37;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
+  padding: 2px 8px 3px 10px;
+  border: 5px solid transparent;
+  border-image: var(--skin-panel-parchment);
+  font-family: var(--font-prose);
+  font-size: 1.08rem;
+  line-height: 1.45;
+  color: var(--c-ink);
+  text-shadow: none;
 }
 
 .existingNote .noteText {
@@ -393,64 +388,45 @@
 }
 
 .removeNoteBtn {
-  background: none;
-  border: none;
-  color: #8b0000;
-  cursor: pointer;
-  font-size: 14px;
-  padding: 0 4px;
   flex-shrink: 0;
+  min-height: 0;
+  padding: 2px 4px;
+  border: 0;
+  border-image: none;
+  background: none;
+  filter: none;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--c-blood);
+  text-shadow: none;
+  cursor: var(--cursor-pointer);
 }
 
-.removeNoteBtn:hover {
-  color: #ff4444;
-}
-
-/* ========================================
-   Scrollbar
-   ======================================== */
-
-.sidebar::-webkit-scrollbar,
-.eventsList::-webkit-scrollbar {
-  width: 8px;
-}
-
-.sidebar::-webkit-scrollbar-track,
-.eventsList::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.3);
-}
-
-.sidebar::-webkit-scrollbar-thumb,
-.eventsList::-webkit-scrollbar-thumb {
-  background: #8b6914;
-  border-radius: 4px;
-}
-
-.sidebar::-webkit-scrollbar-thumb:hover,
-.eventsList::-webkit-scrollbar-thumb:hover {
-  background: #d4af37;
+.removeNoteBtn:hover:not(:disabled),
+.removeNoteBtn:active:not(:disabled) {
+  padding: 2px 4px;
+  border-image: none;
+  filter: none;
+  color: var(--c-blood-bright);
 }
 
 /* ========================================
    Responsive
    ======================================== */
 
-@media (max-width: 800px) {
-  .playerTimeline {
-    width: 98%;
-    height: 90vh;
-  }
-
+@media (max-width: 900px) {
   .content {
     flex-direction: column;
   }
 
   .sidebar {
     width: 100%;
-    min-width: unset;
+    min-width: 0;
     max-height: 200px;
-    border-right: none;
-    border-bottom: 2px solid #8b6914;
+    border-right: 0;
+    border-bottom: 1px solid #000;
+    box-shadow: 0 1px 0 rgba(160, 150, 130, 0.22);
     flex-direction: row;
     overflow-x: auto;
   }

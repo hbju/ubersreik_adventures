@@ -1,6 +1,7 @@
 import React from 'react';
 import { Location, ShopState, Faction, LocationTerritory } from '../types/wfrp.types';
 import styles from './LocationInfoPanel.module.css';
+import { Icon } from '../theme/Icon';
 
 interface LocationInfoPanelProps {
     location: Location;
@@ -35,7 +36,7 @@ const LocationInfoPanel: React.FC<LocationInfoPanelProps> = ({
 
     return (
         <div className={styles.panel}>
-            <button className={styles.closeButton} onClick={onClose}>
+            <button className={`wow-close ${styles.closeButton}`} onClick={onClose}>
                 &times;
             </button>
             {location.image && location.image != '' &&
@@ -48,10 +49,10 @@ const LocationInfoPanel: React.FC<LocationInfoPanelProps> = ({
                 {hasAccessibleShop && onViewWares && locationShop && (
                     <div className={styles.shopSection}>
                         <button
-                            className={styles.viewWaresButton}
+                            className={`wow-btn ${styles.viewWaresButton}`}
                             onClick={() => onViewWares(locationShop.shopId)}
                         >
-                            🛒 View Wares
+                            <Icon name="action.shop" size={18} /> View Wares
                         </button>
                     </div>
                 )}
@@ -73,7 +74,7 @@ const LocationInfoPanel: React.FC<LocationInfoPanelProps> = ({
                         {/* Faction Territory Controls */}
                         {factions.length > 0 && onUpdateTerritory && (
                             <div className={styles.gmSection}>
-                                <h3>🏰 Territory</h3>
+                                <h3><Icon name="nav.reputation" size={18} framed /> Territory</h3>
                                 <div className={styles.territoryControls}>
                                     <label className={styles.territoryLabel}>
                                         Controlling Faction

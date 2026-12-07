@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import styles from './DiscoveredLocationsList.module.css';
 import { Location, MapPinState } from '../types/wfrp.types';
+import { Icon, IconName } from '../theme/Icon';
 
 interface DiscoveredLocationsListProps {
     locations: Location[];
@@ -73,17 +74,17 @@ const DiscoveredLocationsList: React.FC<DiscoveredLocationsListProps> = ({
         }
     };
 
-    const getTagIcon = (tag: string): string => {
-        const tagIcons: Record<string, string> = {
-            'district': '🏘️',
-            'inn': '🏨',
-            'tavern': '🍺',
-            'shop': '🏪',
-            'temple': '⛪',
-            'misc': '📍',
-            'doctor': '⚕️',
+    const getTagIcon = (tag: string): IconName => {
+        const tagIcons: Record<string, IconName> = {
+            'district': 'nav.map',
+            'inn': 'item.key',
+            'tavern': 'item.drink',
+            'shop': 'action.shop',
+            'temple': 'skill.pray',
+            'misc': 'action.search',
+            'doctor': 'skill.heal',
         };
-        return tagIcons[tag] || '📍';
+        return tagIcons[tag] || 'action.search';
     };
 
     return (
@@ -127,7 +128,7 @@ const DiscoveredLocationsList: React.FC<DiscoveredLocationsListProps> = ({
                                     onChange={() => handleTagToggle(tag)}
                                 />
                                 <span className={styles.tagLabel}>
-                                    {getTagIcon(tag)} {tag}
+                                    <Icon name={getTagIcon(tag)} size={18} framed /> {tag}
                                 </span>
                             </label>
                         ))}
@@ -152,7 +153,7 @@ const DiscoveredLocationsList: React.FC<DiscoveredLocationsListProps> = ({
                                 onClick={() => onLocationSelect(location)}
                             >
                                 <span className={styles.locationIcon}>
-                                    {getTagIcon(location.tag)}
+                                    <Icon name={getTagIcon(location.tag)} size={24} framed />
                                 </span>
                                 <span className={styles.locationName}>{location.name}</span>
                                 <span className={styles.locationTag}>{location.tag}</span>

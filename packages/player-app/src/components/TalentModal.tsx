@@ -85,7 +85,7 @@ export const TalentModal: React.FC<TalentModalProps> = ({ character, onClose, on
             <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
                 <div className={styles.modalHeader}>
                     <h2>Talents</h2>
-                    <button className={styles.closeButton} onClick={onClose}>&times;</button>
+                    <button className={`wow-close ${styles.closeButton}`} onClick={onClose}>&times;</button>
                 </div>
 
                 <div className={styles.searchBar}>
@@ -100,7 +100,7 @@ export const TalentModal: React.FC<TalentModalProps> = ({ character, onClose, on
 
                 <div className={styles.xpDisplay}>
                     <span>Available XP: <strong>{character.xp.current}</strong></span>
-                    <span style={{ marginLeft: '20px', fontSize: '0.9em', color: '#888' }}>
+                    <span className={styles.xpHint}>
                         Showing talents from your career path
                     </span>
                 </div>

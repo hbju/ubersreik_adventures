@@ -1,61 +1,75 @@
-/* Legend container */
+/* Legend for the territory overlay: a small dark panel over the map.
+   Swatch colours are the factions' own colours. */
 .legend {
     position: absolute;
     bottom: 15%;
     right: 16px;
-    background: linear-gradient(135deg, rgba(44, 24, 16, 0.95) 0%, rgba(62, 39, 35, 0.95) 100%);
-    border: 2px solid #8b6914;
-    border-radius: 8px;
-    padding: 10px 14px;
     z-index: 600;
-    font-family: 'Cinzel', serif;
-    color: #d4af37;
-    min-width: 140px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    min-width: 150px;
+    padding: 5px 9px 7px;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel);
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8));
+    font-family: var(--font-ui);
+    color: var(--c-text);
     pointer-events: auto;
 }
 
+/* Player app: keep clear of the discovered-locations list on the right. */
+:global(.map-screen__map) .legend {
+    right: calc(25vw + 10px);
+    bottom: calc(var(--actionbar-space, 96px) + 10px);
+}
+
 .legendHeader {
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 8px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid rgba(139, 105, 20, 0.5);
     display: flex;
     align-items: center;
     gap: 6px;
+    margin-bottom: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #000;
+    box-shadow: 0 1px 0 rgba(160, 150, 130, 0.25);
+    font-size: 0.87rem;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .legendItems {
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
 }
 
 .legendItem {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 11px;
-    color: #e8d4a8;
+    font-size: 0.8rem;
+    color: var(--c-text);
+    text-shadow: var(--shadow-text);
 }
 
 .legendSwatch {
-    width: 14px;
-    height: 14px;
-    border-radius: 3px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    width: 13px;
+    height: 13px;
     flex-shrink: 0;
+    border: 1px solid #000;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(160, 150, 130, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 
 .legendLabel {
+    max-width: 170px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 140px;
 }
 
 .legendRumored {
-    opacity: 0.5;
+    color: var(--c-text-mute);
     font-style: italic;
+}
+
+.legendRumored .legendSwatch {
+    opacity: 0.55;
 }

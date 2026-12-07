@@ -1,10 +1,9 @@
+/* Character creation — a large Classic window: marble frame, slate cards. */
+
 .overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.85);
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
     z-index: 2000;
     display: flex;
     justify-content: center;
@@ -12,192 +11,280 @@
 }
 
 .container {
-    background: #1c1c1c;
-    border: 2px solid #d4af37;
-    border-radius: 8px;
+    box-sizing: border-box;
     width: 90%;
     max-width: 1000px;
     height: 90vh;
     display: flex;
     flex-direction: column;
-    color: #eee;
-    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    border: 12px solid transparent;
+    border-image: var(--skin-dialog);
+    filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.9));
+    font-family: var(--font-ui);
+    color: var(--c-text);
+    text-shadow: var(--shadow-text-soft);
 }
 
 .header {
-    padding: 20px;
-    border-bottom: 1px solid #444;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #2c1810;
+    gap: 16px;
+    padding: 8px 6px 10px 16px;
+    border-bottom: 1px solid #000;
+    box-shadow: 0 1px 0 rgba(160, 150, 130, 0.35);
 }
 
 .header h2 {
     margin: 0;
-    color: #d4af37;
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
+}
+
+.closeButton,
+button.closeButton {
+    align-self: flex-start;
 }
 
 .steps {
     display: flex;
-    gap: 5px;
+    gap: 3px;
     flex-wrap: wrap;
+    justify-content: center;
 }
 
 .step {
-    padding: 4px 8px;
-    background: #333;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    color: #888;
+    padding: 3px 9px;
+    border: 1px solid #000;
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 0 1px rgba(150, 140, 120, 0.25);
+    font-size: 0.78rem;
+    color: var(--c-text-mute);
 }
 
 .step.active {
-    background: #d4af37;
-    color: #1c1c1c;
-    font-weight: bold;
+    color: var(--c-gold);
+    background: linear-gradient(180deg, rgba(255, 196, 60, 0.3), rgba(255, 196, 60, 0.08));
+    box-shadow: 0 0 0 1px rgba(255, 209, 0, 0.5);
+    text-shadow: var(--shadow-text);
 }
 
 .step.completed {
-    background: #2d5016;
-    color: #fff;
+    color: var(--c-good);
 }
 
 .content {
     flex: 1;
-    padding: 20px;
+    min-height: 0;
+    padding: 14px 18px;
     overflow-y: auto;
 }
 
-.attributeGrid {
+.content h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-ui);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
+}
+
+.content h4 {
+    margin: 0 0 6px;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
+}
+
+.content p {
+    margin: 0 0 8px;
+    font-size: 0.93rem;
+    color: var(--c-text);
+}
+
+.content strong {
+    font-weight: 400;
+    color: #fff;
+}
+
+.content label {
+    font-size: 0.93rem;
+    color: var(--c-gold);
+}
+
+.attributeGrid,
+.attributeGridSummary {
     display: grid;
     grid-template-columns: auto auto auto auto;
     grid-auto-flow: row;
+    align-items: center;
     max-height: 400px;
     overflow-y: auto;
     width: fit-content;
-    padding: 20px;
-    gap: 5px 15px;
-}
-
-.attributeGrid > span {
-    font-weight: 700;
-    color: var(--color-gold-dark);
-    text-align: left;
-    text-transform: uppercase;
-    font-size: 1.2rem;
-    margin-right: 10px;
-}
-
-.attributeGrid > label {
-    font-weight: 700;
-    color: var(--color-parchment);
-    text-align: left;
-    text-transform: uppercase;
-    font-size: 1rem;
-    margin-right: 5px;
-    text-align: center;
-}
-
-.footer {
-    padding: 20px;
-    border-top: 1px solid #444;
-    display: flex;
-    justify-content: space-between;
-    background: #2c1810;
-}
-
-.button {
-    padding: 10px 20px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-weight: bold;
-    border: none;
-}
-
-.button.primary {
-    background: #d4af37;
-    color: #1c1c1c;
-}
-
-.button.secondary {
-    background: #444;
-    color: #fff;
-}
-
-.button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.optionCard {
-    background: #333;
-    padding: 15px;
-    margin-bottom: 10px;
-    border-radius: 4px;
-    cursor: pointer;
-    border: 2px solid transparent;
-}
-
-.optionCard:hover {
-    background: #444;
-}
-
-.optionCard.selected {
-    border-color: #d4af37;
-    background: #3d2216;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 15px;
-}
-
-.statRow {
-    display: flex;
-    justify-content: space-between;
-    padding: 5px 0;
-    border-bottom: 1px solid #333;
-}
-
-.xpBadge {
-    background: #2d5016;
-    color: #fff;
-    padding: 2px 6px;
-    border-radius: 10px;
-    font-size: 0.8rem;
-    margin-left: 10px;
+    margin: 8px 0 12px;
+    padding: 8px 16px;
+    gap: 4px 22px;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-slate);
 }
 
 .attributeGridSummary {
-    display: grid;
     grid-template-columns: auto auto;
-    grid-auto-flow: row;
-    max-height: 400px;
-    overflow-y: auto;
-    width: fit-content;
-    padding: 20px;
-    gap: 5px 15px;
 }
 
+.attributeGrid:has(> div) {
+    grid-template-columns: auto auto auto auto auto;
+}
+
+.attributeGrid > span,
 .attributeGridSummary > span {
-    font-weight: 700;
-    color: var(--color-gold-dark);
-    text-align: left;
-    text-transform: uppercase;
-    font-size: 1.2rem;
-    margin-right: 10px;
+    font-size: 0.85rem;
+    color: var(--c-text-dim);
+    text-align: center;
 }
 
+.attributeGrid > label,
 .attributeGridSummary > label {
-    font-weight: 700;
-    color: var(--color-parchment);
-    text-align: left;
-    text-transform: uppercase;
     font-size: 1rem;
-    margin-right: 5px;
+    color: var(--c-text);
     text-align: center;
+}
+
+.attributeGrid > label:nth-of-type(4n + 1),
+.attributeGridSummary > label:nth-of-type(2n + 1) {
+    color: var(--c-gold);
+    text-align: left;
+    text-shadow: var(--shadow-text);
+}
+
+.attributeGrid > div {
+    display: flex;
+    gap: 3px;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 16px 6px;
+    border-top: 1px solid #000;
+    box-shadow: inset 0 1px 0 rgba(160, 150, 130, 0.35);
+    font-size: 0.87rem;
+    color: var(--c-text-dim);
+}
+
+.button,
+button.button {
+    margin-right: 4px;
+}
+
+.button.primary,
+button.button.primary {
+    min-height: 30px;
+    min-width: 150px;
+    font-size: 0.95rem;
+}
+
+.rollChip {
+    display: inline-block;
+    min-width: 22px;
+    margin: 0 3px;
+    padding: 3px 8px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    background: linear-gradient(180deg, var(--c-stone-500), var(--c-stone-700));
+    box-shadow: 0 0 0 1px rgba(150, 140, 120, 0.45);
+    text-align: center;
+    color: #fff;
+    cursor: var(--cursor-pointer);
+}
+
+.rollChip:hover {
+    box-shadow: 0 0 0 1px var(--c-gold-dim);
+}
+
+.rollChip.picked {
+    color: var(--c-gold);
+    box-shadow: 0 0 0 1px var(--c-gold), var(--glow-gold);
+}
+
+.rollChip.used {
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: none;
+    color: var(--c-text-mute);
+    cursor: var(--cursor-default);
+}
+
+.nameInput {
+    box-sizing: border-box;
+    width: 280px;
+    padding: 6px 8px;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--c-stone-500);
+    border-radius: 3px;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.nameInput:focus {
+    outline: none;
+    border-color: var(--c-gold-dim);
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.9), 0 0 6px rgba(255, 196, 60, 0.35);
+}
+
+.optionCard {
+    padding: 6px 10px 7px;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-slate);
+    cursor: var(--cursor-pointer);
+}
+
+.optionCard:hover {
+    filter: brightness(1.3);
+}
+
+.optionCard h4 {
+    margin: 0 0 2px;
+    color: #fff;
+}
+
+.optionCard p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--c-text-dim);
+}
+
+.optionCard.selected {
+    border-image: var(--skin-panel);
+    box-shadow: 0 0 0 1px var(--c-gold), var(--glow-gold);
+}
+
+.optionCard.selected h4 {
+    color: var(--c-gold);
+}
+
+.optionCard.granted {
+    cursor: var(--cursor-default);
+    box-shadow: 0 0 0 1px var(--c-good-deep);
+}
+
+.optionCard.granted:hover {
+    filter: none;
+}
+
+.optionCard.granted h4 {
+    color: var(--c-good);
 }
 
 .optionCard.disabled {
@@ -205,8 +292,42 @@
     cursor: not-allowed;
 }
 
-.steps {
+.optionCard.disabled:hover {
+    filter: none;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.statRow {
     display: flex;
-    gap: 5px;
-    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.xpBadge {
+    margin-left: 8px;
+    padding: 1px 6px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    background: var(--c-good-deep);
+    font-size: 0.78rem;
+    color: #fff;
+}
+
+.optionCard .xpBadge {
+    display: inline-block;
+    margin: 4px 0 0;
+}
+
+.attributeGrid > div button,
+.optionCard button {
+    min-width: 34px;
+    font-size: 1.05rem;
+    line-height: 1;
 }

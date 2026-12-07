@@ -1,90 +1,51 @@
+/* Game log — a Classic chat/combat-log frame: dark translucent well. */
+
 .gameLogContainer {
   position: fixed;
   right: 30vw;
   top: 2px;
-  background: var(--color-parchment);
-  border: 3px solid var(--color-leather-dark);
-  box-shadow: 
-    inset 0 0 0 1px var(--color-gold),
-    0 4px 12px rgba(0, 0, 0, 0.5);
-  border-radius: 0;
-  padding: 12px;
-  margin-bottom: 5px;
+  box-sizing: border-box;
   height: 150px;
   width: 45vw;
   overflow-y: auto;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  color: var(--color-ink);
-  z-index: 1003; 
+  padding: 2px 6px;
+  border: 5px solid transparent;
+  border-image: var(--skin-panel);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
+  font-family: var(--font-ui);
+  font-size: 0.87rem;
+  line-height: 1.35;
+  color: var(--c-text);
+  text-shadow: var(--shadow-text-soft);
+  z-index: 1003;
 }
 
-.closeButton {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  background: transparent;
-  border: none;
-  color: var(--color-leather-dark);
-  font-size: 1.2rem;
-  cursor: pointer;
-  transition: all 0.15s ease;
+.gameLogContainer .closeButton {
+  position: sticky;
+  top: 0;
+  float: right;
+  margin: 0 -4px 0 6px;
+  z-index: 1;
 }
 
-.logList {
+.gameLogContainer .logList {
   list-style-type: none;
   padding: 0;
   margin: 0;
 }
 
-.logEntry {
-  padding: 5px 8px;
-  border-bottom: 1px solid var(--color-leather-light);
-  background: repeating-linear-gradient(
-    90deg,
-    var(--color-parchment-light) 0px,
-    var(--color-parchment) 2px,
-    var(--color-parchment-light) 4px
-  );
-  margin-bottom: 2px;
+.gameLogContainer .logEntry {
+  padding: 1px 0;
 }
 
-.logEntry:last-child {
-  border-bottom: none;
+.gameLogContainer .logEntry.roll {
+  color: var(--c-gold);
 }
 
-.logEntry.roll {
-  color: var(--color-ink);
-  font-weight: 600;
-  background: var(--color-vellum);
+.gameLogContainer .logEntry.system {
+  color: var(--c-warn);
 }
 
-.logEntry.system {
-  color: var(--color-gold);
-  font-style: italic;
-  font-weight: 600;
-  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
-}
-
-.logEntry.info {
-  color: var(--color-leather-dark);
-  font-style: italic;
-}
-
-/* Scrollbar styling */
-.gameLogContainer::-webkit-scrollbar {
-  width: 10px;
-}
-
-.gameLogContainer::-webkit-scrollbar-track {
-  background: var(--color-leather-dark);
-}
-
-.gameLogContainer::-webkit-scrollbar-thumb {
-  background: var(--color-gold);
-  border: 2px solid var(--color-leather-dark);
-}
-
-.gameLogContainer::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gold-light);
+.gameLogContainer .logEntry.info {
+  color: var(--c-text-dim);
 }

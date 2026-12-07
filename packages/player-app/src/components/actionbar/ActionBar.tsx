@@ -213,6 +213,7 @@ export const ActionBar: React.FC<ActionBarProps> = ({
 
     return (
         <div className="action-bar">
+            <span className="action-bar-endcap action-bar-endcap--left" />
             <div className="action-bar-slots">
                 {Array.from({ length: SLOT_COUNT }, (_, i) => {
                     const entry = getSlotEntry(i);
@@ -229,6 +230,7 @@ export const ActionBar: React.FC<ActionBarProps> = ({
                     );
                 })}
             </div>
+            <span className="action-bar-endcap action-bar-endcap--right" />
         </div>
     );
 };

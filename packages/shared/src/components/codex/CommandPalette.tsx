@@ -1,18 +1,21 @@
 import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import { useCodex } from '../../hooks/useCodex';
 import type { CodexSearchResult, CodexCategory } from '../../types/codex.types';
+import { Icon, type IconName } from '../../theme/Icon';
 import styles from './CommandPalette.module.css';
 
-const CATEGORY_ICONS: Record<CodexCategory | string, string> = {
-  talents: '🎭',
-  skills: '🎲',
-  careers: '📜',
-  conditions: '🩸',
-  qualities: '⚔️',
-  'core-rules': '📖',
-  combat: '⚔️',
-  magic: '🔮',
-  equipment: '🛡️',
+const CATEGORY_ICONS: Record<CodexCategory | string, IconName> = {
+  general: 'nav.codex',
+  endeavours: 'item.tool',
+  talents: 'stat.fate',
+  skills: 'action.roll',
+  careers: 'item.scroll',
+  conditions: 'condition.bleeding',
+  qualities: 'item.weapon',
+  'core-rules': 'item.book',
+  combat: 'action.attack',
+  magic: 'skill.channelling',
+  equipment: 'item.armor',
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -124,7 +127,7 @@ export function CommandPalette() {
       <div className={styles.palette} onClick={(e) => e.stopPropagation()} onKeyDown={handleKeyDown}>
         {/* Search bar */}
         <div className={styles.searchRow}>
-          <span className={styles.searchIcon}>🔍</span>
+          <span className={styles.searchIcon}><Icon name="action.search" size={22} framed /></span>
           <input
             ref={inputRef}
             className={styles.searchInput}
@@ -167,7 +170,7 @@ export function CommandPalette() {
                     onMouseEnter={() => setActiveIndex(idx)}
                   >
                     <span className={styles.resultIcon}>
-                      {CATEGORY_ICONS[r.entry.category] ?? '📄'}
+                      <Icon name={CATEGORY_ICONS[r.entry.category] ?? 'item.letter'} size={20} framed />
                     </span>
                     <span className={styles.resultTitle}>{r.entry.title}</span>
                     <span className={styles.resultCategory}>

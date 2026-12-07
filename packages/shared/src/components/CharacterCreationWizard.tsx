@@ -672,7 +672,7 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                         <span className={`${styles.step} ${currentStep === 'careerSkillsTalents' ? styles.active : ''}`}>Career Skills</span>
                         <span className={`${styles.step} ${currentStep === 'summary' ? styles.active : ''}`}>Summary</span>
                     </div>
-                    <button onClick={onClose} className={styles.button}>✖</button>
+                    <button onClick={onClose} className={`wow-close ${styles.closeButton}`}>✖</button>
                 </div>
 
                 <div className={styles.content}>
@@ -698,7 +698,7 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                                 <div className={styles.grid}>
                                     {!rolledSpeciesId && (
                                         <div className={styles.optionCard} onClick={rollSpecies}>
-                                            <h4>🎲 Roll Random</h4>
+                                            <h4>Roll Random</h4>
                                             <p>Accept for +20 XP</p>
                                         </div>
                                     )}
@@ -721,11 +721,11 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                             {careerSelectionMode === null ? (
                                 <div className={styles.grid}>
                                     <div className={styles.optionCard} onClick={() => rollCareer(1)}>
-                                        <h4>🎲 Roll Random (1)</h4>
+                                        <h4>Roll Random (1)</h4>
                                         <p>Gain +50 XP</p>
                                     </div>
                                     <div className={styles.optionCard} onClick={() => rollCareer(3)}>
-                                        <h4>🎲 Roll 3, Choose 1</h4>
+                                        <h4>Roll 3, Choose 1</h4>
                                         <p>Gain +25 XP</p>
                                     </div>
                                     <div className={styles.optionCard} onClick={selectManualCareer}>
@@ -760,11 +760,11 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                             {!attributeMode ? (
                                 <div className={styles.grid}>
                                     <div className={styles.optionCard} onClick={rollAllAttributesInOrder}>
-                                        <h4>🎲 Roll All (In Order)</h4>
+                                        <h4>Roll All (In Order)</h4>
                                         <p>2d10 + base for each stat. Gain +50 XP</p>
                                     </div>
                                     <div className={styles.optionCard} onClick={rollAndAssignAttributes}>
-                                        <h4>🎲 Roll & Assign</h4>
+                                        <h4>Roll & Assign</h4>
                                         <p>Roll 10×2d10, assign to stats. Gain +25 XP</p>
                                     </div>
                                     <div className={styles.optionCard} onClick={initializePointBuy}>
@@ -788,7 +788,7 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                                     </div>
                                     <button
                                         onClick={confirmAttributes}
-                                        className={`${styles.button} ${styles.primary}`}
+                                        className={`wow-btn ${styles.button} ${styles.primary}`}
                                         disabled={!canConfirmAttributes}
                                     >
                                         Confirm Attributes
@@ -800,14 +800,7 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                                     <p>Available rolls: {rolledAttributes.map((r, i) => (
                                         <span
                                             key={i}
-                                            style={{
-                                                margin: '0 5px',
-                                                padding: '5px 10px',
-                                                background: usedRollIndices.has(i) ? '#333' : '#d4af37',
-                                                color: usedRollIndices.has(i) ? '#666' : '#1c1c1c',
-                                                borderRadius: '4px',
-                                                cursor: usedRollIndices.has(i) ? 'default' : 'pointer'
-                                            }}
+                                            className={`${styles.rollChip} ${usedRollIndices.has(i) ? styles.used : ''} ${draggedAttribute === i ? styles.picked : ''}`}
                                             onClick={() => !usedRollIndices.has(i) && setDraggedAttribute(i)}
                                         >
                                             {r}
@@ -816,7 +809,7 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                                     {draggedAttribute !== null && (
                                         <p>Click an attribute to assign value: <strong>{rolledAttributes[draggedAttribute]}</strong></p>
                                     )}
-                                    <button onClick={resetRollToAttributes} className={styles.button}>Reset Assignments</button>
+                                    <button onClick={resetRollToAttributes} className={`wow-btn ${styles.button}`}>Reset Assignments</button>
                                     <div className={styles.attributeGrid}>
                                         <span>Char</span><span>Base</span><span>Roll</span><span>Total</span>
                                         {CHARACTERISTIC_KEYS.map((attr) => {
@@ -847,7 +840,7 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                                     </div>
                                     <button
                                         onClick={confirmAttributes}
-                                        className={`${styles.button} ${styles.primary}`}
+                                        className={`wow-btn ${styles.button} ${styles.primary}`}
                                         disabled={!canConfirmAttributes}
                                     >
                                         Confirm Attributes
@@ -872,12 +865,12 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                                                         <button
                                                             onClick={() => updatePointBuy(attr, -1)}
                                                             disabled={points <= 4}
-                                                            className={styles.button}
+                                                            className={`wow-btn ${styles.button}`}
                                                         >-</button>
                                                         <button
                                                             onClick={() => updatePointBuy(attr, 1)}
                                                             disabled={points >= 18 || pointBuyRemaining <= 0}
-                                                            className={styles.button}
+                                                            className={`wow-btn ${styles.button}`}
                                                         >+</button>
                                                     </div>
                                                 </React.Fragment>
@@ -886,7 +879,7 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                                     </div>
                                     <button
                                         onClick={confirmAttributes}
-                                        className={`${styles.button} ${styles.primary}`}
+                                        className={`wow-btn ${styles.button} ${styles.primary}`}
                                         disabled={pointBuyRemaining !== 0}
                                     >
                                         Confirm Attributes
@@ -908,20 +901,20 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                                 <div>
                                     <h4>Fate: {selectedSpecies.fate + fateResilienceAllocated.fate}</h4>
                                     <p>Extra: {fateResilienceAllocated.fate}</p>
-                                    <button onClick={() => allocateFate(-1)} disabled={fateResilienceAllocated.fate <= 0} className={styles.button}>-</button>
-                                    <button onClick={() => allocateFate(1)} disabled={fateResilienceAllocated.fate + fateResilienceAllocated.resilience >= selectedSpecies.extra_points} className={styles.button}>+</button>
+                                    <button onClick={() => allocateFate(-1)} disabled={fateResilienceAllocated.fate <= 0} className={`wow-btn ${styles.button}`}>-</button>
+                                    <button onClick={() => allocateFate(1)} disabled={fateResilienceAllocated.fate + fateResilienceAllocated.resilience >= selectedSpecies.extra_points} className={`wow-btn ${styles.button}`}>+</button>
                                 </div>
                                 <div>
                                     <h4>Resilience: {selectedSpecies.resilience + fateResilienceAllocated.resilience}</h4>
                                     <p>Extra: {fateResilienceAllocated.resilience}</p>
-                                    <button onClick={() => allocateResilience(-1)} disabled={fateResilienceAllocated.resilience <= 0} className={styles.button}>-</button>
-                                    <button onClick={() => allocateResilience(1)} disabled={fateResilienceAllocated.fate + fateResilienceAllocated.resilience >= selectedSpecies.extra_points} className={styles.button}>+</button>
+                                    <button onClick={() => allocateResilience(-1)} disabled={fateResilienceAllocated.resilience <= 0} className={`wow-btn ${styles.button}`}>-</button>
+                                    <button onClick={() => allocateResilience(1)} disabled={fateResilienceAllocated.fate + fateResilienceAllocated.resilience >= selectedSpecies.extra_points} className={`wow-btn ${styles.button}`}>+</button>
                                 </div>
                             </div>
 
                             <button
                                 onClick={confirmFateResilience}
-                                className={`${styles.button} ${styles.primary}`}
+                                className={`wow-btn ${styles.button} ${styles.primary}`}
                                 style={{ marginTop: '20px' }}
                             >
                                 Continue
@@ -982,11 +975,10 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                                         {speciesTalentData.automaticTalents.map(talent => (
                                             <div
                                                 key={talent.id}
-                                                className={styles.optionCard}
-                                                style={{ background: '#2d5016', cursor: 'default' }}
+                                                className={`${styles.optionCard} ${styles.granted}`}
                                             >
                                                 <h4>{talent.name}</h4>
-                                                <p style={{ fontSize: '0.8rem' }}>{talent.description.substring(0, 100)}...</p>
+                                                <p>{talent.description.substring(0, 100)}...</p>
                                             </div>
                                         ))}
                                     </div>
@@ -1005,7 +997,7 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                                                 onClick={() => setSelectedSpeciesTalentChoices(prev => ({ ...prev, [choice.index]: talent.id }))}
                                             >
                                                 <h4>{talent.name}</h4>
-                                                <p style={{ fontSize: '0.8rem' }}>{talent.description.substring(0, 100)}...</p>
+                                                <p>{talent.description.substring(0, 100)}...</p>
                                             </div>
                                         ))}
                                     </div>
@@ -1019,9 +1011,9 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                                         {rolledRandomTalents.map(talentId => {
                                             const talent = gameData.talents.find(t => t.id === talentId);
                                             return talent ? (
-                                                <div key={talentId} className={styles.optionCard} style={{ background: '#2d5016' }}>
+                                                <div key={talentId} className={`${styles.optionCard} ${styles.granted}`}>
                                                     <h4>{talent.name}</h4>
-                                                    <p style={{ fontSize: '0.8rem' }}>{talent.description.substring(0, 100)}...</p>
+                                                    <p>{talent.description.substring(0, 100)}...</p>
                                                 </div>
                                             ) : null;
                                         })}
@@ -1031,7 +1023,7 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
 
                             <button
                                 onClick={confirmSpeciesSkillsTalents}
-                                className={`${styles.button} ${styles.primary}`}
+                                className={`wow-btn ${styles.button} ${styles.primary}`}
                                 style={{ marginTop: '20px' }}
                                 disabled={
                                     selectedSpeciesSkills5.length !== 3 || 
@@ -1063,12 +1055,12 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                                                 <button
                                                     onClick={() => updateCareerSkillAdvance(skill.originalId, -1)}
                                                     disabled={advances <= 0}
-                                                    className={styles.button}
+                                                    className={`wow-btn ${styles.button}`}
                                                 >-</button>
                                                 <button
                                                     onClick={() => updateCareerSkillAdvance(skill.originalId, 1)}
                                                     disabled={advances >= 10 || totalCareerAdvances >= 40}
-                                                    className={styles.button}
+                                                    className={`wow-btn ${styles.button}`}
                                                 >+</button>
                                             </div>
                                         </div>
@@ -1085,14 +1077,14 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                                         onClick={() => setSelectedCareerTalent(talent.id)}
                                     >
                                         <h4>{talent.name}</h4>
-                                        <p style={{ fontSize: '0.8rem' }}>{talent.description}</p>
+                                        <p>{talent.description}</p>
                                     </div>
                                 ))}
                             </div>
 
                             <button
                                 onClick={confirmCareerSkillsTalents}
-                                className={`${styles.button} ${styles.primary}`}
+                                className={`wow-btn ${styles.button} ${styles.primary}`}
                                 style={{ marginTop: '20px' }}
                                 disabled={!selectedCareerTalent}
                             >
@@ -1113,7 +1105,7 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
                                     value={characterName}
                                     onChange={(e) => setCharacterName(e.target.value)}
                                     placeholder="Enter character name"
-                                    style={{ padding: '8px', fontSize: '1rem', background: '#333', color: '#eee', border: '1px solid #555' }}
+                                    className={styles.nameInput}
                                 />
                             </div>
 
@@ -1205,7 +1197,7 @@ const CharacterCreationWizard: React.FC<CharacterCreationWizardProps> = ({ onClo
 
                             <button
                                 onClick={finish}
-                                className={`${styles.button} ${styles.primary}`}
+                                className={`wow-btn ${styles.button} ${styles.primary}`}
                                 style={{ marginTop: '20px' }}
                             >
                                 Create Character

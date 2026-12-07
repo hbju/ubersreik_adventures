@@ -4,6 +4,7 @@ import remarkGfm from 'remark-gfm';
 import { Notebook, NotebookPage } from '../../types/notebook.types';
 import { createPage, updatePage, deletePage, reorderPages, sortPages } from '../../utils/notebook';
 import { useDebouncedCallback } from '../../hooks/useDebounce';
+import { Icon } from '../../theme/Icon';
 import './NotebookView.css';
 
 interface NotebookViewProps {
@@ -91,7 +92,7 @@ export const NotebookView: React.FC<NotebookViewProps> = ({ notebook, editable =
                     <span className="notebook-sidebar-title">Pages</span>
                     {editable && (
                         <button
-                            className="notebook-add-btn"
+                            className="notebook-add-btn wow-btn"
                             onClick={handleAddPage}
                             title="Add page"
                         >
@@ -160,10 +161,11 @@ export const NotebookView: React.FC<NotebookViewProps> = ({ notebook, editable =
                             <span className="notebook-page-name">{selectedPage.title || 'Untitled'}</span>
                             {editable && (
                                 <button
-                                    className={`notebook-preview-btn${isPreview ? ' active' : ''}`}
+                                    className={`notebook-preview-btn wow-btn${isPreview ? ' active' : ''}`}
                                     onClick={() => setIsPreview(v => !v)}
                                 >
-                                    {isPreview ? '✏️ Edit' : '👁 Preview'}
+                                    <Icon name={isPreview ? 'action.write' : 'action.reveal'} size={16} />
+                                    {isPreview ? ' Edit' : ' Preview'}
                                 </button>
                             )}
                         </div>

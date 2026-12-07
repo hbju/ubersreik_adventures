@@ -7,6 +7,7 @@ import { SkillCodexDisplay } from './renderers/SkillCodexDisplay';
 import { CareerCodexDisplay } from './renderers/CareerCodexDisplay';
 import { ConditionCodexDisplay } from './renderers/ConditionCodexDisplay';
 import { QualityCodexDisplay } from './renderers/QualityCodexDisplay';
+import viewerStyles from './CodexViewer.module.css';
 import styles from './CodexPopup.module.css';
 
 
@@ -67,10 +68,10 @@ export function CodexPopupModal() {
           <span className={styles.popupBadge}>
             {CATEGORY_LABELS[popupEntry.category] ?? popupEntry.category}
           </span>
-          <button className={styles.popupOpenFull} onClick={handleOpenFull}>
+          <button className={`${styles.popupOpenFull} wow-btn`} onClick={handleOpenFull}>
             Open in Codex
           </button>
-          <button className={styles.popupClose} onClick={closePopup} title="Close">
+          <button className={`${styles.popupClose} wow-close`} onClick={closePopup} title="Close">
             ✕
           </button>
         </div>
@@ -85,7 +86,7 @@ export function CodexPopupModal() {
 function PopupEntryRenderer({ entry }: { entry: CodexEntry }) {
   if (entry.type === 'markdown') {
     return (
-      <div style={{ color: '#d0d0e0', lineHeight: 1.65 }}>
+      <div className={viewerStyles.markdownBody}>
         <ReactMarkdown>{entry.content as string}</ReactMarkdown>
       </div>
     );
@@ -104,7 +105,7 @@ function PopupEntryRenderer({ entry }: { entry: CodexEntry }) {
       return <QualityCodexDisplay data={entry.content} />;
     default:
       return (
-        <pre style={{ whiteSpace: 'pre-wrap', fontSize: 12, color: '#8a8aaa' }}>
+        <pre className={viewerStyles.rawJson}>
           {JSON.stringify(entry.content, null, 2)}
         </pre>
       );

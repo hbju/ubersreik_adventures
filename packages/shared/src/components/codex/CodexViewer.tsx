@@ -8,6 +8,7 @@ import { SkillCodexDisplay } from './renderers/SkillCodexDisplay';
 import { CareerCodexDisplay } from './renderers/CareerCodexDisplay';
 import { ConditionCodexDisplay } from './renderers/ConditionCodexDisplay';
 import { QualityCodexDisplay } from './renderers/QualityCodexDisplay';
+import { Icon, type IconName } from '../../theme/Icon';
 import styles from './CodexViewer.module.css';
 
 const CATEGORY_ORDER: CodexCategory[] = [
@@ -23,18 +24,18 @@ const CATEGORY_ORDER: CodexCategory[] = [
     'qualities',
 ];
 
-const CATEGORY_ICONS: Record<string, string> = {
-    general: '📚',
-    endeavours: '🎯',
-    talents: '🎭',
-    skills: '🎲',
-    careers: '📜',
-    conditions: '🩸',
-    qualities: '⚔️',
-    'core-rules': '📖',
-    combat: '⚔️',
-    magic: '🔮',
-    equipment: '🛡️',
+const CATEGORY_ICONS: Record<string, IconName> = {
+    general: 'nav.codex',
+    endeavours: 'item.tool',
+    talents: 'stat.fate',
+    skills: 'action.roll',
+    careers: 'item.scroll',
+    conditions: 'condition.bleeding',
+    qualities: 'item.weapon',
+    'core-rules': 'item.book',
+    combat: 'action.attack',
+    magic: 'skill.channelling',
+    equipment: 'item.armor',
 };
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -141,8 +142,10 @@ export function CodexViewer() {
                 {/* ── Sidebar ──────────────────────────────────────────────── */}
                 <aside className={styles.sidebar}>
                     <div className={styles.sidebarHeader}>
-                        <span className={styles.sidebarTitle}>📚 Codex</span>
-                        <button className={styles.sidebarClose} onClick={closeViewer} title="Close">
+                        <span className={styles.sidebarTitle}>
+                            <Icon name="nav.codex" size={26} framed /> Codex
+                        </span>
+                        <button className={`${styles.sidebarClose} wow-close`} onClick={closeViewer} title="Close">
                             ✕
                         </button>
                     </div>
@@ -160,7 +163,7 @@ export function CodexViewer() {
                         {bookmarkedEntries.length > 0 && (
                             <div className={styles.sidebarGroup}>
                                 <div className={styles.sidebarGroupHeader} onClick={() => toggleGroup('bookmarks')}>
-                                    <span className={styles.sidebarGroupIcon}>⭐</span>
+                                    <span className={`${styles.sidebarGroupIcon} ${styles.star}`}>★</span>
                                     Bookmarks
                                     <span className={styles.sidebarGroupCount}>{bookmarkedEntries.length}</span>
                                 </div>
@@ -174,7 +177,7 @@ export function CodexViewer() {
                                                 onClick={() => setActiveEntry(entry)}
                                                 title={entry.title}
                                             >
-                                                <span className={styles.bookmarkIcon}>⭐</span>
+                                                <span className={styles.bookmarkIcon}>★</span>
                                                 {entry.title}
                                             </button>
                                         ))}
@@ -193,7 +196,9 @@ export function CodexViewer() {
                             return (
                                 <div key={cat} className={styles.sidebarGroup}>
                                     <div className={styles.sidebarGroupHeader} onClick={() => toggleGroup(cat)}>
-                                        <span className={styles.sidebarGroupIcon}>{CATEGORY_ICONS[cat] ?? '📄'}</span>
+                                        <span className={styles.sidebarGroupIcon}>
+                                            <Icon name={CATEGORY_ICONS[cat] ?? 'item.letter'} size={18} framed />
+                                        </span>
                                         {CATEGORY_LABELS[cat] ?? cat}
                                         <span className={styles.sidebarGroupCount}>{filtered.length}</span>
                                     </div>
@@ -237,7 +242,7 @@ export function CodexViewer() {
                         </>
                     ) : (
                         <div className={styles.emptyPane}>
-                            <span className={styles.emptyIcon}>📚</span>
+                            <span className={styles.emptyIcon}><Icon name="nav.codex" size={56} /></span>
                             <span>Select an entry from the sidebar</span>
                             <span>or press <strong>Ctrl+K</strong> to search</span>
                         </div>
@@ -298,7 +303,7 @@ function EntryRenderer({ entry, onLinkClick }: EntryRendererProps) {
         default:
             return (
                 <div className={styles.jsonDisplay}>
-                    <pre style={{ whiteSpace: 'pre-wrap', fontSize: 12, color: '#8a8aaa' }}>
+                    <pre className={styles.rawJson}>
                         {JSON.stringify(entry.content, null, 2)}
                     </pre>
                 </div>

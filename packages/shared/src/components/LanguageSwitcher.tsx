@@ -10,16 +10,16 @@ export const LanguageSwitcher: React.FC = () => {
   };
 
   return (
-    <div className="flex space-x-2">
+    <div className="wow-lang">
       <button
         onClick={() => changeLanguage('en')}
-        className={`px-2 py-1 rounded ${i18n.language?.startsWith('en') ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700'}`}
+        className={`wow-btn-plain wow-lang__option${i18n.language?.startsWith('en') ? ' is-active' : ''}`}
       >
         EN
       </button>
       <button
         onClick={() => changeLanguage('fr')}
-        className={`px-2 py-1 rounded ${i18n.language?.startsWith('fr') ? 'bg-blue-500 text-white' : 'bg-gray-200 text-gray-700'}`}
+        className={`wow-btn-plain wow-lang__option${i18n.language?.startsWith('fr') ? ' is-active' : ''}`}
       >
         FR
       </button>

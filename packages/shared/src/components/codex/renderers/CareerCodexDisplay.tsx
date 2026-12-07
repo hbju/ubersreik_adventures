@@ -17,7 +17,7 @@ export function CareerCodexDisplay({ data, onLinkClick }: CareerCodexDisplayProp
 
       {/* Metadata tags */}
       <div className={styles.tagList}>
-        {career.class && <span className={styles.tag}>📂 {career.class}</span>}
+        {career.class && <span className={styles.tag}>{career.class}</span>}
         {career.races?.map((r) => (
           <span key={r} className={styles.tag}>{r}</span>
         ))}

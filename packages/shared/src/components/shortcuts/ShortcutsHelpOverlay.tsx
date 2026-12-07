@@ -7,6 +7,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ResolvedShortcut } from '../../types/shortcuts.types';
 import { formatBinding } from '../../utils/shortcuts';
+import './Shortcuts.css';
 
 interface ShortcutsHelpOverlayProps {
     shortcuts: ResolvedShortcut[];
@@ -29,73 +30,29 @@ export const ShortcutsHelpOverlay: React.FC<ShortcutsHelpOverlayProps> = ({ shor
     }, {});
 
     return (
-        <div
-            style={{
-                position: 'fixed',
-                inset: 0,
-                zIndex: 10000,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: 'rgba(0, 0, 0, 0.7)',
-            }}
-            onClick={onClose}
-        >
-            <div
-                style={{
-                    background: '#1a0e08',
-                    border: '2px solid #8b6914',
-                    borderRadius: '12px',
-                    padding: '24px 32px',
-                    maxWidth: '600px',
-                    width: '90%',
-                    maxHeight: '80vh',
-                    overflowY: 'auto',
-                    color: '#d4af37',
-                }}
-                onClick={(e) => e.stopPropagation()}
-            >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                    <h2 style={{ margin: 0, fontSize: '1.25rem', color: '#d4af37' }}>
+        <div className="shortcuts-overlay" onClick={onClose}>
+            <div className="shortcuts-dialog" onClick={(e) => e.stopPropagation()}>
+                <div className="shortcuts-header">
+                    <h2 className="shortcuts-title">
                         {t('shortcuts.title')}
                     </h2>
-                    <button
-                        onClick={onClose}
-                        style={{
-                            background: 'none',
-                            border: 'none',
-                            color: '#d4af37',
-                            fontSize: '1.5rem',
-                            cursor: 'pointer',
-                            padding: '4px 8px',
-                        }}
-                    >
+                    <button className="wow-close" onClick={onClose}>
                         ✕
                     </button>
                 </div>
 
                 {Object.entries(grouped).map(([category, items]) => (
-                    <div key={category} style={{ marginBottom: '16px' }}>
-                        <h3 style={{ margin: '0 0 8px 0', fontSize: '0.9rem', color: '#a08030', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                    <div key={category} className="shortcuts-group">
+                        <h3 className="shortcuts-category">
                             {category}
                         </h3>
-                        <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '4px 16px' }}>
+                        <div className="shortcuts-grid">
                             {items.map((shortcut) => (
                                 <React.Fragment key={shortcut.id}>
-                                    <span style={{ fontSize: '0.85rem', color: '#c8a84080' }}>
+                                    <span className="shortcuts-label">
                                         {t(shortcut.label)}
                                     </span>
-                                    <kbd style={{
-                                        background: '#2c1810',
-                                        border: '1px solid #5a3a20',
-                                        borderRadius: '4px',
-                                        padding: '2px 8px',
-                                        fontSize: '0.8rem',
-                                        fontFamily: 'monospace',
-                                        color: '#d4af37',
-                                        textAlign: 'center',
-                                        minWidth: '32px',
-                                    }}>
+                                    <kbd className="shortcuts-key">
                                         {formatBinding(shortcut.binding)}
                                     </kbd>
                                 </React.Fragment>
@@ -104,22 +61,14 @@ export const ShortcutsHelpOverlay: React.FC<ShortcutsHelpOverlayProps> = ({ shor
                     </div>
                 ))}
 
-                <div style={{ marginTop: '16px', textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center' }}>
-                    <p style={{ fontSize: '0.75rem', color: '#666', margin: 0 }}>
+                <div className="shortcuts-footer">
+                    <p className="shortcuts-hint">
                         {t('shortcuts.helpHint')}
                     </p>
                     {onOpenSettings && (
                         <button
+                            className="wow-btn"
                             onClick={() => { onClose(); onOpenSettings(); }}
-                            style={{
-                                background: '#2c1810',
-                                border: '1px solid #5a3a20',
-                                borderRadius: '4px',
-                                color: '#d4af37',
-                                padding: '6px 16px',
-                                cursor: 'pointer',
-                                fontSize: '0.8rem',
-                            }}
                         >
                             {t('shortcuts.customize')}
                         </button>

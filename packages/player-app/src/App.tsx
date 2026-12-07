@@ -56,30 +56,39 @@ import { QuestJournal } from './components/journal/QuestJournal';
 import { MapTransitionOverlay } from './components/MapTransitionOverlay';
 import { ActionBar } from './components/actionbar';
 import { Quest, QuestUpdateMessage, QuestDeleteMessage, CodexProvider, CommandPalette, CodexViewer, CodexPopupModal, useCodex, useKeyboardShortcuts, ShortcutsHelpOverlay, ShortcutsSettings } from '@wfrp/shared';
-import type { CodexDataSources, ShortcutAction } from '@wfrp/shared';
+import type { CodexDataSources, ShortcutAction, IconName } from '@wfrp/shared';
+import { Icon } from '@wfrp/shared';
 import { PlayerTimeline } from './components/timeline/PlayerTimeline';
+
+interface NavButtonProps {
+    icon: IconName;
+    label: string;
+    active?: boolean;
+    badge?: number;
+    /** Show a dot instead of a count (unread chat). */
+    dot?: boolean;
+    onClick: () => void;
+}
+
+const NavButton: React.FC<NavButtonProps> = ({ icon, label, active, badge, dot, onClick }) => (
+    <button
+        className={`wow-btn-plain app-nav__item${active ? ' is-active' : ''}`}
+        onClick={onClick}
+        aria-pressed={active}
+    >
+        <span className="app-nav__icon">
+            <Icon name={icon} size={36} framed />
+            {badge ? <span className="wow-badge app-nav__badge">{badge}</span> : null}
+            {dot ? <span className="app-nav__dot" /> : null}
+        </span>
+        <span className="app-nav__label">{label}</span>
+    </button>
+);
 
 /** Small wrapper so we can call useCodex inside CodexProvider */
 const CodexNavButton: React.FC = () => {
     const { openViewer } = useCodex();
-    return (
-        <button
-            onClick={() => openViewer('md:general/welcome')}
-            style={{
-                padding: '10px 20px',
-                background: '#2c1810',
-                color: '#d4af37',
-                border: '2px solid #8b6914',
-                borderRadius: '6px',
-                cursor: 'pointer',
-                fontWeight: 'bold',
-                fontSize: '0.75rem',
-                minWidth: '10%'
-            }}
-        >
-            📚 Codex
-        </button>
-    );
+    return <NavButton icon="nav.codex" label="Codex" onClick={() => openViewer('md:general/welcome')} />;
 };
 
 
@@ -634,195 +643,21 @@ const PlayerApp: React.FC = () => {
     return (
         <CodexProvider dataSources={codexDataSources}>
         <div className="player-app-container">
-            {/* Navigation tabs */}
+            {/* Navigation */}
             {character && (
-                <div style={{
-                    position: 'fixed',
-                    top: '10px',
-                    left: '10px',
-                    display: 'grid',
-                    gap: '10px',
-                    zIndex: 1011
-                }}>
-                    <button
-                        onClick={() => setCurrentView('character')}
-                        style={{
-                            padding: '10px 20px',
-                            background: currentView === 'character' ? '#2d5016' : '#2c1810',
-                            color: '#d4af37',
-                            border: currentView === 'character' ? '2px solid #3d6f1f' : '2px solid #8b6914',
-                            borderRadius: '6px',
-                            cursor: 'pointer',
-                            fontWeight: 'bold',
-                            fontSize: '0.75rem'
-                        }}
-                    >
-                        ⚔️ Character
-                    </button>
-                    <button
-                        onClick={() => setCurrentView('notebook')}
-                        style={{
-                            padding: '10px 20px',
-                            background: currentView === 'notebook' ? '#2d5016' : '#2c1810',
-                            color: '#d4af37',
-                            border: currentView === 'notebook' ? '2px solid #3d6f1f' : '2px solid #8b6914',
-                            borderRadius: '6px',
-                            cursor: 'pointer',
-                            fontWeight: 'bold',
-                            fontSize: '0.75rem',
-                            minWidth: '10%'
-                        }}
-                    >
-                        📓 Notebook
-                    </button>
-                    <button
-                        onClick={() => setCurrentView('map')}
-                        style={{
-                            padding: '10px 20px',
-                            background: currentView === 'map' ? '#2d5016' : '#2c1810',
-                            color: '#d4af37',
-                            border: currentView === 'map' ? '2px solid #3d6f1f' : '2px solid #8b6914',
-                            borderRadius: '6px',
-                            cursor: 'pointer',
-                            fontWeight: 'bold',
-                            fontSize: '0.75rem'
-                        }}
-                    >
-                        🗺️ Map
-                    </button>
-                    <button
-                        onClick={() => setCurrentView('journal')}
-                        style={{
-                            padding: '10px 20px',
-                            background: currentView === 'journal' ? '#2d5016' : '#2c1810',
-                            color: '#d4af37',
-                            border: currentView === 'journal' ? '2px solid #3d6f1f' : '2px solid #8b6914',
-                            borderRadius: '6px',
-                            cursor: 'pointer',
-                            fontWeight: 'bold',
-                            fontSize: '0.75rem',
-                            position: 'relative'
-                        }}
-                    >
-                        📜 Journal
-                        {journalEntries.length > 0 && (
-                            <span style={{
-                                position: 'absolute',
-                                top: '-5px',
-                                right: '-5px',
-                                background: '#8b0000',
-                                color: '#fff',
-                                borderRadius: '50%',
-                                width: '20px',
-                                height: '20px',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                fontSize: '12px'
-                            }}>
-                                {journalEntries.length}
-                            </span>
-                        )}
-                    </button>
-                    <button
-                        onClick={() => setCurrentView('quests')}
-                        style={{
-                            padding: '10px 20px',
-                            background: currentView === 'quests' ? '#2d5016' : '#2c1810',
-                            color: '#d4af37',
-                            border: currentView === 'quests' ? '2px solid #3d6f1f' : '2px solid #8b6914',
-                            borderRadius: '6px',
-                            cursor: 'pointer',
-                            fontWeight: 'bold',
-                            fontSize: '0.75rem',
-                            position: 'relative'
-                        }}
-                    >
-                        📋 Quests
-                        {quests.filter(q => q.status === 'active').length > 0 && (
-                            <span style={{
-                                position: 'absolute',
-                                top: '-5px',
-                                right: '-5px',
-                                background: '#2d5016',
-                                color: '#fff',
-                                borderRadius: '50%',
-                                width: '20px',
-                                height: '20px',
-                                display: 'flex',
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                                fontSize: '0.75rem'
-                            }}>
-                                {quests.filter(q => q.status === 'active').length}
-                            </span>
-                        )}
-                    </button>
-                    <button
-                        onClick={() => setCurrentView('reputation')}
-                        style={{
-                            padding: '10px 20px',
-                            background: currentView === 'reputation' ? '#2d5016' : '#2c1810',
-                            color: '#d4af37',
-                            border: currentView === 'reputation' ? '2px solid #3d6f1f' : '2px solid #8b6914',
-                            borderRadius: '6px',
-                            cursor: 'pointer',
-                            fontWeight: 'bold',
-                            fontSize: '0.75rem',
-                            minWidth: '10%'
-                        }}
-                    >
-                        ⚖️ Reputation
-                    </button>
+                <nav className="app-nav">
+                    <NavButton icon="nav.character" label="Character" active={currentView === 'character'} onClick={() => setCurrentView('character')} />
+                    <NavButton icon="nav.notebook" label="Notebook" active={currentView === 'notebook'} onClick={() => setCurrentView('notebook')} />
+                    <NavButton icon="nav.map" label="Map" active={currentView === 'map'} onClick={() => setCurrentView('map')} />
+                    <NavButton icon="nav.journal" label="Journal" active={currentView === 'journal'} badge={journalEntries.length} onClick={() => setCurrentView('journal')} />
+                    <NavButton icon="nav.quests" label="Quests" active={currentView === 'quests'} badge={quests.filter(q => q.status === 'active').length} onClick={() => setCurrentView('quests')} />
+                    <NavButton icon="nav.reputation" label="Reputation" active={currentView === 'reputation'} onClick={() => setCurrentView('reputation')} />
                     {calendarDate && (
-                        <button
-                            onClick={() => setCurrentView('calendar')}
-                            style={{
-                                padding: '10px 20px',
-                                background: currentView === 'calendar' ? '#2d5016' : '#2c1810',
-                                color: '#d4af37',
-                                border: currentView === 'calendar' ? '2px solid #3d6f1f' : '2px solid #8b6914',
-                                borderRadius: '6px',
-                                cursor: 'pointer',
-                                fontWeight: 'bold',
-                                fontSize: '0.75rem',
-                                minWidth: '10%'
-                            }}
-                        >
-                            📅 Calendar
-                        </button>
+                        <NavButton icon="nav.calendar" label="Calendar" active={currentView === 'calendar'} onClick={() => setCurrentView('calendar')} />
                     )}
-                    <button
-                        onClick={() => setShowChat(!showChat)}
-                        style={{
-                            padding: '10px 20px',
-                            background: showChat ? '#1a3a5c' : '#2c1810',
-                            color: '#d4af37',
-                            border: showChat ? '2px solid #4a7ba7' : '2px solid #8b6914',
-                            borderRadius: '6px',
-                            cursor: 'pointer',
-                            fontWeight: 'bold',
-                            fontSize: '0.75rem',
-                            minWidth: '10%',
-                            position: 'relative'
-                        }}
-                    >
-                        💬 Chat
-                        {chatMessages.length > 0 && (
-                            <span style={{
-                                position: 'absolute',
-                                top: '-5px',
-                                right: '-5px',
-                                background: '#4a7ba7',
-                                color: '#fff',
-                                borderRadius: '50%',
-                                width: '8px',
-                                height: '8px',
-                            }} />
-                        )}
-                    </button>
+                    <NavButton icon="nav.chat" label="Chat" active={showChat} dot={chatMessages.length > 0 && !showChat} onClick={() => setShowChat(!showChat)} />
                     <CodexNavButton />
-                </div>
+                </nav>
             )}
 
             <InitiativeTracker
@@ -839,7 +674,7 @@ const PlayerApp: React.FC = () => {
                     )}
                     {canChangeCareer && (
                         <button
-                            onClick={() => setIsCareerChangeModalOpen(true)} className='advanceControlButton' style={{ background: '#2d5016', borderColor: '#3d6f1f', bottom: '17%' }}>
+                            onClick={() => setIsCareerChangeModalOpen(true)} className='advanceControlButton advanceControlButton--career'>
                             Change Career
                         </button>
                     )}
@@ -954,16 +789,8 @@ const PlayerApp: React.FC = () => {
 
             {/* Map View */}
             {currentView === 'map' && character && (
-                <div style={{
-                    display: 'flex',
-                    width: '100vw',
-                    height: '100vh',
-                    position: 'fixed',
-                    top: 0,
-                    left: 0,
-                    zIndex: 1000
-                }}>
-                    <div style={{ flex: 1, position: 'relative' }}>
+                <div className="map-screen">
+                    <div className="map-screen__map">
                         <MapView
                             mapData={currentMapData}
                             mapPinStates={mapPinStates}
@@ -988,23 +815,11 @@ const PlayerApp: React.FC = () => {
                             characterReputations={character.reputations || []}
                         />
                         {/* Current Map Indicator */}
-                        <div style={{
-                            position: 'absolute',
-                            top: '10px',
-                            left: '10px',
-                            padding: '8px 16px',
-                            background: 'rgba(26, 15, 10, 0.9)',
-                            border: '2px solid #8b4513',
-                            borderRadius: '6px',
-                            color: '#d4af37',
-                            fontWeight: 'bold',
-                            fontSize: '0.9rem',
-                            zIndex: 10,
-                        }}>
-                            🗺️ {currentMapData.name}
+                        <div className="map-screen__name">
+                            <Icon name="nav.map" size={18} /> {currentMapData.name}
                         </div>
                     </div>
-                    <div style={{ width: '25vw', height: '100vh', overflowY: 'auto', backgroundColor: '#1c1c1c', borderLeft: '2px solid #444', position: 'absolute', right: 0, top: 0 }}>
+                    <div className="map-screen__locations">
                         <DiscoveredLocationsList
                             locations={currentMapData.locations}
                             mapPinStates={mapPinStates}
@@ -1039,7 +854,7 @@ const PlayerApp: React.FC = () => {
 
             {/* Notebook View */}
             {currentView === 'notebook' && (
-                <div style={{ paddingLeft: '30%', width: '80vw', height: '100vh' }}>
+                <div className="notebook-screen">
                     <NotebookView
                         notebook={notebook}
                         editable={true}
@@ -1050,12 +865,7 @@ const PlayerApp: React.FC = () => {
 
             {/* Date/Weather Widget (shown in non-calendar views when calendar data is available) */}
             {calendarDate && currentView !== 'calendar' && currentView !== 'map' && (
-                <div style={{
-                    position: 'fixed',
-                    top: '10px',
-                    right: '20px',
-                    zIndex: 1015
-                }}>
+                <div className="date-widget-slot">
                     <DateWeatherWidget
                         currentDate={calendarDate}
                         weather={calendarWeather}
@@ -1073,17 +883,7 @@ const PlayerApp: React.FC = () => {
 
             {/* Chat Panel */}
             {showChat && (
-                <div style={{
-                    position: 'fixed',
-                    right: '20px',
-                    bottom: '20px',
-                    width: '360px',
-                    height: '450px',
-                    zIndex: 1020,
-                    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.4)',
-                    borderRadius: '8px',
-                    overflow: 'hidden'
-                }}>
+                <div className="chat-dock">
                     <ChatBox
                         messages={chatMessages}
                         onSendMessage={handleSendChatMessage}

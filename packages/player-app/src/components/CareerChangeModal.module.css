@@ -1,276 +1,210 @@
+/* Career change — an important choice, so the gold-edged dialog. */
+
 .overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.85);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1200;
-  backdrop-filter: blur(4px);
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1200;
 }
 
 .modal {
-  background: linear-gradient(135deg, #2c2218 0%, #3d3128 100%);
-  border: 3px solid #8b7355;
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
-  max-width: 900px;
-  width: 95%;
-  max-height: 90vh;
-  display: flex;
-  flex-direction: column;
-  color: #e0d5c7;
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    border: 12px solid transparent;
+    border-image: var(--skin-dialog-gold);
+    filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.9));
+    font-family: var(--font-ui);
+    color: var(--c-text);
+    text-shadow: var(--shadow-text-soft);
+    width: 95%;
+    max-width: 900px;
+    max-height: 90vh;
+}
+
+.closeButton,
+button.closeButton {
+    position: absolute;
+    top: 4px;
+    right: 4px;
 }
 
 .header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.5rem;
-  border-bottom: 2px solid #8b7355;
-  background: rgba(0, 0, 0, 0.3);
+    flex: none;
+    margin: 0 18px;
+    padding: 10px 26px 16px;
+    text-align: center;
+    background: var(--tex-divider) center bottom / 100% 16px no-repeat;
 }
 
 .header h2 {
-  font-family: 'Caslon Antique', serif;
-  font-size: 2rem;
-  color: #d4af37;
-  margin: 0;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-.closeButton {
-  background: none;
-  border: none;
-  color: #e0d5c7;
-  font-size: 2rem;
-  cursor: pointer;
-  line-height: 1;
-  padding: 0;
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 4px;
-  transition: all 0.2s;
-}
-
-.closeButton:hover {
-  background: rgba(212, 175, 55, 0.2);
-  color: #d4af37;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .content {
-  padding: 1.5rem;
-  overflow-y: auto;
-  flex: 1;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 18px 4px;
 }
 
 .info {
-  background: rgba(212, 175, 55, 0.15);
-  border: 1px solid #8b7355;
-  border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 1.5rem;
+    margin-bottom: 12px;
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
 .info p {
-  margin: 0.5rem 0;
-  font-size: 1rem;
+    margin: 2px 0;
+    font-size: 0.93rem;
+    color: var(--c-text);
 }
 
 .info strong {
-  color: #4caf50;
-  font-size: 1.2rem;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .section {
-  margin-bottom: 2rem;
+    margin-bottom: 14px;
 }
 
 .section h3 {
-  font-family: 'Caslon Antique', serif;
-  font-size: 1.5rem;
-  color: #d4af37;
-  margin-bottom: 1rem;
-  border-bottom: 2px solid #8b7355;
-  padding-bottom: 0.5rem;
+    margin: 0 0 6px;
+    font-family: var(--font-ui);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .optionsList {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 10px;
 }
 
 .option {
-  background: rgba(0, 0, 0, 0.3);
-  border: 2px solid #8b7355;
-  border-radius: 8px;
-  padding: 1rem;
-  cursor: pointer;
-  transition: all 0.2s;
-  position: relative;
+    position: relative;
+    padding: 6px 12px 8px;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-slate);
+    cursor: var(--cursor-pointer);
 }
 
 .option:hover:not(.disabled) {
-  border-color: #d4af37;
-  background: rgba(212, 175, 55, 0.15);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.25);
 }
 
-.selected {
-  border-color: #4caf50;
-  background: rgba(76, 175, 80, 0.15);
+.option.selected {
+    border-image: var(--skin-panel);
+    box-shadow: 0 0 0 1px var(--c-gold), var(--glow-gold);
 }
 
-.disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.option.disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
 }
 
 .optionHeader {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 2px;
 }
 
 .optionHeader h4 {
-  margin: 0;
-  color: #d4af37;
-  font-size: 1.25rem;
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #fff;
+    text-shadow: var(--shadow-text);
+}
+
+.option.selected .optionHeader h4 {
+    color: var(--c-gold);
 }
 
 .cost {
-  background: rgba(76, 175, 80, 0.3);
-  color: #4caf50;
-  padding: 0.25rem 0.75rem;
-  border-radius: 4px;
-  font-weight: bold;
-  font-size: 1rem;
+    flex: none;
+    font-size: 0.93rem;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .optionBody {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+    font-size: 0.87rem;
+    color: var(--c-text);
+}
+
+.optionBody strong {
+    font-weight: 400;
+    color: var(--c-text-dim);
 }
 
 .levelName {
-  font-size: 1.1rem;
-  color: #e0d5c7;
-  margin: 0;
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--c-gold-soft);
 }
 
 .classInfo {
-  font-size: 0.95rem;
-  color: #c0b5a8;
-  margin: 0;
+    margin: 0 0 4px;
 }
 
 .levelDetails {
-  margin-top: 0.5rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(139, 115, 85, 0.5);
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .detailItem {
-  font-size: 0.9rem;
-  color: #c0b5a8;
-}
-
-.detailItem strong {
-  color: #d4af37;
+    padding: 1px 0;
 }
 
 .insufficientXP {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(244, 67, 54, 0.9);
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  font-weight: bold;
-  font-size: 1.1rem;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: var(--c-bad);
 }
 
 .actions {
-  display: flex;
-  gap: 1rem;
-  padding: 1.5rem;
-  border-top: 2px solid #8b7355;
-  background: rgba(0, 0, 0, 0.3);
-}
-
-.requestButton,
-.cancelButton {
-  flex: 1;
-  padding: 0.75rem 1.5rem;
-  border: none;
-  border-radius: 6px;
-  font-size: 1.1rem;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s;
-  font-family: inherit;
+    flex: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 10px 18px 12px;
 }
 
 .requestButton {
-  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
-  color: white;
-  box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
-}
-
-.requestButton:hover:not(:disabled) {
-  background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
-  box-shadow: 0 6px 12px rgba(76, 175, 80, 0.4);
-  transform: translateY(-2px);
-}
-
-.requestButton:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
+    order: 2;
+    min-width: 140px;
+    min-height: 30px;
+    font-size: 0.95rem;
 }
 
 .cancelButton {
-  background: rgba(139, 115, 85, 0.5);
-  color: #e0d5c7;
-  border: 1px solid #8b7355;
+    min-height: 30px;
+    filter: grayscale(1) brightness(1.15);
 }
 
-.cancelButton:hover {
-  background: rgba(139, 115, 85, 0.7);
-  transform: translateY(-2px);
-}
-
-/* Scrollbar styling */
-.content::-webkit-scrollbar {
-  width: 10px;
-}
-
-.content::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.3);
-  border-radius: 10px;
-}
-
-.content::-webkit-scrollbar-thumb {
-  background: #8b7355;
-  border-radius: 10px;
-}
-
-.content::-webkit-scrollbar-thumb:hover {
-  background: #d4af37;
+.cancelButton:hover:not(:disabled) {
+    filter: grayscale(1) brightness(1.45);
 }

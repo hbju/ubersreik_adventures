@@ -83,7 +83,7 @@ export const CareerChangeModal: React.FC<CareerChangeModalProps> = ({
       <div className={styles.modal} onClick={e => e.stopPropagation()}>
         <div className={styles.header}>
           <h2>Change Career</h2>
-          <button className={styles.closeButton} onClick={onClose}>×</button>
+          <button className={`wow-close ${styles.closeButton}`} onClick={onClose}>×</button>
         </div>
 
         <div className={styles.content}>

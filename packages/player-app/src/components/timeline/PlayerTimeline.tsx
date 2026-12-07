@@ -15,6 +15,7 @@ import {
   DEFAULT_EVENT_TAGS,
   PlayerCalendarGrid,
   PlayerNote,
+  Icon,
 } from '@wfrp/shared';
 import styles from './PlayerTimeline.module.css';
 
@@ -165,8 +166,8 @@ export const PlayerTimeline: React.FC<PlayerTimelineProps> = ({
       <div className={styles.overlay} onClick={onClose} />
       <div className={styles.playerTimeline}>
         <div className={styles.header}>
-          <h2>📅 Imperial Calendar</h2>
-          <button className={styles.closeButton} onClick={onClose}>×</button>
+          <h2><Icon name="nav.calendar" size={28} framed /> Imperial Calendar</h2>
+          <button className={`wow-close ${styles.closeButton}`} onClick={onClose}>×</button>
         </div>
 
         <div className={styles.content}>
@@ -177,7 +178,7 @@ export const PlayerTimeline: React.FC<PlayerTimelineProps> = ({
               <h3 className={styles.sectionTitle}>Current Date</h3>
               <div className={styles.currentDateDisplay}>
                 <div className={styles.dateWeekday}>{weekday}</div>
-                <div className={styles.dateMain}>📅 {formattedDate}</div>
+                <div className={styles.dateMain}>{formattedDate}</div>
                 <div className={styles.dateSeason}>
                   {getSeasonEmoji(season)} {season.charAt(0) + season.slice(1).toLowerCase()}
                 </div>
@@ -210,7 +211,7 @@ export const PlayerTimeline: React.FC<PlayerTimelineProps> = ({
                   <span className={styles.moonName}>Morrslieb:</span>
                   <span className={styles.moonDesc}>
                     {getMoonPhaseDescription(morrsliebPhase)}
-                    {morrsliebDanger && <span className={styles.dangerBadge}>⚠️ Danger!</span>}
+                    {morrsliebDanger && <span className={styles.dangerBadge}><Icon name="stat.corruption" size={16} framed /> Danger!</span>}
                   </span>
                 </div>
               </div>
@@ -219,7 +220,7 @@ export const PlayerTimeline: React.FC<PlayerTimelineProps> = ({
             {/* Upcoming Events */}
             <div className={`${styles.sidebarSection} ${styles.eventsSection}`}>
               <h3 className={styles.sectionTitle}>Upcoming Events</h3>
-              <button className={styles.goToTodayButton} onClick={handleGoToToday}>
+              <button className={`wow-btn ${styles.goToTodayButton}`} onClick={handleGoToToday}>
                 Go to Today
               </button>
               <div className={styles.eventsList}>
@@ -267,7 +268,7 @@ export const PlayerTimeline: React.FC<PlayerTimelineProps> = ({
           </div>
 
           {/* Calendar Grid */}
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+          <div className={styles.main}>
             <PlayerCalendarGrid
               viewMonth={viewMonth}
               viewYear={viewYear}
@@ -291,7 +292,7 @@ export const PlayerTimeline: React.FC<PlayerTimelineProps> = ({
                 }
 
                 <div className={styles.noteHeader}>
-                  <h4>📝 Personal Notes</h4>
+                  <h4><Icon name="action.write" size={18} framed /> Personal Notes</h4>
                 </div>
 
                 {/* Existing notes for this date */}
@@ -322,11 +323,11 @@ export const PlayerTimeline: React.FC<PlayerTimelineProps> = ({
                 />
                 <div className={styles.noteActions}>
                   <button
-                    className={styles.saveNoteButton}
+                    className={`wow-btn ${styles.saveNoteButton}`}
                     onClick={handleSaveNote}
                     disabled={!noteText.trim()}
                   >
-                    💾 Save Note
+                    Save Note
                   </button>
                 </div>
               </div>

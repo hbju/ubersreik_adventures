@@ -1,10 +1,13 @@
+/* Full-screen "travelling" screen shown while the GM switches maps. */
 .transitionOverlay {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(135deg, #1a0f0a 0%, #0a0505 100%);
+    background:
+        radial-gradient(ellipse at 50% 45%, transparent 20%, rgba(0, 0, 0, 0.85) 100%),
+        var(--tex-rock) var(--c-void);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -19,41 +22,51 @@
 }
 
 .transitionContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 300px;
+    padding: 18px 34px 22px;
+    border: 12px solid transparent;
+    border-image: var(--skin-dialog);
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.85));
     text-align: center;
 }
 
 .travelIcon {
-    font-size: 4rem;
-    margin-bottom: 20px;
+    display: flex;
+    margin-bottom: 14px;
     animation: bounce 1s ease-in-out infinite;
 }
 
 @keyframes bounce {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-6px); }
 }
 
 .travelText {
-    color: #d4af37;
-    font-size: 1.5rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    margin-bottom: 16px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin-bottom: 8px;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    line-height: 1.1;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .destinationText {
-    color: #c4a070;
-    font-size: 1.1rem;
-    margin-bottom: 24px;
+    margin-bottom: 18px;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    color: var(--c-text);
+    text-shadow: var(--shadow-text);
 }
 
 .spinner {
-    width: 40px;
-    height: 40px;
-    border: 3px solid rgba(212, 175, 55, 0.3);
-    border-top-color: #d4af37;
+    width: 34px;
+    height: 34px;
+    box-sizing: border-box;
+    border: 3px solid rgba(255, 209, 0, 0.2);
+    border-top-color: var(--c-gold);
     border-radius: 50%;
     animation: spin 1s linear infinite;
 }

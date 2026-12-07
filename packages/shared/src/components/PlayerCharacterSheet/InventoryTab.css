@@ -1,369 +1,392 @@
 .inventory-tab {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 10px;
 }
 
 /* ========== ENCUMBRANCE ========== */
-.encumbrance-panel {
-    background: rgba(44, 24, 16, 0.8);
-    border: 2px solid #5a3d1f;
-    border-radius: 4px;
-    padding: 1rem;
+.encumbrance-panel,
+.currency-panel,
+.inventory-section {
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-slate);
+    padding: 8px 12px 10px;
 }
 
 .encumbrance-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.5rem;
+    align-items: baseline;
+    margin-bottom: 5px;
 }
 
 .encumbrance-label {
-    color: #8b6914;
-    font-weight: bold;
+    font-size: 0.85rem;
+    color: var(--c-gold-soft);
 }
 
 .encumbrance-value {
-    color: #e8dcc4;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
+    color: #fff;
 }
 
 .encumbrance-value.over {
-    color: #ff6b6b;
+    color: var(--c-bad);
 }
 
 .encumbrance-bar {
     height: 12px;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid #5a3d1f;
-    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #000;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(160, 150, 130, 0.45), inset 0 0 4px #000;
     overflow: hidden;
 }
 
 .encumbrance-fill {
     height: 100%;
-    background: linear-gradient(to right, #22c55e, #4ade80);
-    transition: width 0.3s;
+    background: var(--tex-statusbar) 0 0 / 100% 100% no-repeat, var(--c-gold-dim);
+    background-blend-mode: multiply;
+    transition: width 0.3s ease;
 }
 
 .encumbrance-fill.over {
-    background: linear-gradient(to right, #dc2626, #ff6b6b);
+    background-color: var(--c-bad);
 }
 
 .encumbrance-warning {
-    color: #ff6b6b;
-    font-style: italic;
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    color: var(--c-bad);
     text-align: center;
-    margin-top: 0.5rem;
-    font-size: 0.9rem;
 }
 
 /* ========== CURRENCY ========== */
-.currency-panel {
-    background: rgba(44, 24, 16, 0.8);
-    border: 2px solid #5a3d1f;
-    border-radius: 4px;
-    padding: 1rem;
-}
-
 .currency-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
+    gap: 8px;
 }
 
 .currency-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem;
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 4px;
-}
-
-.currency-item.gold {
-    border: 1px solid #d4af37;
-}
-
-.currency-item.silver {
-    border: 1px solid #c0c0c0;
-}
-
-.currency-item.brass {
-    border: 1px solid #cd7f32;
+    gap: 3px;
+    padding: 6px 8px 7px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 .currency-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 0.8rem;
-    color: #8b6914;
-    text-transform: uppercase;
+    color: var(--c-text-dim);
 }
+
+.currency-label::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    background: center / contain no-repeat;
+}
+
+.currency-item.gold .currency-label::before { background-image: url('../../theme/wow/coin-gold.png'); }
+.currency-item.silver .currency-label::before { background-image: url('../../theme/wow/coin-silver.png'); }
+.currency-item.brass .currency-label::before { background-image: url('../../theme/wow/coin-copper.png'); }
+
+.currency-item.gold .currency-value { color: var(--c-gold); }
+.currency-item.silver .currency-value { color: #d8dde2; }
+.currency-item.brass .currency-value { color: #e09a62; }
 
 .currency-control {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 8px;
 }
 
-.currency-btn {
-    width: 24px;
-    height: 24px;
+.currency-btn,
+.qty-btn {
+    width: 18px;
+    height: 18px;
+    min-height: 0;
     padding: 0;
-    font-size: 1rem;
-    font-weight: bold;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid #5a3d1f;
-    border-radius: 4px;
-    color: #8b6914;
-    cursor: pointer;
-    transition: all 0.2s;
+    border: 0;
+    border-image: none;
+    background: center / contain no-repeat;
+    color: transparent;
+    font-size: 0;
+    cursor: var(--cursor-pointer);
+    filter: none;
+    transition: filter 0.12s;
 }
 
-.currency-btn:hover {
-    background: rgba(139, 105, 20, 0.3);
-    border-color: #8b6914;
+.currency-btn.plus,
+.qty-btn.plus {
+    background-image: url('../../theme/wow/plus.png');
+}
+
+.currency-btn.minus,
+.qty-btn.minus {
+    background-image: url('../../theme/wow/minus.png');
+}
+
+.currency-btn:hover,
+.qty-btn:hover {
+    filter: brightness(1.4);
 }
 
 .currency-value {
-    font-size: 1.25rem;
-    font-weight: bold;
-    color: #d4af37;
-    min-width: 50px;
+    min-width: 2em;
+    font-size: 1.3rem;
     text-align: center;
+    text-shadow: var(--shadow-text);
 }
 
-/* ========== INVENTORY SECTIONS ========== */
-.inventory-section {
-    background: rgba(44, 24, 16, 0.8);
-    border: 2px solid #5a3d1f;
-    border-radius: 4px;
-    overflow: hidden;
-}
-
+/* ========== SECTIONS ========== */
 .section-header {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1rem;
-    background: rgba(0, 0, 0, 0.2);
-    cursor: pointer;
-    transition: background-color 0.2s;
+    gap: 8px;
+    margin: -2px -4px 0;
+    padding: 3px 6px;
+    border-radius: 3px;
+    cursor: var(--cursor-pointer);
+    user-select: none;
 }
 
 .section-header:hover {
-    background: rgba(0, 0, 0, 0.3);
+    background: linear-gradient(90deg, rgba(255, 196, 60, 0.2), transparent 80%);
 }
 
 .section-toggle {
-    color: #8b6914;
-    font-size: 0.8rem;
+    width: 12px;
+    font-size: 0.65rem;
+    color: var(--c-gold);
 }
 
 .section-title {
-    color: #d4af37;
-    font-weight: bold;
+    font-size: 1rem;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .section-content {
-    padding: 0.5rem 1rem 1rem;
+    margin-top: 6px;
 }
 
 .items-list {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 3px;
+    padding: 3px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
+/* ---- One item: a bag slot with its icon, name and numbers ---- */
 .inventory-item {
     display: grid;
     grid-template-columns: auto 1fr auto auto;
-    gap: 0.75rem;
+    gap: 10px;
     align-items: center;
-    padding: 0.5rem;
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 4px;
-    border-left: 3px solid #5a3d1f;
-    transition: border-color 0.2s, background-color 0.2s;
+    padding: 3px 8px 3px 3px;
+    border-radius: 3px;
+    transition: background-color 0.12s;
 }
 
-.inventory-item.equipped {
-    border-left-color: #22c55e;
-    background: rgba(34, 197, 94, 0.1);
+.inventory-item:nth-child(even) {
+    background: rgba(255, 255, 255, 0.025);
 }
 
-.inventory-item:hover {
-    border-left-color: #8b6914;
-}
-
+.inventory-item:hover,
 .inventory-item.equipped:hover {
-    border-left-color: #4ade80;
+    background: linear-gradient(90deg, rgba(255, 196, 60, 0.18), rgba(255, 196, 60, 0.03));
 }
 
-/* ========== EQUIPPED TOGGLE ========== */
 .item-equipped-toggle {
     display: flex;
-    align-items: center;
 }
 
+/* The icon is the equip toggle: lit when equipped, dimmed when carried. */
 .equip-btn {
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    font-size: 1rem;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid #5a3d1f;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.2s;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 36px;
+    height: 36px;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid #000;
+    border-image: none;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 0 1px rgba(150, 140, 120, 0.5);
+    overflow: hidden;
+    cursor: var(--cursor-pointer);
+    filter: none;
+    transition: box-shadow 0.12s;
+}
+
+.equip-btn .wow-icon {
+    width: 100%;
+    height: 100%;
+    filter: grayscale(0.85) brightness(0.55);
+    transition: filter 0.12s;
 }
 
 .equip-btn:hover {
-    background: rgba(139, 105, 20, 0.3);
-    border-color: #8b6914;
+    box-shadow: 0 0 0 1px #fff3b0, 0 0 6px rgba(255, 209, 0, 0.6);
+    filter: none;
+}
+
+.equip-btn:hover .wow-icon {
+    filter: grayscale(0.3) brightness(0.9);
 }
 
 .equip-btn.equipped {
-    background: rgba(34, 197, 94, 0.2);
-    border-color: #22c55e;
+    box-shadow: 0 0 0 1px var(--c-gold), 0 0 7px rgba(255, 209, 0, 0.55);
 }
 
-.equip-btn.equipped:hover {
-    background: rgba(34, 197, 94, 0.3);
-    border-color: #4ade80;
+.equip-btn.equipped .wow-icon,
+.equip-btn.equipped:hover .wow-icon {
+    filter: none;
 }
 
 .item-main {
     display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    min-width: 0;
 }
 
 .item-name {
-    color: #d4af37;
-    font-weight: 500;
+    color: var(--c-text-dim);
+}
+
+.inventory-item.equipped .item-name {
+    color: #fff;
 }
 
 .item-group,
 .item-type {
-    color: #6b5c4c;
-    font-size: 0.8rem;
-    font-style: italic;
+    font-size: 0.78rem;
+    color: var(--c-text-mute);
+}
+
+.item-qualities {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
 }
 
 .item-quality {
-    color: #a78b5b;
+    padding: 0 5px;
     font-size: 0.75rem;
-    background: rgba(139, 105, 20, 0.2);
-    padding: 2px 6px;
-    border-radius: 4px;
-    margin-right: 0.25rem;
+    color: var(--c-q-uncommon);
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(30, 255, 0, 0.3);
+    border-radius: 2px;
+    cursor: help;
 }
 
 .item-details {
     display: flex;
-    gap: 0.75rem;
-    font-size: 0.85rem;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: var(--c-text-dim);
 }
 
 .item-ap {
-    color: #6b9bd1;
+    color: var(--c-info);
 }
 
 .item-locations {
-    color: #8b6914;
-    max-width: 150px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    font-size: 0.75rem;
+    color: var(--c-text-mute);
 }
 
 .item-enc {
-    color: #b8a88c;
+    color: var(--c-text-mute);
 }
 
 .item-quantity {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
-}
-
-.qty-btn {
-    width: 22px;
-    height: 22px;
-    padding: 0;
-    font-size: 0.9rem;
-    font-weight: bold;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid #5a3d1f;
-    border-radius: 4px;
-    color: #8b6914;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.qty-btn:hover {
-    background: rgba(139, 105, 20, 0.3);
-    border-color: #8b6914;
-}
-
-.qty-btn.minus:hover {
-    background: rgba(139, 0, 0, 0.3);
-    border-color: #8b0000;
-    color: #ff6b6b;
+    gap: 6px;
 }
 
 .qty-value {
-    color: #e8dcc4;
-    min-width: 35px;
-    text-align: center;
+    min-width: 2em;
+    text-align: right;
+    color: #fff;
 }
 
 /* ========== SHOP ========== */
 .shop-section {
-    text-align: center;
-    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    padding: 4px 0;
 }
 
 .shop-button {
-    padding: 0.75rem 2rem;
-    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 200px;
+    min-height: 36px;
+    padding: 5px 14px 6px;
+    border: 0 solid transparent;
+    border-width: 0 12px;
+    border-image: var(--skin-button);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-family: var(--font-ui);
     font-size: 1rem;
-    font-weight: bold;
-    color: #d4af37;
-    background: linear-gradient(to bottom, #3d2817, #2c1810);
-    border: 2px solid #8b6914;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s;
+    font-weight: 400;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
+    text-transform: none;
+    letter-spacing: 0;
+    cursor: var(--cursor-pointer);
+    transition: filter 0.12s, color 0.12s;
 }
 
 .shop-button:hover {
-    background: linear-gradient(to bottom, #4a3520, #3d2817);
-    box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+    color: #fff;
+    filter: brightness(1.22);
 }
 
-.empty-message {
-    color: #6b5c4c;
+.shop-button:active {
+    border-image: var(--skin-button-down);
+}
+
+.inventory-tab .empty-message {
+    font-family: var(--font-prose);
     font-style: italic;
+    color: var(--c-text-mute);
     text-align: center;
-    padding: 1rem;
+    padding: 0.8rem;
+    margin: 0;
 }
 
 @media (max-width: 600px) {
     .currency-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .inventory-item {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
+        grid-template-columns: auto 1fr;
     }
-    
+
     .item-quantity {
         justify-content: flex-end;
     }
@@ -373,10 +396,10 @@
 .gm-inventory-actions {
     display: flex;
     justify-content: flex-end;
-    padding: 0.5rem;
-    background: linear-gradient(to right, rgba(139, 26, 26, 0.2), rgba(44, 24, 16, 0.6));
-    border: 2px solid #8b1a1a;
-    border-radius: 4px;
+    padding: 6px 8px;
+    background: linear-gradient(90deg, rgba(140, 16, 16, 0.25), rgba(0, 0, 0, 0.4));
+    border: 1px solid var(--c-blood);
+    border-radius: 3px;
 }
 
 .gm-inventory-actions .gm-action-btn {

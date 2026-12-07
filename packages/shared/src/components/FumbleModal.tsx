@@ -22,11 +22,12 @@ export const FumbleModal: React.FC<FumbleModalProps> = ({
     return (
       <div className={styles.modalBackdrop}>
         <div className={styles.modalContent}>
-          <h2>💥 FUMBLE!</h2>
+          <button type="button" className={`wow-close ${styles.closeButton}`} onClick={onClose} aria-label="Close">×</button>
+          <h2>FUMBLE!</h2>
           <p>Roll: {fumbleRoll}</p>
           <p>Fumble result not found.</p>
           <div className={styles.buttonGroup}>
-            <button onClick={onClose} className={styles.primaryButton}>Close</button>
+            <button onClick={onClose} className={`wow-btn ${styles.primaryButton}`}>Close</button>
           </div>
         </div>
       </div>
@@ -62,8 +63,9 @@ export const FumbleModal: React.FC<FumbleModalProps> = ({
   return (
     <div className={styles.modalBackdrop}>
       <div className={styles.modalContent}>
+        <button type="button" className={`wow-close ${styles.closeButton}`} onClick={onClose} aria-label="Close">×</button>
         <div className={styles.header}>
-          <h2>💥 FUMBLE!</h2>
+          <h2>FUMBLE!</h2>
         </div>
         
         <div className={styles.fumbleInfo}>
@@ -97,11 +99,11 @@ export const FumbleModal: React.FC<FumbleModalProps> = ({
 
         <div className={styles.buttonGroup}>
           {onApplyEffect && (
-            <button onClick={handleApplyEffect} className={styles.primaryButton}>
+            <button onClick={handleApplyEffect} className={`wow-btn ${styles.primaryButton}`}>
               Apply Effect & Close
             </button>
           )}
-          <button onClick={onClose} className={styles.secondaryButton}>
+          <button onClick={onClose} className={`wow-btn ${styles.secondaryButton}`}>
             Close
           </button>
         </div>
