@@ -1,0 +1,3 @@
+La dernière session a bien servi son rôle de dernière partie avant que nous descendions dans les égouts. 
+
+Nous avons commencé avec le combat de Eisfange contre Pieter. Pieter l'a emporté en dépensant l'entièreté de ses trois points de résolution. Ca a été compliqué, mais il a fini par triompher de la bête en la faisant saigner abondamment (grâce aux critiques qu'il a infligés avec sa résolution). 
