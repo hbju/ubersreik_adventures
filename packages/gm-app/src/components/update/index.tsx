@@ -100,14 +100,14 @@ const Update = () => {
         <div className='modal-slot'>
           {updateError
             ? (
-              <div>
+              <div className='update-error'>
                 <p>Error downloading the latest version.</p>
                 <p>{updateError.message}</p>
               </div>
             ) : updateAvailable
               ? (
-                <div>
-                  <div>The last version is: v{versionInfo?.newVersion}</div>
+                <div className='can-available'>
+                  <div className='last-version'>The last version is: v{versionInfo?.newVersion}</div>
                   <div className='new-version__target'>v{versionInfo?.version} -&gt; v{versionInfo?.newVersion}</div>
                   <div className='update__progress'>
                     <div className='progress__title'>Update progress:</div>
@@ -122,7 +122,7 @@ const Update = () => {
               )}
         </div>
       </Modal>
-      <button disabled={checking} onClick={checkUpdate}>
+      <button disabled={checking} onClick={checkUpdate} className='check-update-btn'>
         {checking ? 'Checking...' : 'Check update'}
       </button>
     </>

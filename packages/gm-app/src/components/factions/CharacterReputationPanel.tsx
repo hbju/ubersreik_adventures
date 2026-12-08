@@ -5,13 +5,12 @@ import {
     ReputationEntry,
     KnowledgeLevel,
     getReputationLabel,
-    getReputationColorStyle,
-    getFactionCategoryIcon,
-    getFactionCategoryName,
-    clampReputation
+    clampReputation,
+    Icon
 } from '@wfrp/shared';
 import styles from './CharacterReputationPanel.module.css';
 import { useTranslation } from 'react-i18next';
+import { getStandingTier, iconForFactionCategory } from './factionVisuals';
 
 interface CharacterReputationPanelProps {
     characters: Character[];
@@ -122,21 +121,21 @@ export const CharacterReputationPanel: React.FC<CharacterReputationPanelProps> =
             <div className={styles.overlay} onClick={onClose} />
             <div className={styles.panel}>
                 <div className={styles.header}>
-                    <h2>⚖️ {t('reputations.reputationTitle')}</h2>
+                    <h2><Icon name="gm.reputation" size={30} framed /> {t('reputations.reputationTitle')}</h2>
                     <div className={styles.headerActions}>
                         <button
                             className={`${styles.viewButton} ${viewMode === 'list' ? styles.active : ''}`}
                             onClick={() => setViewMode('list')}
                         >
-                            📋 {t('reputations.listView')}
+                            {t('reputations.listView')}
                         </button>
                         <button
                             className={`${styles.viewButton} ${viewMode === 'matrix' ? styles.active : ''}`}
                             onClick={() => setViewMode('matrix')}
                         >
-                            📊 {t('reputations.matrixView')}
+                            {t('reputations.matrixView')}
                         </button>
-                        <button className={styles.closeButton} onClick={onClose}>
+                        <button className={`wow-close ${styles.closeButton}`} onClick={onClose} title={t('common.close')}>
                             {t('common.close')}
                         </button>
                     </div>
@@ -162,13 +161,13 @@ export const CharacterReputationPanel: React.FC<CharacterReputationPanelProps> =
                                             className={styles.revealButton}
                                             onClick={() => handleRevealAll(selectedCharacter)}
                                         >
-                                            👁️ {t('reputations.revealAll')}
+                                            <Icon name="action.reveal" size={16} /> {t('reputations.revealAll')}
                                         </button>
                                         <button
                                             className={styles.resetButton}
                                             onClick={() => handleResetAll(selectedCharacter)}
                                         >
-                                            🔄 {t('reputations.resetAll')}
+                                            {t('reputations.resetAll')}
                                         </button>
                                     </div>
                                 )}
@@ -178,7 +177,6 @@ export const CharacterReputationPanel: React.FC<CharacterReputationPanelProps> =
                                 <div className={styles.factionsList}>
                                     {factions.map(faction => {
                                         const rep = getCharacterReputation(selectedCharacter, faction.id);
-                                        const colorStyle = getReputationColorStyle(rep.value);
 
                                         return (
                                             <div key={faction.id} className={styles.factionCard}>
@@ -190,23 +188,25 @@ export const CharacterReputationPanel: React.FC<CharacterReputationPanelProps> =
                                                                 alt={faction.name}
                                                                 className={styles.factionIconImage}
                                                             />
-                                                        ) : getFactionCategoryIcon(faction.category)}                          </span>
+                                                        ) : <Icon name={iconForFactionCategory(faction.category)} size={40} framed />}
+                                                    </span>
                                                     <div className={styles.factionInfo}>
                                                         <div className={styles.factionName}>{faction.name}</div>
                                                         <div className={styles.factionCategory}>
                                                             {t("factions.categories." + faction.category)}
                                                         </div>
                                                     </div>
-                                                    <div
-                                                        className={styles.reputationBadge}
-                                                        style={{
-                                                            color: colorStyle.color,
-                                                            backgroundColor: colorStyle.backgroundColor
-                                                        }}
-                                                    >
-                                                        {rep.value > 0 ? '+' : ''}{rep.value}
-                                                        <span className={styles.reputationLabel}>
-                                                            {t(`reputations.reputationLevels.${getReputationLabel(rep.value)}`)}
+                                                    <div className={styles.reputationBadge} data-tier={getStandingTier(rep.value)}>
+                                                        <div
+                                                            className={`wow-bar ${styles.standingBar}`}
+                                                            style={{ '--bar-value': (rep.value + 100) / 200 } as React.CSSProperties}
+                                                        >
+                                                            <span className={styles.reputationLabel}>
+                                                                {t(`reputations.reputationLevels.${getReputationLabel(rep.value)}`)}
+                                                            </span>
+                                                        </div>
+                                                        <span className={styles.standingValue}>
+                                                            {rep.value > 0 ? '+' : ''}{rep.value}
                                                         </span>
                                                     </div>
                                                 </div>
@@ -303,7 +303,8 @@ export const CharacterReputationPanel: React.FC<CharacterReputationPanelProps> =
                                                             alt={faction.name}
                                                             className={styles.factionIconImage}
                                                         />
-                                                    ) : getFactionCategoryIcon(faction.category)}                                                 </span>
+                                                    ) : <Icon name={iconForFactionCategory(faction.category)} size={32} framed />}
+                                                </span>
                                                 <span className={styles.matrixFactionName}>{faction.name}</span>
                                             </th>
                                         ))}
@@ -315,23 +316,22 @@ export const CharacterReputationPanel: React.FC<CharacterReputationPanelProps> =
                                             <td className={styles.characterCell}>{character.name}</td>
                                             {factions.map(faction => {
                                                 const rep = getCharacterReputation(character, faction.id);
-                                                const colorStyle = getReputationColorStyle(rep.value);
 
                                                 return (
                                                     <td
                                                         key={faction.id}
                                                         className={styles.reputationCell}
-                                                        style={{ backgroundColor: colorStyle.backgroundColor }}
+                                                        data-tier={getStandingTier(rep.value)}
                                                     >
                                                         <div className={styles.cellContent}>
                                                             <span
                                                                 className={`${styles.knowledgeIndicator} ${getKnowledgeBadgeClass(rep.knowledgeLevel)}`}
                                                                 title={t(`reputations.knowledgeLevels.${rep.knowledgeLevel}`)}
                                                             >
-                                                                {rep.knowledgeLevel === 'unknown' ? '❓' :
-                                                                    rep.knowledgeLevel === 'rumored' ? '❔' : '✓'}
+                                                                {rep.knowledgeLevel === 'unknown' ? '–' :
+                                                                    rep.knowledgeLevel === 'rumored' ? '?' : '✓'}
                                                             </span>
-                                                            <span style={{ color: colorStyle.color }}>
+                                                            <span className={styles.cellValue}>
                                                                 {rep.value > 0 ? '+' : ''}{rep.value}
                                                             </span>
                                                         </div>

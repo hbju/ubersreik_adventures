@@ -6,7 +6,8 @@ import {
   MONTHS,
   getMonthWeeks,
   datesEqual,
-  getEventsForDate
+  getEventsForDate,
+  Icon
 } from '@wfrp/shared';
 import styles from './TimelineManager.module.css';
 
@@ -113,9 +114,9 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                               key={event.id}
                               className={styles.eventDot}
                               style={{ backgroundColor: event.color || '#d4af37' }}
-                              title={`${event.title}${event.isVisibleToPlayers ? ' 👁️' : ''}`}
+                              title={`${event.title}${event.isVisibleToPlayers ? ' (visible to players)' : ''}`}
                             >
-                              {event.isVisibleToPlayers && <span className={styles.visibleIcon}>👁</span>}
+                              {event.isVisibleToPlayers && <span className={styles.visibleIcon}><Icon name="action.reveal" size={12} /></span>}
                             </span>
                           ))}
                           {cellEvents.length > 3 && (
@@ -134,12 +135,16 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
 
       <div className={styles.calendarLegend}>
         <div className={styles.legendItem}>
-          <span className={`${styles.legendMarker} ${styles.currentDayMarker}`}>📍</span>
+          <span className={`${styles.legendMarker} ${styles.currentDayMarker}`} />
           <span>Current Day</span>
         </div>
         <div className={styles.legendItem}>
-          <span className={`${styles.legendMarker} ${styles.eventMarker}`}>🔹</span>
+          <span className={`${styles.legendMarker} ${styles.eventMarker}`} />
           <span>Event</span>
+        </div>
+        <div className={styles.legendItem}>
+          <Icon name="action.reveal" size={14} />
+          <span>Visible to players</span>
         </div>
       </div>
     </div>

@@ -1,299 +1,336 @@
-/* MinionSheet - Compact combat-focused character card */
+/*
+ * Minion sheet — a compact, combat-only character frame. Same materials as
+ * the shared PlayerCharacterSheet: dialog frame, slate sections, dark rows.
+ */
+
 .minionSheet {
     position: fixed;
-    top: 20px;
+    top: 56px;
     right: 20px;
-    width: 340px;
-    background: var(--color-parchment);
-    border: 3px solid var(--color-leather-dark);
-    box-shadow: 
-        inset 0 0 0 1px var(--color-gold),
-        0 8px 24px rgba(0, 0, 0, 0.6);
-    font-family: var(--font-body);
-    font-size: 0.85rem;
     z-index: 1010;
-    /* Allow dragging later */
+    box-sizing: border-box;
+    width: 372px;
+    max-height: calc(100vh - 56px - var(--gm-footer) - 14px);
+    padding: 6px 8px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    overflow-y: auto;
+    border: 12px solid transparent;
+    border-image: var(--skin-dialog);
+    filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.9));
+    font-family: var(--font-ui);
+    font-size: 0.88rem;
+    color: var(--c-text);
     cursor: default;
 }
 
-/* Header */
+/* ---- Header ---------------------------------------------------------------- */
+
 .header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    padding: 8px 12px;
-    background: linear-gradient(180deg, var(--color-leather-dark), #2a2218);
-    border-bottom: 2px solid var(--color-gold);
+    align-items: flex-start;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #000;
+    box-shadow: 0 1px 0 rgba(160, 150, 130, 0.3);
 }
 
 .name {
-    font-family: var(--font-heading);
-    font-size: 1.1rem;
-    font-weight: bold;
-    color: var(--color-gold);
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    min-width: 0;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    line-height: 1.1;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
+    overflow-wrap: anywhere;
 }
 
 .headerActions {
+    flex: none;
     display: flex;
     gap: 8px;
     align-items: center;
 }
 
 .fullViewButton {
-    padding: 4px 8px;
-    background: transparent;
-    border: 1px solid var(--color-gold);
-    color: var(--color-gold);
-    font-size: 0.75rem;
-    cursor: pointer;
-    font-family: var(--font-heading);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    transition: all 0.2s;
+    min-height: 22px;
+    padding: 2px 4px 3px;
+    border-width: 0 10px;
+    font-size: 0.78rem;
+    white-space: nowrap;
 }
 
-.fullViewButton:hover {
-    background: var(--color-gold);
-    color: var(--color-leather-dark);
+.closeButton,
+button.closeButton {
+    margin: -4px -4px 0 0;
 }
 
-.closeButton {
-    background: transparent;
-    border: none;
-    color: var(--color-gold);
-    font-size: 1.5rem;
-    line-height: 1;
-    cursor: pointer;
-    padding: 0;
-    width: 24px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-}
+/* ---- Wounds, initiative, movement ------------------------------------------ */
 
-.closeButton:hover {
-    color: var(--color-blood-red);
-}
-
-/* Quick Stats Row */
 .quickStats {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
     align-items: center;
-    padding: 8px 12px;
-    background: var(--color-vellum);
-    border-bottom: 1px solid var(--color-leather-light);
+    gap: 5px 14px;
 }
 
 .woundsControl {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
 }
 
 .statLabel {
-    font-weight: 600;
-    color: var(--color-leather-dark);
     font-size: 0.8rem;
-    text-transform: uppercase;
+    color: var(--c-gold-soft);
+    text-shadow: var(--shadow-text-soft);
 }
 
-.woundButton {
-    width: 22px;
-    height: 22px;
-    background: var(--color-parchment-light);
-    border: 1px solid var(--color-leather-dark);
-    color: var(--color-ink);
-    font-size: 1rem;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s;
+.woundButton,
+button.woundButton {
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-image: none;
+    background: center / contain no-repeat;
+    color: transparent;
+    font-size: 0;
+    filter: none;
+    transition: filter 0.12s;
 }
 
-.woundButton:hover {
-    background: var(--color-gold-light);
-    border-color: var(--color-gold);
+.woundButton.plus {
+    background-image: url('../../../shared/src/theme/wow/plus.png');
+}
+
+.woundButton.minus {
+    background-image: url('../../../shared/src/theme/wow/minus.png');
+}
+
+.woundButton:hover:not(:disabled) {
+    filter: brightness(1.4);
 }
 
 .woundsValue {
-    font-weight: bold;
-    font-size: 1rem;
-    color: var(--color-ink);
-    min-width: 50px;
+    min-width: 52px;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: #fff;
     text-align: center;
+    text-shadow: var(--shadow-text);
 }
 
 .woundsValue.woundsCritical {
-    color: var(--color-blood-red);
-    animation: pulse 1s ease-in-out infinite;
+    color: var(--c-bad);
 }
 
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.6; }
+/* Health bar, as on a Classic unit frame */
+.woundsBar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #000;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(160, 150, 130, 0.45), inset 0 0 4px #000;
+    overflow: hidden;
+}
+
+.woundsFill {
+    height: 100%;
+    background-image: var(--tex-statusbar);
+    background-size: 100% 100%;
+    background-blend-mode: multiply;
+    transition: width 0.3s ease;
+}
+
+.woundsFill.healthy {
+    background-color: var(--c-good);
+}
+
+.woundsFill.injured {
+    background-color: var(--c-warn);
+}
+
+.woundsFill.critical {
+    background-color: var(--c-bad);
 }
 
 .quickStat {
     display: flex;
-    align-items: center;
-    gap: 4px;
+    align-items: baseline;
+    gap: 5px;
 }
 
 .statValue {
-    font-weight: bold;
-    color: var(--color-ink);
+    font-size: 1.1rem;
+    color: #fff;
 }
 
-/* Characteristics Grid */
+/* ---- Characteristics ------------------------------------------------------- */
+
 .characteristicsGrid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 2px;
-    padding: 6px;
-    background: var(--color-parchment);
-    border-bottom: 2px solid var(--color-leather-light);
-}
-
-.charButton {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 6px 4px;
-    background: linear-gradient(180deg, var(--color-parchment-light), var(--color-parchment));
-    border: 1px solid var(--color-leather-light);
-    cursor: pointer;
-    transition: all 0.15s;
-}
-
-.charButton:hover {
-    background: var(--color-gold-light);
-    border-color: var(--color-gold);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-.charLabel {
-    font-size: 0.7rem;
-    font-weight: bold;
-    color: var(--color-leather-dark);
-    text-transform: uppercase;
-}
-
-.charValue {
-    font-size: 1rem;
-    font-weight: bold;
-    color: var(--color-ink);
-}
-
-/* Section Styling */
-.section {
-    border-bottom: 1px solid var(--color-leather-light);
-}
-
-.sectionHeader {
-    padding: 6px 12px;
-    background: repeating-linear-gradient(
-        90deg,
-        var(--color-parchment-dark) 0px,
-        var(--color-parchment) 2px,
-        var(--color-parchment-dark) 4px
-    );
-    font-family: var(--font-heading);
-    font-size: 0.75rem;
-    font-weight: bold;
-    color: var(--color-gold);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    border-bottom: 1px solid var(--color-gold);
-}
-
-/* Attacks List */
-.attacksList {
-    padding: 6px;
-    display: flex;
-    flex-direction: column;
     gap: 4px;
 }
 
-.attackButton {
+.charButton,
+button.charButton {
     display: grid;
-    grid-template-columns: 1fr auto auto auto;
-    gap: 8px;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
     align-items: center;
-    padding: 6px 10px;
-    background: linear-gradient(180deg, var(--color-parchment-light), var(--color-parchment));
-    border: 1px solid var(--color-leather-light);
-    cursor: pointer;
+    column-gap: 6px;
+    min-height: 0;
+    padding: 4px 5px;
+    border: 1px solid #000;
+    border-image: none;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+    filter: none;
     text-align: left;
-    transition: all 0.15s;
+    transition: box-shadow 0.12s, background-color 0.12s;
 }
 
-.attackButton:hover {
-    background: var(--color-gold-light);
-    border-color: var(--color-gold);
+.charButton > :first-child {
+    grid-row: 1 / 3;
+}
+
+.charButton:hover:not(:disabled) {
+    background: linear-gradient(90deg, rgba(255, 196, 60, 0.25), rgba(255, 196, 60, 0.05));
+    box-shadow: 0 0 0 1px rgba(255, 209, 0, 0.45);
+    filter: none;
+}
+
+.charLabel {
+    font-size: 0.68rem;
+    line-height: 1.1;
+    color: var(--c-gold-soft);
+}
+
+.charValue {
+    font-size: 1.1rem;
+    line-height: 1.1;
+    color: #fff;
+    text-shadow: var(--shadow-text);
+}
+
+/* ---- Sections -------------------------------------------------------------- */
+
+.section {
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-slate);
+    padding: 4px 6px 6px;
+    flex: none;
+}
+
+/* Traits and skills take whatever height is left and scroll. */
+.section:last-child {
+    flex: 0 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 110px;
+    overflow: hidden;
+}
+
+.sectionHeader {
+    margin-bottom: 5px;
+    padding: 0 2px 3px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.8);
+    box-shadow: 0 1px 0 rgba(160, 150, 130, 0.25);
+    font-size: 0.82rem;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
+}
+
+.emptyMessage {
+    padding: 6px;
+    font-family: var(--font-prose);
+    font-size: 0.98rem;
+    font-style: italic;
+    color: var(--c-text-mute);
+    text-align: center;
+}
+
+/* Attacks */
+.attacksList {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.attackButton,
+button.attackButton {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+    gap: 8px;
+    align-items: center;
+    min-height: 0;
+    padding: 3px 8px 3px 3px;
+    border: 1px solid #000;
+    border-image: none;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+    filter: none;
+    text-align: left;
+    transition: box-shadow 0.12s;
+}
+
+.attackButton:hover:not(:disabled) {
+    background: linear-gradient(90deg, rgba(255, 196, 60, 0.25), rgba(255, 196, 60, 0.05));
+    box-shadow: 0 0 0 1px rgba(255, 209, 0, 0.45);
+    filter: none;
 }
 
 .weaponName {
-    font-weight: 600;
-    color: var(--color-ink);
+    font-size: 0.95rem;
+    color: #fff;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .weaponSkill {
-    font-weight: bold;
-    color: var(--color-gold);
-    font-size: 0.9rem;
+    font-size: 1rem;
+    color: var(--c-gold);
 }
 
 .weaponDamage {
-    color: var(--color-blood-red);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
+    color: var(--c-text);
 }
 
 .weaponReach {
-    color: var(--color-leather-light);
-    font-size: 0.75rem;
-    text-transform: uppercase;
+    min-width: 62px;
+    font-size: 0.74rem;
+    color: var(--c-text-mute);
+    text-align: right;
 }
 
-.emptyMessage {
-    color: var(--color-leather-light);
-    font-style: italic;
-    text-align: center;
-    padding: 8px;
-    font-size: 0.8rem;
-}
-
-/* Defence Grid */
-.defenceGrid {
-    padding: 8px 12px;
-}
-
+/* Defence */
 .armourInfo {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
-    margin-bottom: 8px;
+    gap: 5px;
+    margin-bottom: 6px;
+    padding: 0 2px;
 }
 
 .armourLabel {
-    font-weight: 600;
-    color: var(--color-leather-dark);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
+    color: var(--c-gold-soft);
 }
 
 .armourValues {
-    color: var(--color-ink);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
+    color: var(--c-text);
 }
 
 .defenceStats {
@@ -303,85 +340,82 @@
 
 .defenceButton {
     flex: 1;
-    padding: 6px 10px;
-    background: linear-gradient(180deg, var(--color-parchment-light), var(--color-parchment));
-    border: 1px solid var(--color-leather-light);
-    cursor: pointer;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--color-ink);
-    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    filter: hue-rotate(205deg) saturate(0.5) brightness(1.1);
 }
 
-.defenceButton:hover {
-    background: var(--color-gold-light);
-    border-color: var(--color-gold);
+.defenceButton:hover:not(:disabled) {
+    filter: hue-rotate(205deg) saturate(0.6) brightness(1.4);
 }
 
-/* Traits List */
+/* Traits and skills */
 .traitsList {
-    padding: 8px 12px;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    max-height: 120px;
+    gap: 3px;
+    min-height: 0;
     overflow-y: auto;
 }
 
 .traitItem {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 2px 0;
-    color: var(--color-ink);
-    font-size: 0.85rem;
+    gap: 7px;
+    padding: 3px 8px 3px 5px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.15));
+    border-left: 2px solid var(--c-gold-dim);
+    border-radius: 0 2px 2px 0;
+    color: var(--c-gold);
 }
 
 .talentBadge {
+    flex: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 16px;
     height: 16px;
-    background: var(--color-gold);
-    color: var(--color-leather-dark);
-    font-size: 0.65rem;
-    font-weight: bold;
+    border: 1px solid #000;
     border-radius: 2px;
+    background: rgba(255, 196, 60, 0.25);
+    box-shadow: 0 0 0 1px rgba(255, 209, 0, 0.35);
+    font-size: 0.65rem;
+    color: var(--c-gold);
 }
 
-.skillItem {
-    display: block;
-    padding: 4px 8px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    text-align: left;
-    color: var(--color-ink);
-    font-size: 0.85rem;
-    transition: all 0.15s;
+.skillItem,
+button.skillItem {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 7px;
     width: 100%;
+    min-height: 0;
+    padding: 2px 8px 2px 3px;
+    border: 0;
+    border-image: none;
+    border-radius: 2px;
+    background: none;
+    filter: none;
+    text-align: left;
+    font-size: 0.88rem;
 }
 
-.skillItem:hover {
-    background: var(--color-gold-light);
-    color: var(--color-leather-dark);
+.skillItem:hover:not(:disabled) {
+    background: linear-gradient(90deg, rgba(255, 196, 60, 0.2), rgba(255, 196, 60, 0.04));
+    filter: none;
 }
 
-/* Scrollbar styling */
-.traitsList::-webkit-scrollbar {
-    width: 6px;
+.skillItemName {
+    flex: 1;
+    color: var(--c-text);
 }
 
-.traitsList::-webkit-scrollbar-track {
-    background: var(--color-parchment);
-}
-
-.traitsList::-webkit-scrollbar-thumb {
-    background: var(--color-leather-light);
-    border-radius: 3px;
-}
-
-.traitsList::-webkit-scrollbar-thumb:hover {
-    background: var(--color-leather-dark);
+.skillItemValue {
+    color: #fff;
 }

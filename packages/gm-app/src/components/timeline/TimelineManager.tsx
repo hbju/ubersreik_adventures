@@ -8,7 +8,8 @@ import {
   generateWeather,
   createDefaultCalendarState,
   datesEqual,
-  compareDates
+  compareDates,
+  Icon
 } from '@wfrp/shared';
 import { CalendarGrid } from './CalendarGrid';
 import { TimelineSidebar } from './TimelineSidebar';
@@ -213,8 +214,8 @@ export const TimelineManager: React.FC<TimelineManagerProps> = ({
   return (
     <div className={styles.timelineManager}>
       <div className={styles.header}>
-        <h2>📅 Imperial Calendar</h2>
-        <button className={styles.closeButton} onClick={onClose}>×</button>
+        <h2><Icon name="nav.calendar" size={30} framed /> Imperial Calendar</h2>
+        <button className={`wow-close ${styles.closeButton}`} onClick={onClose} aria-label="Close">×</button>
       </div>
 
       <div className={styles.content}>

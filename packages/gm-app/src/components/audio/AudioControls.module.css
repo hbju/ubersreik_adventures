@@ -1,205 +1,211 @@
+/* Transport — now playing, progress, small metal buttons, volume. */
+
 .audioControls {
-    padding: 12px;
-    background: linear-gradient(135deg, #2a1f15 0%, #1a1410 100%);
-    border-top: 2px solid #8b4513;
+    padding: 8px 10px 10px;
+    border-top: 1px solid #000;
+    box-shadow: inset 0 1px 0 rgba(160, 150, 130, 0.35);
+    background: rgba(0, 0, 0, 0.35);
+    font-family: var(--font-ui);
 }
 
 .nowPlaying {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     text-align: center;
 }
 
 .nowPlayingLabel {
-    font-size: 11px;
-    color: #888;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
+    font-size: 0.78rem;
+    color: var(--c-text-mute);
 }
 
 .trackInfo {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
 }
 
 .musicIcon {
-    font-size: 16px;
+    color: var(--c-gold-dim);
 }
 
 .trackName {
-    font-size: 14px;
-    font-weight: 600;
-    color: #d4af37;
+    max-width: 250px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    max-width: 200px;
+    font-size: 0.98rem;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .sourceInfo {
-    font-size: 11px;
-    color: #666;
-    margin-top: 2px;
+    margin-top: 1px;
+    font-size: 0.78rem;
+    color: var(--c-text-dim);
 }
 
 .noTrack {
-    font-size: 13px;
-    color: #666;
+    font-family: var(--font-prose);
     font-style: italic;
+    font-size: 1rem;
+    color: var(--c-text-mute);
 }
 
 .progressSection {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .progressBar {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 }
 
-.time {
-    font-size: 11px;
-    color: #888;
-    min-width: 40px;
+.time,
+.volumeValue {
+    min-width: 36px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--c-text-dim);
     text-align: center;
-    font-family: monospace;
 }
 
-.progressSlider {
+/* Sliders: a sunken groove with a metal knob. */
+.progressSlider,
+.volumeSlider {
     flex: 1;
-    height: 4px;
+    min-width: 0;
+    height: 8px;
+    margin: 0;
+    padding: 0;
+    appearance: none;
     -webkit-appearance: none;
-    background: #3a3a3a;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid #000;
     border-radius: 2px;
-    cursor: pointer;
+    box-shadow: 0 0 0 1px rgba(160, 150, 130, 0.4), inset 0 0 4px #000;
+    cursor: var(--cursor-pointer);
 }
 
-.progressSlider::-webkit-slider-thumb {
+.progressSlider:focus,
+.volumeSlider:focus {
+    border-color: #000;
+    box-shadow: 0 0 0 1px rgba(255, 209, 0, 0.5), inset 0 0 4px #000;
+}
+
+.progressSlider::-webkit-slider-thumb,
+.volumeSlider::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 12px;
-    height: 12px;
-    background: #d4af37;
-    border-radius: 50%;
-    cursor: pointer;
-    transition: transform 0.1s;
+    width: 10px;
+    height: 16px;
+    border: 1px solid #000;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--c-stone-500), var(--c-metal-light) 45%, var(--c-stone-500));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    cursor: var(--cursor-pointer);
 }
 
-.progressSlider::-webkit-slider-thumb:hover {
-    transform: scale(1.2);
+.progressSlider::-webkit-slider-thumb:hover,
+.volumeSlider::-webkit-slider-thumb:hover {
+    background: linear-gradient(90deg, var(--c-gold-dim), var(--c-gold-soft) 45%, var(--c-gold-dim));
 }
 
 .progressSlider:disabled {
     opacity: 0.5;
-    cursor: not-allowed;
+    cursor: var(--cursor-default);
 }
 
 .transportControls {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 5px;
+    margin-bottom: 8px;
 }
 
-.transportButton {
-    width: 36px;
-    height: 36px;
-    border: none;
-    border-radius: 50%;
-    background: #3a3020;
-    color: #d4af37;
-    font-size: 14px;
-    cursor: pointer;
+.transportButton,
+button.transportButton {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s;
+    width: 34px;
+    height: 30px;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid #000;
+    border-image: none;
+    border-radius: 3px;
+    background: linear-gradient(180deg, var(--c-stone-500), var(--c-stone-700));
+    box-shadow: inset 0 0 0 1px rgba(201, 196, 180, 0.3), 0 1px 2px rgba(0, 0, 0, 0.7);
+    filter: none;
+    color: var(--c-gold-soft);
+    transition: filter 0.12s ease, color 0.12s ease;
 }
 
-.transportButton:hover:not(:disabled) {
-    background: #4a4030;
-    transform: scale(1.05);
+.transportButton svg,
+.volumeIcon svg {
+    display: block;
+    filter: drop-shadow(1px 1px 0 #000);
 }
 
-.transportButton:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
+button.transportButton:hover:not(:disabled),
+button.transportButton:active:not(:disabled) {
+    padding: 0;
+    border-image: none;
+    filter: brightness(1.3);
+    color: #fff;
 }
 
-.playButton {
+button.transportButton:active:not(:disabled) {
+    background: linear-gradient(180deg, var(--c-stone-700), var(--c-stone-500));
+}
+
+button.transportButton:disabled {
+    border-image: none;
+    color: var(--c-text-mute);
+    opacity: 0.55;
+    cursor: var(--cursor-default);
+}
+
+.playButton,
+button.playButton {
     width: 44px;
-    height: 44px;
-    font-size: 18px;
-    background: linear-gradient(135deg, #d4af37 0%, #b8942c 100%);
-    color: #1a1410;
+    height: 34px;
+    color: var(--c-gold);
+    box-shadow: inset 0 0 0 1px rgba(255, 209, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.7);
 }
 
-.playButton:hover:not(:disabled) {
-    background: linear-gradient(135deg, #e4bf47 0%, #c8a43c 100%);
+button.stopButton:not(:disabled) {
+    color: var(--c-blood-bright);
 }
 
-.stopButton {
-    background: #4a2020;
+button.toggleButton {
+    width: 30px;
+    height: 26px;
+    color: var(--c-text-mute);
 }
 
-.stopButton:hover:not(:disabled) {
-    background: #5a3030;
-}
-
-.toggleButton.active {
-    background: #4a5030;
-    color: #9d9;
+button.toggleButton.active {
+    color: var(--c-gold);
+    box-shadow: inset 0 0 0 1px rgba(255, 209, 0, 0.55), var(--glow-gold);
 }
 
 .volumeSection {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 }
 
 .volumeIcon {
-    font-size: 16px;
-    color: #888;
-    cursor: pointer;
-    min-width: 20px;
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    min-width: 36px;
+    color: var(--c-text-dim);
+    cursor: var(--cursor-pointer);
 }
 
 .volumeIcon:hover {
-    color: #d4af37;
-}
-
-.volumeSlider {
-    flex: 1;
-    height: 4px;
-    -webkit-appearance: none;
-    background: #3a3a3a;
-    border-radius: 2px;
-    cursor: pointer;
-}
-
-.volumeSlider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 10px;
-    height: 10px;
-    background: #888;
-    border-radius: 50%;
-    cursor: pointer;
-    transition: all 0.1s;
-}
-
-.volumeSlider::-webkit-slider-thumb:hover {
-    background: #d4af37;
-    transform: scale(1.2);
-}
-
-.volumeValue {
-    font-size: 11px;
-    color: #666;
-    min-width: 32px;
-    text-align: right;
-    font-family: monospace;
+    color: var(--c-gold);
 }

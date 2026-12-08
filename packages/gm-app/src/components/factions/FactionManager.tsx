@@ -1,7 +1,8 @@
 import React, { useRef, useState } from 'react';
-import { Faction, FactionCategory, getFactionCategoryIcon, Location } from '@wfrp/shared';
+import { Faction, FactionCategory, getReputationLabel, Icon, Location } from '@wfrp/shared';
 import styles from './FactionManager.module.css';
 import { useTranslation } from 'react-i18next';
+import { getStandingTier, iconForFactionCategory } from './factionVisuals';
 
 interface FactionManagerProps {
     factions: Faction[];
@@ -144,8 +145,8 @@ export const FactionManager: React.FC<FactionManagerProps> = ({
             <div className={styles.overlay} onClick={onClose} />
             <div className={styles.factionManager}>
                 <div className={styles.header}>
-                    <h2>🏰 {t('factions.title')}</h2>
-                    <button className={styles.closeButton} onClick={onClose}>
+                    <h2><Icon name="nav.reputation" size={30} framed /> {t('factions.title')}</h2>
+                    <button className={`wow-close ${styles.closeButton}`} onClick={onClose} title={t('common.close')}>
                         {t('common.close')}
                     </button>
                 </div>
@@ -155,7 +156,7 @@ export const FactionManager: React.FC<FactionManagerProps> = ({
                     <div className={styles.sidebar}>
                         <div className={styles.sidebarHeader}>
                             <button className={styles.createButton} onClick={handleCreateFaction}>
-                                ➕ {t('factions.createNew')}
+                                {t('factions.createNew')}
                             </button>
                             <select
                                 className={styles.filterSelect}
@@ -165,7 +166,7 @@ export const FactionManager: React.FC<FactionManagerProps> = ({
                                 <option value="all">{t('factions.allCategories')}</option>
                                 {FACTION_CATEGORIES.map(cat => (
                                     <option key={cat} value={cat}>
-                                        {getFactionCategoryIcon(cat)} {t('factions.categories.' + cat)}
+                                        {t('factions.categories.' + cat)}
                                     </option>
                                 ))}
                             </select>
@@ -186,7 +187,8 @@ export const FactionManager: React.FC<FactionManagerProps> = ({
                                                 alt={faction.name}
                                                 className={styles.factionIconImage}
                                             />
-                                        ) : getFactionCategoryIcon(faction.category)}                                    </div>
+                                        ) : <Icon name={iconForFactionCategory(faction.category)} size={36} framed />}
+                                    </div>
                                     <div className={styles.factionInfo}>
                                         <div className={styles.factionName}>{faction.name}</div>
                                         <div className={styles.factionCategory}>
@@ -226,7 +228,7 @@ export const FactionManager: React.FC<FactionManagerProps> = ({
                                         >
                                             {FACTION_CATEGORIES.map(cat => (
                                                 <option key={cat} value={cat}>
-                                                    {getFactionCategoryIcon(cat)} {t('factions.categories.' + cat)}
+                                                    {t('factions.categories.' + cat)}
                                                 </option>
                                             ))}
                                         </select>
@@ -262,7 +264,7 @@ export const FactionManager: React.FC<FactionManagerProps> = ({
                                     </div>
                                 </div>
 
-                                <div className={styles.formGroup}>
+                                <div className={`${styles.formGroup} ${styles.descriptionGroup}`}>
                                     <label>{t('factions.description')}</label>
                                     <textarea
                                         value={editingFaction.description}
@@ -303,15 +305,15 @@ export const FactionManager: React.FC<FactionManagerProps> = ({
                                 </div>
 
                                 <div className={styles.formGroup}>
-                                    <label>🎨 Territory Color</label>
-                                    <div className={styles.formRow}>
+                                    <label>Territory Color</label>
+                                    <div className={styles.colorRow}>
                                         <input
                                             type="color"
                                             value={editingFaction.color || DEFAULT_CATEGORY_COLORS[editingFaction.category] || '#808080'}
                                             onChange={(e) => handleFieldChange('color', e.target.value)}
-                                            style={{ width: '48px', height: '32px', padding: '2px', cursor: 'pointer', border: '1px solid #5c4a2a', borderRadius: '4px', background: 'transparent' }}
+                                            className={styles.colorInput}
                                         />
-                                        <span style={{ marginLeft: '8px', color: '#b8a88a', fontSize: '0.85rem' }}>
+                                        <span className={styles.colorValue}>
                                             {editingFaction.color || DEFAULT_CATEGORY_COLORS[editingFaction.category] || '#808080'}
                                         </span>
                                     </div>
@@ -319,6 +321,14 @@ export const FactionManager: React.FC<FactionManagerProps> = ({
 
                                 <div className={styles.formGroup}>
                                     <label>{t('factions.defaultReputation')}: {editingFaction.defaultReputation}</label>
+                                    <div className={styles.standingPreview} data-tier={getStandingTier(editingFaction.defaultReputation)}>
+                                        <div
+                                            className={`wow-bar ${styles.standingBar}`}
+                                            style={{ '--bar-value': (editingFaction.defaultReputation + 100) / 200 } as React.CSSProperties}
+                                        >
+                                            <span>{t(`reputations.reputationLevels.${getReputationLabel(editingFaction.defaultReputation)}`)}</span>
+                                        </div>
+                                    </div>
                                     <input
                                         type="range"
                                         min="-100"
@@ -335,11 +345,11 @@ export const FactionManager: React.FC<FactionManagerProps> = ({
 
                                 <div className={styles.actions}>
                                     <button className={styles.saveButton} onClick={handleSaveFaction}>
-                                        💾 {t('common.save')}
+                                        {t('common.save')}
                                     </button>
                                     {factions.some((f) => f.id === editingFaction.id) && (
                                         <button className={styles.deleteButton} onClick={handleDeleteFaction}>
-                                            🗑️ {t('common.delete')}
+                                            {t('common.delete')}
                                         </button>
                                     )}
                                 </div>

@@ -1,319 +1,276 @@
+/* Character roster — the GM's party/NPC list in the left sidebar. */
+
 .rosterContainer {
-  position: relative;
-  left: 0;
-  top: 0;
-  width: 20vw;
-  height: 90vh;
-  background: var(--color-parchment);
-  border-right: 4px solid var(--color-leather-dark);
-  box-shadow: 
-    inset -2px 0 0 var(--color-gold),
-    4px 0 16px rgba(0, 0, 0, 0.5);
-  display: flex;
-  flex-direction: column;
-  z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-sizing: border-box;
+    background: var(--tex-marble);
+    border-right: 1px solid #000;
+    box-shadow: inset -1px 0 0 rgba(160, 150, 130, 0.35);
+    color: var(--c-text);
+    font-family: var(--font-ui);
 }
 
 .header {
-  padding: 10px 15px;
-  background: var(--color-parchment-dark);
-  border-bottom: 3px double var(--color-gold);
-  color: var(--color-ink);
-  align-items: center;
-  flex-shrink: 0;
+    padding: 8px 10px 9px;
+    border-bottom: 1px solid #000;
+    box-shadow: 0 1px 0 rgba(160, 150, 130, 0.3);
+    background: linear-gradient(180deg, rgba(60, 48, 30, 0.5), rgba(0, 0, 0, 0.15));
 }
 
 .header h2 {
-  margin: 0 0 10px 0;
-  font-size: 1.3rem;
-  font-family: var(--font-heading);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--color-gold);
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    line-height: 1.1;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
+    text-transform: none;
+    letter-spacing: 0.02em;
+    border: 0;
+    padding: 0;
 }
 
 .actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
 }
 
 .actions button {
-  padding: 6px 12px;
-  border-radius: 0;
-  border: 2px solid var(--color-leather-dark);
-  background: linear-gradient(180deg, var(--color-parchment-light), var(--color-parchment));
-  color: var(--color-leather-dark);
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  cursor: pointer;
-  transition: all 0.2s;
-  box-shadow: 0 2px 0 var(--color-leather-dark);
+    font-size: 0.8rem;
+    padding-left: 4px;
+    padding-right: 4px;
+    white-space: nowrap;
 }
 
-.actions button:hover {
-  background: linear-gradient(180deg, var(--color-vellum), var(--color-parchment-light));
-  box-shadow: 0 2px 0 var(--color-leather-dark), 0 4px 8px rgba(0, 0, 0, 0.3);
-  transform: translateY(-1px);
+.rosterContent {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 0 6px 6px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 .characterList {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  overflow-y: auto;
-  flex-grow: 1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
+/* ---- One character ------------------------------------------------------ */
+
 .characterItem {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 15px;
-  border-bottom: 2px solid var(--color-leather-light);
-  background: repeating-linear-gradient(
-    90deg,
-    var(--color-parchment-light) 0px,
-    var(--color-parchment) 2px,
-    var(--color-parchment-light) 4px
-  );
-  transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 5px 7px 6px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.6);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.03);
 }
 
 .characterItem:hover {
-  background: var(--color-vellum);
-  border-left: 3px solid var(--color-gold);
-  padding-left: 12px;
+    background: linear-gradient(90deg, rgba(255, 196, 60, 0.16), rgba(255, 196, 60, 0.02));
+}
+
+.characterItem.isOpen {
+    background: linear-gradient(90deg, rgba(255, 196, 60, 0.3), rgba(255, 196, 60, 0.05));
+    box-shadow: inset 2px 0 0 var(--c-gold);
+}
+
+.rowMain {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
 }
 
 .characterName {
-  font-weight: bold;
-  font-family: var(--font-heading);
-  color: var(--color-gold);
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.95rem;
+    color: var(--c-text);
+    text-shadow: var(--shadow-text-soft);
 }
 
-.userBadge {
-  font-size: 0.7rem;
-  font-weight: normal;
-  color: var(--color-leather-dark);
-  background: var(--color-gold);
-  padding: 2px 6px;
-  border-radius: 3px;
-  display: inline-block;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-}
-
-.itemActions {
-  display: grid;
-  grid-template-columns: auto auto;
-  gap: 5px;
-}
-
-.assignSelect {
-  grid-column: 1 / -1;
-  padding: 4px 8px;
-  border: 2px solid var(--color-leather-dark);
-  background: var(--color-parchment-light);
-  color: var(--color-ink);
-  font-family: var(--font-heading);
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.assignSelect:hover {
-  background: var(--color-vellum);
-  border-color: var(--color-gold);
-}
-
-.assignSelect:focus {
-  outline: none;
-  border-color: var(--color-gold);
-  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
-}
-
-.itemActions button {
-  padding: 4px 8px;
-  border-radius: 0;
-  border: 2px solid;
-  cursor: pointer;
-  font-size: 0.75rem;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: all 0.2s;
-  background: transparent;
-}
-
-.combatBtn {
-  color: #4a7ba7;
-  border-color: #4a7ba7;
-}
-
-.combatBtn:hover {
-  background: #4a7ba7;
-  color: var(--color-parchment);
-}
-
-.openBtn {
-  color: #2d7a3e;
-  border-color: #2d7a3e;
-}
-
-.openBtn:hover {
-  background: #2d7a3e;
-  color: var(--color-parchment);
-}
-
-.closeBtn {
-  color: var(--color-blood-red);
-  border-color: var(--color-blood-red);
-}
-
-.closeBtn:hover {
-  background: var(--color-blood-red);
-  color: var(--color-parchment);
-}
-
-.deleteBtn {
-  color: var(--color-leather-dark);
-  border-color: var(--color-leather-dark);
-}
-
-.deleteBtn:hover {
-  background: var(--color-leather-dark);
-  color: var(--color-parchment);
-}
-
-.tokenBtn {
-  color: #7b4a9e;
-  border-color: #7b4a9e;
-}
-
-.tokenBtn:hover {
-  background: #7b4a9e;
-  color: var(--color-parchment);
-}
-
-.removeTokenBtn {
-  color: #c44;
-  border-color: #c44;
-  font-size: 0.65rem !important;
-}
-
-.removeTokenBtn:hover {
-  background: #c44;
-  color: var(--color-parchment);
+/* Player characters stand out in gold */
+.isPlayer .characterName {
+    color: var(--c-gold);
 }
 
 .tokenBadge {
-  font-size: 0.7rem;
-  margin-left: 4px;
+    margin-left: 6px;
+    opacity: 0.85;
 }
 
-/* Scrollbar styling */
-.characterList::-webkit-scrollbar {
-  width: 10px;
-}
-
-.characterList::-webkit-scrollbar-track {
-  background: var(--color-leather-dark);
-}
-
-.characterList::-webkit-scrollbar-thumb {
-  background: var(--color-gold);
-  border: 2px solid var(--color-leather-dark);
-}
-
-.characterList::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gold-light);
-}
-
-/* Roster Content Area */
-.rosterContent {
-  flex: 1;
-  overflow-y: auto;
-}
-
-/* No Results Message */
-.noResults {
-  padding: 20px;
-  text-align: center;
-  color: var(--color-leather-light);
-  font-style: italic;
-  font-family: var(--font-body);
-}
-
-/* Tag Badges in Character Item */
 .tagBadges {
-  display: flex;
-  gap: 4px;
-  flex-wrap: wrap;
-  margin-top: 2px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+}
+
+.userBadge,
+.tagBadge {
+    padding: 0 5px;
+    border: 1px solid #000;
+    border-radius: 2px;
+    font-size: 0.68rem;
+    line-height: 1.5;
+}
+
+.userBadge {
+    background: rgba(31, 92, 34, 0.75);
+    color: #d6ffd9;
 }
 
 .tagBadge {
-  font-size: 0.6rem;
-  font-weight: normal;
-  color: var(--color-ink);
-  background: var(--color-parchment-dark);
-  padding: 1px 5px;
-  border-radius: 2px;
-  border: 1px solid var(--color-leather-light);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--c-text-dim);
 }
 
-/* Accordion Group Styles */
+.itemActions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Icon buttons */
+.tokenBtn,
+.removeTokenBtn,
+.combatBtn {
+    display: flex;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-image: none;
+    background: none;
+    cursor: var(--cursor-pointer);
+    opacity: 0.75;
+    filter: none;
+    transition: opacity 0.12s;
+}
+
+.tokenBtn:hover,
+.removeTokenBtn:hover,
+.combatBtn:hover {
+    opacity: 1;
+    filter: none;
+}
+
+.tokenBtn:hover :global(.wow-icon),
+.combatBtn:hover :global(.wow-icon) {
+    box-shadow: 0 0 0 1px var(--c-gold), 0 0 6px rgba(255, 209, 0, 0.6);
+}
+
+/* Token already on the map: lit; hovering shows it will be removed */
+.removeTokenBtn {
+    opacity: 1;
+}
+
+.removeTokenBtn :global(.wow-icon) {
+    box-shadow: 0 0 0 1px var(--c-good);
+}
+
+.removeTokenBtn:hover :global(.wow-icon) {
+    box-shadow: 0 0 0 1px var(--c-bad), 0 0 6px rgba(255, 64, 52, 0.7);
+    filter: grayscale(0.6);
+}
+
+.assignSelect {
+    flex: 1;
+    min-width: 0;
+    padding: 2px 4px;
+    font-size: 0.75rem;
+    color: var(--c-text-dim);
+}
+
+.openBtn,
+.closeBtn {
+    flex: none;
+    min-height: 22px;
+    padding: 2px 8px 3px;
+    font-size: 0.75rem;
+}
+
+.closeBtn {
+    filter: grayscale(1) brightness(1.2);
+}
+
+.deleteBtn {
+    min-height: 0;
+    padding: 0 2px;
+    border: 0;
+    border-image: none;
+    background: none;
+    font-size: 0.7rem;
+    color: var(--c-text-mute);
+    text-shadow: none;
+    cursor: var(--cursor-pointer);
+    filter: none;
+}
+
+.deleteBtn:hover {
+    color: var(--c-bad);
+    filter: none;
+}
+
+.noResults {
+    padding: 20px 10px;
+    font-family: var(--font-prose);
+    font-style: italic;
+    color: var(--c-text-mute);
+    text-align: center;
+}
+
+/* ---- Grouped by location ------------------------------------------------ */
+
 .accordionGroup {
-  border-bottom: 1px solid var(--color-leather-light);
+    border-bottom: 1px solid #000;
 }
 
 .accordionHeader {
-  width: 100%;
-  padding: 10px 15px;
-  border: none;
-  background: linear-gradient(180deg, var(--color-parchment-dark), var(--color-parchment));
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: background 0.2s;
-  border-bottom: 2px solid var(--color-leather-light);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 0;
+    padding: 4px 8px;
+    border: 0;
+    border-image: none;
+    background: linear-gradient(180deg, rgba(90, 74, 44, 0.55), rgba(38, 32, 26, 0.55));
+    color: var(--c-gold);
+    font-family: var(--font-ui);
+    font-size: 0.85rem;
+    text-align: left;
+    text-shadow: var(--shadow-text);
+    cursor: var(--cursor-pointer);
+    filter: none;
 }
 
 .accordionHeader:hover {
-  background: var(--color-vellum);
+    color: #fff;
+    filter: none;
 }
 
 .accordionArrow {
-  font-size: 0.7rem;
-  color: var(--color-leather-dark);
-  width: 12px;
+    width: 10px;
+    font-size: 0.6rem;
 }
 
 .accordionTitle {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  color: var(--color-gold);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-size: 0.85rem;
-  flex: 1;
-  text-align: left;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .accordionCount {
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  color: var(--color-leather-dark);
+    font-size: 0.75rem;
+    color: var(--c-text-dim);
 }

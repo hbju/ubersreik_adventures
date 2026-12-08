@@ -1,14 +1,18 @@
+/* Location details: a parchment side panel (lore to read), above the footer. */
+
 .panel {
   position: fixed;
   top: 0;
   right: 0;
+  bottom: var(--gm-footer, 0px);
   width: 25vw;
-  height: 100vh;
-  background: var(--color-parchment);
-  color: var(--color-ink);
-  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.7);
-  border-left: 4px solid var(--color-leather-dark);
-  border-left-style: double;
+  min-width: 320px;
+  box-sizing: border-box;
+  border: 12px solid transparent;
+  border-image: var(--skin-dialog-parchment);
+  filter: drop-shadow(-8px 0 24px rgba(0, 0, 0, 0.8));
+  color: var(--c-ink);
+  text-shadow: none;
   transform: translateX(0);
   transition: transform 0.3s ease-in-out;
   overflow-y: auto;
@@ -20,111 +24,79 @@
 }
 
 .locationImage {
+  display: block;
   width: 100%;
   height: 250px;
+  box-sizing: border-box;
   object-fit: cover;
-  border-bottom: 4px solid var(--color-leather-dark);
-  filter: sepia(0.3) contrast(1.1);
+  border: 1px solid #000;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--c-parchment-shade), 0 3px 10px rgba(0, 0, 0, 0.55);
 }
 
 .content {
-  padding: 20px;
+  padding: 14px 12px 12px;
 }
 
 .content h2 {
-  margin-top: 0;
-  color: var(--color-gold);
-  font-family: var(--font-heading);
+  margin: 0 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(43, 26, 11, 0.35);
+  font-family: var(--font-display);
   font-size: 1.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  border-bottom: 3px double var(--color-gold);
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-  padding-bottom: 10px;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--c-ink-title);
+  text-shadow: none;
 }
 
-.description {
-  font-size: 1rem;
-  line-height: 1.6;
-  font-family: var(--font-body);
-  color: var(--color-ink);
+.description,
+.gmNotes,
+.hooks ul {
+  font-family: var(--font-prose);
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--c-ink);
 }
 
 .divider {
+  height: 1px;
   border: 0;
-  height: 2px;
-  background: var(--color-leather-dark);
-  margin: 20px 0;
+  margin: 16px 0;
+  background: rgba(43, 26, 11, 0.35);
 }
 
 .gmSection {
-  background: var(--color-vellum);
-  border-left: 4px solid var(--color-gold);
-  padding: 15px;
-  border-radius: 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--c-ink-title);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 3px rgba(91, 66, 38, 0.25);
   font-style: italic;
-  color: var(--color-ink);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.gmNotes {
+  margin: 0;
 }
 
 .hooks h3,
 .gmSection h3 {
-  margin-top: 0;
+  margin: 0 0 6px;
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
   font-style: normal;
-  color: var(--color-gold);
-  font-family: var(--font-heading);
-  font-size: 1.3rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0;
+  color: var(--c-ink-title);
+  text-shadow: none;
 }
 
 .hooks ul {
+  margin: 0;
   padding-left: 20px;
-  font-family: var(--font-body);
 }
 
 .closeButton {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  background: var(--color-leather-dark);
-  border: 2px solid var(--color-gold);
-  color: var(--color-gold);
-  font-size: 1rem;
-  font-weight: bold;
-  cursor: pointer;
-  line-height: 1;
-  width: 5px;
-  height: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0;
-  transition: all 0.2s;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
-  z-index: 1100;
-}
-
-.closeButton:hover {
-  background: var(--color-gold);
-  color: var(--color-leather-dark);
-}
-
-/* Scrollbar styling */
-.panel::-webkit-scrollbar {
-  width: 10px;
-}
-
-.panel::-webkit-scrollbar-track {
-  background: var(--color-leather-dark);
-}
-
-.panel::-webkit-scrollbar-thumb {
-  background: var(--color-gold);
-  border: 2px solid var(--color-leather-dark);
-}
-
-.panel::-webkit-scrollbar-thumb:hover {
-  background: var(--color-gold-light);
+  top: 6px;
+  right: 6px;
+  z-index: 2;
 }

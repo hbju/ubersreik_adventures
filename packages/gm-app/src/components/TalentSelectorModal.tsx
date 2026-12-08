@@ -28,7 +28,7 @@ export const TalentSelectorModal: React.FC<TalentSelectorModalProps> = ({ onClos
             <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
                 <div className={styles.modalHeader}>
                     <h2>Talents</h2>
-                    <button className={styles.closeButton} onClick={onClose}>&times;</button>
+                    <button className={`wow-close ${styles.closeButton}`} onClick={onClose}>&times;</button>
                 </div>
 
                 <div className={styles.searchBar}>

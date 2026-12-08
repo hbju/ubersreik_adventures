@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, Character } from '@wfrp/shared';
+import { User, Character, Icon } from '@wfrp/shared';
 import styles from './UserManager.module.css';
 
 interface UserManagerProps {
@@ -59,7 +59,7 @@ export const UserManager: React.FC<UserManagerProps> = ({
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h2 className={styles.title}>User Management</h2>
+        <h2 className={styles.title}><Icon name="gm.users" size={30} framed /> User Management</h2>
         <p className={styles.subtitle}>Create and manage player accounts</p>
       </div>
 
@@ -90,16 +90,16 @@ export const UserManager: React.FC<UserManagerProps> = ({
                 onKeyDown={(e) => e.key === 'Enter' && handleCreateUser()}
               />
               <button
-                className={styles.togglePassword}
+                className={`wow-btn-plain ${styles.togglePassword}`}
                 onClick={() => setShowPassword(!showPassword)}
                 type="button"
               >
-                {showPassword ? '👁️' : '🔒'}
+                <Icon name={showPassword ? 'action.reveal' : 'action.locked'} size={20} framed />
               </button>
             </div>
           </div>
           <button className={styles.createButton} onClick={handleCreateUser}>
-            ➕ Create User
+            Create User
           </button>
         </div>
       </div>
@@ -116,7 +116,7 @@ export const UserManager: React.FC<UserManagerProps> = ({
             {users.map((user) => (
               <div key={user.id} className={styles.userCard}>
                 <div className={styles.userInfo}>
-                  <div className={styles.userName}>👤 {user.username}</div>
+                  <div className={styles.userName}><Icon name="nav.character" size={24} framed /> {user.username}</div>
                   <div className={styles.userMeta}>
                     <span className={styles.metaLabel}>Character:</span>
                     <span className={styles.metaValue}>
@@ -146,8 +146,10 @@ export const UserManager: React.FC<UserManagerProps> = ({
                   <button
                     className={styles.deleteButton}
                     onClick={() => handleDeleteUser(user.id)}
+                    title="Delete user"
+                    aria-label="Delete user"
                   >
-                    🗑️
+                    ×
                   </button>
                 </div>
               </div>

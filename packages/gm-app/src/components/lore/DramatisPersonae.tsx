@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Character, Motivation, useGameData } from '@wfrp/shared';
+import { Character, Icon, Motivation, useGameData } from '@wfrp/shared';
 import styles from './DramatisPersonae.module.css';
 import { useTranslation } from 'react-i18next';
 import { RelationshipGraph } from './RelationshipGraph';
@@ -72,8 +72,12 @@ export const DramatisPersonae: React.FC<DramatisPersonaeProps> = ({
 
     return (
         <div className={styles.dramatisPersonae}>
+            <div className={styles.window}>
             <div className={styles.header}>
-                <h2>🎭 {t('lore.dramatisPersonae', 'Dramatis Personae')}</h2>
+                <h2><Icon name="gm.dramatis" size={30} framed /> {t('lore.dramatisPersonae', 'Dramatis Personae')}</h2>
+                <button className={`wow-close ${styles.closeButton}`} onClick={onClose} title={t('common.close', 'Close')}>
+                    {t('common.close', 'Close')}
+                </button>
                 <div className={styles.headerActions}>
                     <input
                         type="text"
@@ -97,10 +101,7 @@ export const DramatisPersonae: React.FC<DramatisPersonaeProps> = ({
                         className={styles.graphButton}
                         onClick={() => setShowGraph(true)}
                     >
-                        🕸️ {t('lore.relationshipWeb', 'Relationship Web')}
-                    </button>
-                    <button className={styles.closeButton} onClick={onClose}>
-                        ✖ {t('common.close', 'Close')}
+                        <Icon name="weapon.net" size={18} /> {t('lore.relationshipWeb', 'Relationship Web')}
                     </button>
                 </div>
             </div>
@@ -108,7 +109,7 @@ export const DramatisPersonae: React.FC<DramatisPersonaeProps> = ({
             <div className={styles.content}>
                 {filteredCharacters.length === 0 ? (
                     <div className={styles.emptyState}>
-                        <p>🎭</p>
+                        <p><Icon name="gm.dramatis" size={56} framed /></p>
                         <p>{t('lore.noCharactersFound', 'No characters found.')}</p>
                     </div>
                 ) : (
@@ -124,6 +125,7 @@ export const DramatisPersonae: React.FC<DramatisPersonaeProps> = ({
                         ))}
                     </div>
                 )}
+            </div>
             </div>
 
             {/* Relationship Graph Overlay */}
@@ -161,7 +163,7 @@ const LoreCard: React.FC<LoreCardProps> = ({ character, motivationLabel, imageDa
                 {imageDataUrl ? (
                     <img src={imageDataUrl} alt={character.name} className={styles.cardImage} />
                 ) : (
-                    <span className={styles.cardImagePlaceholder}>🎭</span>
+                    <span className={styles.cardImagePlaceholder}><Icon name="gm.dramatis" size={56} /></span>
                 )}
                 {character.isMinion && <span className={styles.minionBadge}>MINION</span>}
                 {character.userId && <span className={styles.pcBadge}>PC</span>}
@@ -172,7 +174,7 @@ const LoreCard: React.FC<LoreCardProps> = ({ character, motivationLabel, imageDa
 
                 {motivationLabel && (
                     <span className={styles.cardMotivation}>
-                        🔥 {motivationLabel}
+                        <Icon name="condition.ablaze" size={14} /> {motivationLabel}
                     </span>
                 )}
 
@@ -190,7 +192,7 @@ const LoreCard: React.FC<LoreCardProps> = ({ character, motivationLabel, imageDa
 
                 {relationships.length > 0 && (
                     <span className={styles.cardRelationshipCount}>
-                        🔗 {relationships.length} tie{relationships.length > 1 ? 's' : ''}
+                        <Icon name="weapon.net" size={14} /> {relationships.length} tie{relationships.length > 1 ? 's' : ''}
                     </span>
                 )}
             </div>

@@ -1,6 +1,100 @@
-body {
-  margin: 0;
-  padding: 0;
-  font-family: var(--font-body);
-  background: linear-gradient(135deg, #1a1410 0%, #3a2f1e 100%);
+/* GM app shell: map backdrop, sidebar, footer bar and floating docks. */
+
+:root {
+    --gm-rail: 50px;
+    --gm-sidebar: 330px;
+    --gm-footer: 54px;
+}
+
+/* ---- Map backdrop ------------------------------------------------------- */
+
+.gm-map {
+    position: fixed;
+    inset: 0;
+    display: flex;
+}
+
+.gm-map__inner {
+    flex: 1;
+    position: relative;
+}
+
+.gm-map__name,
+button.gm-map__name {
+    position: absolute;
+    top: 10px;
+    left: calc(var(--gm-rail) + var(--gm-sidebar) + 16px);
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel);
+    color: var(--c-gold);
+    font-size: 0.95rem;
+    text-shadow: var(--shadow-text);
+}
+
+.gm-map__name:hover:not(:disabled),
+.gm-map__name:active:not(:disabled) {
+    padding: 4px 12px;
+    border-image: var(--skin-panel);
+    color: #fff;
+    filter: brightness(1.25);
+}
+
+/* ---- Full-screen manager overlay (user manager) ------------------------- */
+
+.gm-overlay {
+    position: fixed;
+    inset: 0 0 var(--gm-footer) 0;
+    z-index: 1100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.gm-overlay__body {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    max-height: 100%;
+    overflow: auto;
+}
+
+.gm-overlay__close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    z-index: 2;
+}
+
+/* ---- Chat dock ---------------------------------------------------------- */
+
+.gm-chat-dock {
+    position: fixed;
+    right: 20px;
+    bottom: calc(var(--gm-footer) + 14px);
+    z-index: 1010;
+    width: 380px;
+    height: 500px;
+}
+
+/* ---- Character sheets opened from the roster ------------------------------
+   Fill the area right of the sidebar and above the footer bar. */
+
+.player-sheet-container {
+    left: calc(var(--gm-rail) + var(--gm-sidebar) + 16px);
+    right: 16px;
+    top: 10px;
+    bottom: calc(var(--gm-footer) + 10px);
+    transform: none;
+    min-width: 0;
+    min-height: 0;
+    max-height: none;
+    max-width: 1300px;
+    margin: 0 auto;
 }

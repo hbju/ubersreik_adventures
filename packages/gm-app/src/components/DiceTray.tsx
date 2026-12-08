@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Character } from '@wfrp/shared';
+import { Character, Icon } from '@wfrp/shared';
 import SecretPartyCheck from './SecretPartyCheck';
 import styles from './DiceTray.module.css';
 
@@ -73,8 +73,8 @@ const DiceTray: React.FC<DiceTrayProps> = ({ characters, onClose, onLogEntry }) 
     return (
         <div className={styles.container}>
             <div className={styles.header}>
-                <h2>Dice Tray</h2>
-                <button onClick={onClose} className={styles.closeButton}>✖</button>
+                <h2><Icon name="action.roll" size={24} framed /> Dice Tray</h2>
+                <button onClick={onClose} className={`wow-close ${styles.closeButton}`} title="Close">✖</button>
             </div>
             
             <SecretPartyCheck party={characters.filter(character => character.userId)} />
@@ -97,7 +97,7 @@ const DiceTray: React.FC<DiceTrayProps> = ({ characters, onClose, onLogEntry }) 
             </form>
 
             {lastResult && (
-                <div className={styles.result}>
+                <div className={`${styles.result} ${lastResult === 'Invalid formula' ? styles.resultInvalid : ''}`}>
                     {lastResult}
                 </div>
             )}

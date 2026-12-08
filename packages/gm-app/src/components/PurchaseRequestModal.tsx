@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Character, Currency, Armor, Weapon, Item, PurchaseResponseMessage } from '@wfrp/shared';
+import { Character, Currency, Armor, Weapon, Item, PurchaseResponseMessage, Icon } from '@wfrp/shared';
+import { CoinPrice, iconForGear } from './shops/CoinPrice';
 import styles from './PurchaseRequestModal.module.css';
 
 interface PurchaseRequestModalProps {
@@ -85,25 +86,32 @@ export const PurchaseRequestModal: React.FC<PurchaseRequestModalProps> = ({
       <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
         <div className={styles.header}>
           <h2>Purchase Request</h2>
-          <button className={styles.closeButton} onClick={onClose}>
+          <button className={`wow-close ${styles.closeButton}`} onClick={onClose}>
             &times;
           </button>
         </div>
 
         <div className={styles.body}>
           <div className={styles.requestInfo}>
-            <p className={styles.mainMessage}>
-              <strong>{playerName}</strong> wants to purchase{' '}
-              <strong className={styles.itemName}>{item.name}</strong> for{' '}
-              <strong className={styles.price}>{item.price}</strong>.
-            </p>
+            <div className={styles.requestHead}>
+              <Icon
+                name={iconForGear(item, 'type' in item ? 'armor' : 'group' in item ? 'weapon' : 'item')}
+                size={44}
+                framed
+              />
+              <p className={styles.mainMessage}>
+                <strong>{playerName}</strong> wants to purchase{' '}
+                <strong className={styles.itemName}>{item.name}</strong> for{' '}
+                <strong className={styles.price}><CoinPrice price={item.price} /></strong>.
+              </p>
+            </div>
 
             <div className={styles.currencyDisplay}>
               <span className={styles.label}>They have:</span>
               <div className={styles.currency}>
-                <span className={styles.gc}>{playerCurrency.gc} GC</span>
-                <span className={styles.ss}>{playerCurrency.ss} SS</span>
-                <span className={styles.bp}>{playerCurrency.bp} BP</span>
+                <span className={styles.gc}><CoinPrice price={`${playerCurrency.gc} GC`} /></span>
+                <span className={styles.ss}><CoinPrice price={`${playerCurrency.ss} SS`} /></span>
+                <span className={styles.bp}><CoinPrice price={`${playerCurrency.bp} BP`} /></span>
               </div>
             </div>
           </div>
@@ -113,7 +121,7 @@ export const PurchaseRequestModal: React.FC<PurchaseRequestModalProps> = ({
             <div className={styles.detailsGrid}>
               <div className={styles.detailRow}>
                 <span className={styles.detailLabel}>Price:</span>
-                <span className={styles.detailValue}>{item.price}</span>
+                <span className={styles.detailValue}><CoinPrice price={item.price} /></span>
               </div>
               <div className={styles.detailRow}>
                 <span className={styles.detailLabel}>Encumbrance:</span>

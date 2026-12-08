@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from './RollQueueCard.module.css';
-import { QueuedRoll } from '@wfrp/shared';
+import { QueuedRoll, Icon, iconForSkill } from '@wfrp/shared';
 
 interface RollQueueCardProps {
     roll: QueuedRoll;
@@ -15,7 +15,6 @@ export const RollQueueCard: React.FC<RollQueueCardProps> = ({
     onAssignDefender,
     onDismiss
 }) => {
-    const intentIcon = '🎲';
     const intentLabel = 'Skill';
     const slSign = roll.successLevel >= 0 ? '+' : '';
     
@@ -29,8 +28,8 @@ export const RollQueueCard: React.FC<RollQueueCardProps> = ({
     return (
         <div className={styles.rollCard}>
             <div className={styles.header}>
-                <span className={styles.intent}>{intentIcon} {intentLabel}</span>
-                <button className={styles.dismissBtn} onClick={onDismiss} title="Dismiss">×</button>
+                <span className={styles.intent}><Icon name={iconForSkill(roll.skillId)} size={18} framed /> {intentLabel}</span>
+                <button className={`wow-close ${styles.dismissBtn}`} onClick={onDismiss} title="Dismiss">×</button>
             </div>
             <div className={styles.characterName}>{roll.characterName}</div>
             <div className={styles.skillInfo}>

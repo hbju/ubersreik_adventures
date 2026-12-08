@@ -15,6 +15,7 @@ import {
     isSkillGrouped,
     getGroupedSkill
 } from '@wfrp/shared';
+import { Icon } from '../../theme/Icon';
 import './PlayerCharacterSheet.css';
 import { CharacteristicsTable } from './CharacteristicsTable';
 import { SkillsPanel } from './SkillsPanel';
@@ -329,7 +330,7 @@ const PlayerCharacterSheet: React.FC<PlayerCharacterSheetProps> = ({
                             onClick={onMinionViewClick}
                             title="Switch to Minion View"
                         >
-                            📋
+                            <Icon name="gm.templates" size={20} />
                         </button>
                     )}
                     {onClose && (

@@ -13,7 +13,8 @@ import {
   generateWeather,
   getUpcomingEvents,
   daysBetween,
-  DEFAULT_EVENT_TAGS
+  DEFAULT_EVENT_TAGS,
+  Icon
 } from '@wfrp/shared';
 import styles from './TimelineManager.module.css';
 
@@ -89,7 +90,7 @@ export const TimelineSidebar: React.FC<TimelineSidebarProps> = ({
         <h3 className={styles.sectionTitle}>Current Date</h3>
         <div className={styles.currentDateDisplay}>
           <div className={styles.dateWeekday}>{weekday}</div>
-          <div className={styles.dateMain}>📅 {formattedDate}</div>
+          <div className={styles.dateMain}>{formattedDate}</div>
           <div className={styles.dateSeason}>
             {getSeasonEmoji(season)} {season.charAt(0) + season.slice(1).toLowerCase()}
           </div>
@@ -114,10 +115,10 @@ export const TimelineSidebar: React.FC<TimelineSidebarProps> = ({
           {currentWeather ? (
             <span className={styles.weatherText}>🌤️ {currentWeather}</span>
           ) : (
-            <span className={styles.weatherText}>No weather set</span>
+            <span className={`${styles.weatherText} ${styles.noWeather}`}>No weather set</span>
           )}
           <button className={styles.weatherButton} onClick={onGenerateWeather} title="Roll Weather">
-            🎲 Roll
+            <Icon name="action.roll" size={16} /> Roll
           </button>
         </div>
       </div>
@@ -136,7 +137,7 @@ export const TimelineSidebar: React.FC<TimelineSidebarProps> = ({
             <span className={styles.moonName}>Morrslieb:</span>
             <span className={styles.moonDesc}>
               {morrsliebDesc}
-              {morrsliebDanger && <span className={styles.dangerBadge}>⚠️ Danger!</span>}
+              {morrsliebDanger && <span className={styles.dangerBadge}><Icon name="stat.corruption" size={16} framed /> Danger!</span>}
             </span>
           </div>
         </div>
@@ -199,7 +200,7 @@ export const TimelineSidebar: React.FC<TimelineSidebarProps> = ({
                     <span className={styles.eventDaysAway}>({daysLabel})</span>
                   </div>
                   <div className={styles.eventTitle}>
-                    {event.isVisibleToPlayers && <span title="Visible to players">👁️ </span>}
+                    {event.isVisibleToPlayers && <span className={styles.eventVisible} title="Visible to players"><Icon name="action.reveal" size={16} framed /></span>}
                     {event.title}
                   </div>
                   <div className={styles.eventTags}>

@@ -1,5 +1,6 @@
 import { getGroupedSkill, getTalentInitiativeBonus, isSkillGrouped, MapDisplay, MapView, recalculateCharacterTalentBonuses, Skill, getTalentCharacteristicBonus, useGameData, CharacterCreationWizard, CharacterTemplate, generateCharacterFromTemplate, MapTokensUpdateMessage, ChatBox, ChatMessage, parseChatCommand, executeDiceRoll, ActiveMapUpdateMessage, UserPinsUpdateMessage, LocationTerritory, CodexProvider, CommandPalette, CodexViewer, CodexPopupModal, useKeyboardShortcuts, ShortcutsHelpOverlay, ShortcutsSettings } from '@wfrp/shared';
 import type { CodexDataSources, ShortcutAction } from '@wfrp/shared';
+import { Icon } from '@wfrp/shared';
 import CombatResolver from './components/combatResolver/CombatResolver';
 import CharacterRoster from './components/characterRoster/CharacterRoster';
 import AtmospherePanel from './components/atmospherePanel/AtmospherePanel';
@@ -1501,7 +1502,7 @@ function App() {
                         onClick={() => setLeftSidebarMode('roster')}
                         title={t('sidebar.characterRoster', 'Character Roster')}
                     >
-                        👥
+                        <Icon name="gm.roster" size={34} framed />
                         <span className={sidebarStyles.sidebarTabTooltip}>
                             {t('sidebar.characterRoster', 'Character Roster')}
                         </span>
@@ -1511,7 +1512,7 @@ function App() {
                         onClick={() => setLeftSidebarMode('audio')}
                         title={t('sidebar.audioControls', 'Audio Controls')}
                     >
-                        🎵
+                        <Icon name="gm.audio" size={34} framed />
                         <span className={sidebarStyles.sidebarTabTooltip}>
                             {t('sidebar.audioControls', 'Audio Controls')}
                         </span>
@@ -1522,7 +1523,7 @@ function App() {
                         onClick={() => setShowLibraryManager(true)}
                         title={t('audio.libraryManager', 'Music Library')}
                     >
-                        ⚙️
+                        <Icon name="action.settings" size={30} framed />
                     </button>
                 </div>
 
@@ -1572,15 +1573,8 @@ function App() {
                     }}
                 />)}
 
-            <div style={{
-                display: 'flex',
-                width: '100vw',
-                height: '100vh',
-                position: 'fixed',
-                top: 0,
-                left: 0
-            }}>
-                <div style={{ flex: 1 }}>
+            <div className="gm-map">
+                <div className="gm-map__inner">
                     <MapView
                         mapData={currentMapData}
                         mapPinStates={mapPinStates}
@@ -1608,25 +1602,10 @@ function App() {
                     />
                     <button
                         onClick={() => setShowMapSelector(true)}
-                        style={{
-                            position: 'absolute',
-                            top: '10px',
-                            left: '25%',
-                            zIndex: 1020,
-                            padding: '8px 16px',
-                            background: 'linear-gradient(135deg, #4a3020 0%, #2a1810 100%)',
-                            border: '2px solid #8b4513',
-                            borderRadius: '6px',
-                            color: '#d4af37',
-                            fontWeight: 'bold',
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                        }}
+                        className="wow-btn-plain gm-map__name"
                         title={t('map.selector.openSelector', 'Open Map Selector')}
                     >
-                        🗺️ {currentMapData.name}
+                        <Icon name="nav.map" size={20} /> {currentMapData.name}
                     </button>
                 </div>
             </div>
@@ -1747,17 +1726,7 @@ function App() {
             {showDiceTray && <DiceTray characters={characters} onClose={() => setShowDiceTray(false)} onLogEntry={addLogEntry} />}
 
             {showChat && (
-                <div style={{
-                    position: 'fixed',
-                    right: '20px',
-                    bottom: '80px',
-                    width: '380px',
-                    height: '500px',
-                    zIndex: 1010,
-                    boxShadow: '0 4px 20px rgba(0, 0, 0, 0.4)',
-                    borderRadius: '8px',
-                    overflow: 'hidden'
-                }}>
+                <div className="gm-chat-dock">
                     <ChatBox
                         messages={chatMessages}
                         onSendMessage={handleSendChatMessage}
@@ -1821,38 +1790,14 @@ function App() {
             )}
 
             {showUserManager && (
-                <div style={{
-                    position: 'fixed',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    background: 'rgba(0, 0, 0, 0.8)',
-                    zIndex: 1100,
-                    display: 'flex',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    padding: '20px'
-                }}>
-                    <div style={{ maxWidth: '1400px', width: '100%', maxHeight: '90vh', overflow: 'auto' }}>
+                <div className="gm-overlay">
+                    <div className="gm-overlay__body">
                         <button
                             onClick={() => setShowUserManager(false)}
-                            style={{
-                                position: 'absolute',
-                                top: '30px',
-                                right: '30px',
-                                background: '#8b0000',
-                                border: '2px solid #d4af37',
-                                color: '#d4af37',
-                                padding: '10px 20px',
-                                borderRadius: '6px',
-                                cursor: 'pointer',
-                                fontWeight: 'bold',
-                                fontSize: '16px',
-                                zIndex: 1001
-                            }}
+                            className="wow-close gm-overlay__close"
+                            aria-label="Close"
                         >
-                            ✖ Close
+                            Close
                         </button>
                         <UserManager
                             users={users}

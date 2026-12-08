@@ -1,368 +1,416 @@
+/* One side of the opposed test: a slate panel under a coloured banner. */
+
 .slot {
-    min-width: 15vw;
-    min-height: 15vh;
-    border-radius: 8px;
-    padding: 1rem;
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 190px;
+  border: 5px solid transparent;
+  border-image: var(--skin-panel-slate);
 }
 
-.attacker {
-    background: linear-gradient(to bottom, rgba(139, 26, 26, 0.2), rgba(90, 26, 26, 0.1));
-    border: 2px solid var(--color-seal-red);
-}
-
-.defender {
-    background: linear-gradient(to bottom, rgba(26, 90, 26, 0.2), rgba(26, 60, 26, 0.1));
-    border: 2px solid #4a8c42;
-}
-
-.filled {
-    background: linear-gradient(to bottom, rgba(44, 24, 16, 0.95), rgba(30, 16, 10, 0.95));
-}
-
-.empty {
-    border-style: dashed;
-}
+/* ---- Banner ---------------------------------------------------------------- */
 
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 5px;
+  border-bottom: 1px solid #000;
+  box-shadow: 0 1px 0 rgba(160, 150, 130, 0.3);
+}
+
+.attacker .header {
+  background: linear-gradient(90deg, rgba(140, 16, 16, 0.75), rgba(140, 16, 16, 0.1));
+}
+
+/* The defender's banner is steel blue, like the defensive buttons. */
+.defender .header {
+  flex-direction: row-reverse;
+  background: linear-gradient(270deg, rgba(106, 168, 255, 0.4), rgba(106, 168, 255, 0.05));
 }
 
 .roleLabel {
-    font-size: 1.1rem;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-}
-
-.attacker .roleLabel {
-    color: var(--color-seal-red);
+  flex: 1;
+  font-size: 1rem;
+  color: var(--c-gold);
+  text-shadow: var(--shadow-text);
 }
 
 .defender .roleLabel {
-    color: #4ade80;
+  text-align: right;
 }
 
-.clearBtn {
-    background: none;
-    border: none;
-    color: var(--color-gold-dark);
-    font-size: 1.5rem;
-    cursor: pointer;
-    padding: 0;
-    line-height: 1;
-    opacity: 0.6;
-    transition: opacity 0.2s, color 0.2s;
+.clearBtn,
+button.clearBtn {
+  width: 20px;
+  height: 19px;
 }
 
-.clearBtn:hover {
-    opacity: 1;
-    color: var(--color-seal-red);
-}
+/* ---- Filled: the roll ------------------------------------------------------ */
 
 .content {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 0.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
 }
 
 .characterName {
-    font-size: 1.3rem;
-    font-weight: bold;
-    color: var(--color-parchment);
+  font-size: 1.35rem;
+  line-height: 1.15;
+  color: #fff;
+  text-align: center;
+  text-shadow: var(--shadow-text);
+  overflow-wrap: anywhere;
 }
 
 .npcBadge {
-    font-size: 0.7rem;
-    background: var(--color-gold-dark);
-    color: var(--color-ink);
-    padding: 0.15rem 0.5rem;
-    border-radius: 10px;
-    text-transform: uppercase;
-    font-weight: bold;
+  flex: none;
+  padding: 0 5px;
+  border: 1px solid #000;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 1px rgba(160, 150, 130, 0.4);
+  font-size: 0.7rem;
+  color: var(--c-text-dim);
+}
+
+/* Health bar, as on a Classic unit frame */
+.woundsBar {
+  position: relative;
+  width: min(100%, 260px);
+  height: 16px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid #000;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(160, 150, 130, 0.45), inset 0 0 4px #000;
+  overflow: hidden;
+}
+
+.woundsFill {
+  height: 100%;
+  background-image: var(--tex-statusbar);
+  background-size: 100% 100%;
+  background-blend-mode: multiply;
+  transition: width 0.3s ease;
+}
+
+.woundsFill.healthy {
+  background-color: var(--c-good);
+}
+
+.woundsFill.injured {
+  background-color: var(--c-warn);
+}
+
+.woundsFill.critical {
+  background-color: var(--c-bad);
+}
+
+.woundsText {
+  position: absolute;
+  inset: 0;
+  font-size: 0.72rem;
+  line-height: 14px;
+  color: #fff;
+  text-align: center;
+  text-shadow: var(--shadow-text);
 }
 
 .skillInfo {
-    color: var(--color-gold);
-    font-size: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
 .skillName {
-    font-weight: 500;
+  font-size: 1rem;
+  color: var(--c-gold);
 }
 
 .weaponName {
-    font-size: 0.85rem;
-    color: var(--color-gold-dark);
-    margin-left: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--c-text-dim);
 }
 
+/* Roll and target, large enough to read across the table */
 .rollDetails {
-    display: flex;
-    gap: 1rem;
-    font-size: 0.9rem;
-    color: var(--color-parchment-dark);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: min(100%, 260px);
+}
+
+.rollStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 6px 5px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid #000;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07);
+  font-size: 0.78rem;
+  color: var(--c-gold-soft);
+}
+
+.rollValue {
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: var(--shadow-text);
 }
 
 .usedTalentsContainer {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    justify-content: center;
-    margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 6px;
+  font-size: 0.8rem;
+  color: var(--c-text-mute);
+}
+
+.usedTalentsLabel {
+  color: var(--c-gold-soft);
+}
+
+.usedTalent {
+  padding: 0 6px;
+  border: 1px solid #000;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 1px rgba(255, 209, 0, 0.3);
+  color: var(--c-gold);
 }
 
 .successLevel {
-    font-size: 1.5rem;
-    font-weight: bold;
-    padding: 0.5rem 1rem;
-    border-radius: 6px;
-    margin-top: 0.5rem;
+  min-width: 120px;
+  padding: 2px 18px 4px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid #000;
+  border-radius: 3px;
+  font-size: 2.1rem;
+  line-height: 1.15;
+  text-align: center;
+  text-shadow: var(--shadow-text);
 }
 
 .successLevel.success {
-    color: #4ade80;
-    background: rgba(74, 222, 128, 0.15);
-    border: 1px solid rgba(74, 222, 128, 0.3);
+  color: var(--c-good);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(51, 201, 74, 0.55);
 }
 
 .successLevel.failure {
-    color: #f87171;
-    background: rgba(248, 113, 113, 0.15);
-    border: 1px solid rgba(248, 113, 113, 0.3);
+  color: var(--c-bad);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 64, 52, 0.55);
 }
 
-/* Empty state */
-.emptyContent {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 1rem;
-}
+/* ---- GM modifier ----------------------------------------------------------- */
 
-.instructions {
-    text-align: center;
-    color: var(--color-ink-light);
-    font-size: 0.85rem;
-    font-style: italic;
-    margin: 0;
-}
-
-.npcControls {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.npcSelect {
-    width: 100%;
-    padding: 0.5rem;
-    font-size: 0.9rem;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid var(--color-gold-dark);
-    border-radius: 4px;
-    color: var(--color-parchment);
-}
-
-.npcSelect:focus {
-    outline: none;
-    border-color: var(--color-gold);
-}
-
-/* Quick Actions */
-.quickActions {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
-
-.actionGroup {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: center;
-}
-
-.actionLabel {
-    font-size: 0.8rem;
-    color: var(--color-gold-dark);
-    min-width: 50px;
-}
-
-.actionBtn {
-    padding: 0.4rem 0.75rem;
-    font-size: 0.8rem;
-    font-weight: 500;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    background: linear-gradient(to bottom, rgba(90, 61, 31, 0.8), rgba(60, 40, 20, 0.8));
-    border: 1px solid var(--color-gold-dark);
-    color: var(--color-parchment);
-}
-
-.actionBtn:hover {
-    background: linear-gradient(to bottom, rgba(110, 80, 40, 0.9), rgba(80, 55, 30, 0.9));
-    box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
-}
-
-.skillSelect {
-    flex: 1;
-    padding: 0.35rem;
-    font-size: 0.8rem;
-    background: rgba(0, 0, 0, 0.3);
-    border: 1px solid var(--color-gold-dark);
-    border-radius: 4px;
-    color: var(--color-parchment);
-}
-
-/* Fudge Controls */
 .fudgeControls {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    margin-top: 0.5rem;
-    padding: 0.4rem 0.6rem;
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(212, 175, 55, 0.25);
-    border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid #000;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 .fudgeLabel {
-    font-size: 0.7rem;
-    color: var(--color-gold-dark);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    margin-right: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--c-gold-soft);
 }
 
-.fudgeBtn {
-    width: 1.6rem;
-    height: 1.6rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    font-weight: bold;
-    background: linear-gradient(to bottom, rgba(90, 61, 31, 0.8), rgba(60, 40, 20, 0.8));
-    border: 1px solid var(--color-gold-dark);
-    border-radius: 3px;
-    color: var(--color-parchment);
-    cursor: pointer;
-    transition: all 0.15s ease;
-    padding: 0;
-    line-height: 1;
+.fudgeBtn,
+button.fudgeBtn {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-image: none;
+  background: center / contain no-repeat;
+  color: transparent;
+  font-size: 0;
+  filter: none;
+  transition: filter 0.12s;
 }
 
-.fudgeBtn:hover {
-    background: linear-gradient(to bottom, rgba(110, 80, 40, 0.9), rgba(80, 55, 30, 0.9));
-    box-shadow: 0 0 6px rgba(212, 175, 55, 0.3);
+.fudgeBtn.plus {
+  background-image: url('../../../../shared/src/theme/wow/plus.png');
+}
+
+.fudgeBtn.minus {
+  background-image: url('../../../../shared/src/theme/wow/minus.png');
+}
+
+.fudgeBtn:hover:not(:disabled) {
+  filter: brightness(1.4);
 }
 
 .fudgeValue {
-    min-width: 2rem;
-    text-align: center;
-    font-size: 0.9rem;
-    font-weight: bold;
-    color: var(--color-parchment-dark);
+  min-width: 2.6em;
+  font-size: 1.1rem;
+  color: var(--c-text-dim);
+  text-align: center;
 }
 
-.fudgeActive {
-    color: var(--color-gold);
+.fudgeValue.fudgeActive {
+  color: var(--c-warn);
+  text-shadow: var(--shadow-text);
 }
 
-.fudgeResetBtn {
-    width: 1.6rem;
-    height: 1.6rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1rem;
-    background: none;
-    border: 1px solid rgba(212, 175, 55, 0.3);
-    border-radius: 3px;
-    color: var(--color-gold-dark);
-    cursor: pointer;
-    padding: 0;
-    line-height: 1;
-    transition: all 0.15s ease;
+.fudgeResetBtn,
+button.fudgeResetBtn {
+  min-height: 0;
+  padding: 0 2px;
+  border: 0;
+  border-image: none;
+  background: none;
+  filter: none;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--c-text-mute);
 }
 
-.fudgeResetBtn:hover {
-    color: var(--color-parchment);
-    border-color: var(--color-gold);
+.fudgeResetBtn:hover:not(:disabled) {
+  color: #fff;
+  filter: none;
 }
 
-/* NPC Talent Selection */
+/* ---- NPC talents ----------------------------------------------------------- */
+
 .npcTalentSection {
-    width: 100%;
-    margin-top: 0.5rem;
-    padding: 0.5rem;
-    background: rgba(0, 0, 0, 0.15);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-    border-radius: 4px;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid #000;
+  border-radius: 3px;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
 .npcTalentLabel {
-    font-size: 0.7rem;
-    color: var(--color-gold-dark);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: bold;
-    margin-bottom: 0.15rem;
+  padding: 1px 4px 4px;
+  font-size: 0.8rem;
+  color: var(--c-gold-soft);
 }
 
 .npcTalentCheckbox {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.3rem 0.4rem;
-    border-radius: 3px;
-    cursor: pointer;
-    transition: background 0.15s ease;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  gap: 0 6px;
+  padding: 3px 4px;
+  border-top: 1px solid rgba(0, 0, 0, 0.5);
+  cursor: var(--cursor-pointer);
 }
 
 .npcTalentCheckbox:hover {
-    background: rgba(212, 175, 55, 0.1);
+  background: linear-gradient(90deg, rgba(255, 196, 60, 0.2), rgba(255, 196, 60, 0.04));
 }
 
-.npcTalentCheckbox input[type="checkbox"] {
-    width: 14px;
-    height: 14px;
-    cursor: pointer;
-    accent-color: var(--color-gold);
-    flex-shrink: 0;
+.npcTalentCheckbox input[type='checkbox'] {
+  width: 18px;
+  height: 17px;
+  margin: 0;
 }
 
 .npcTalentName {
-    font-size: 0.8rem;
-    color: var(--color-parchment);
-    font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--c-gold);
 }
 
 .npcTalentRank {
-    font-size: 0.7rem;
-    color: var(--color-gold);
-    font-weight: bold;
+  font-size: 0.8rem;
+  color: var(--c-text-dim);
 }
 
 .npcTalentEffect {
-    font-size: 0.65rem;
-    color: var(--color-parchment-dark);
-    font-style: italic;
-    margin-left: auto;
+  grid-column: 2 / -1;
+  font-family: var(--font-prose);
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: var(--c-text-dim);
+}
+
+/* ---- Empty: pick who rolls ------------------------------------------------- */
+
+.emptyContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+
+.instructions {
+  margin: 0;
+  font-family: var(--font-prose);
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--c-text-dim);
+}
+
+.npcControls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.npcSelect,
+.skillSelect {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.quickActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.actionGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.actionLabel {
+  font-size: 0.85rem;
+  color: var(--c-gold-soft);
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.defenceBtn {
+  filter: hue-rotate(205deg) saturate(0.5) brightness(1.1);
+}
+
+.defenceBtn:hover:not(:disabled) {
+  filter: hue-rotate(205deg) saturate(0.6) brightness(1.4);
 }

@@ -192,8 +192,8 @@ const MapDisplay: React.FC<MapDisplayProps> = ({
             onClick={handleToggleDiscoveryForAll}
           >
             {mapPinStates[contextMenu.locationId]?.playerDiscovered.length === characters.length
-              ? '🔒 Hide from All'
-              : '🌟 Reveal to All'}
+              ? 'Hide from All'
+              : 'Reveal to All'}
           </button>
           <div className={styles.contextMenuDivider} />
           {characters.map((character) => {

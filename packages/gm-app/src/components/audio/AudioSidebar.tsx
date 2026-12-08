@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAudio } from '../../context/AudioContext';
-import { AudioTrack } from '@wfrp/shared';
+import { AudioTrack, Icon } from '@wfrp/shared';
 import AudioControls from './AudioControls';
 import styles from './AudioSidebar.module.css';
 
@@ -106,7 +106,7 @@ export const AudioSidebar: React.FC<AudioSidebarProps> = ({ onOpenLibraryManager
         <div className={styles.audioSidebar}>
             <div className={styles.header}>
                 <h2 className={styles.title}>
-                    🎵 {t('audio.controller', 'Audio Controls')}
+                    <Icon name="gm.audio" size={26} framed /> {t('audio.controller', 'Audio Controls')}
                 </h2>
                 <input
                     type="text"
@@ -120,7 +120,7 @@ export const AudioSidebar: React.FC<AudioSidebarProps> = ({ onOpenLibraryManager
             <div className={styles.content}>
                 {!hasContent ? (
                     <div className={styles.emptyState}>
-                        <div className={styles.emptyIcon}>🎶</div>
+                        <div className={styles.emptyIcon}><Icon name="gm.audio" size={56} framed /></div>
                         <p className={styles.emptyText}>
                             {t('audio.noLibrary', 'No music library configured.')}
                         </p>
@@ -134,7 +134,6 @@ export const AudioSidebar: React.FC<AudioSidebarProps> = ({ onOpenLibraryManager
                             <button
                                 className={styles.setupButton}
                                 onClick={onOpenLibraryManager}
-                                style={{ marginTop: 8 }}
                             >
                                 {t('audio.openLibraryManager', 'Open Library Manager')}
                             </button>
@@ -145,7 +144,6 @@ export const AudioSidebar: React.FC<AudioSidebarProps> = ({ onOpenLibraryManager
                         {/* Tags Section */}
                         <div className={styles.section}>
                             <div className={styles.sectionHeader}>
-                                <span className={styles.sectionIcon}>🏷️</span>
                                 {t('audio.tags', 'Tags')}
                             </div>
                             <div className={styles.tagList}>
@@ -186,7 +184,7 @@ export const AudioSidebar: React.FC<AudioSidebarProps> = ({ onOpenLibraryManager
                                                         onClick={() => playTrack(track)}
                                                     >
                                                         {isTrackPlaying(track) && (
-                                                            <span className={styles.nowPlayingIndicator}>🎵 </span>
+                                                            <span className={styles.nowPlayingIndicator}>♪ </span>
                                                         )}
                                                         <span className={styles.trackName}>
                                                             {track.displayName || track.filename}
@@ -222,7 +220,6 @@ export const AudioSidebar: React.FC<AudioSidebarProps> = ({ onOpenLibraryManager
                         {/* Playlists Section */}
                         <div className={styles.section}>
                             <div className={styles.sectionHeader}>
-                                <span className={styles.sectionIcon}>📋</span>
                                 {t('audio.playlists', 'Playlists')}
                             </div>
                             <div className={styles.playlistList}>
@@ -266,9 +263,9 @@ export const AudioSidebar: React.FC<AudioSidebarProps> = ({ onOpenLibraryManager
                                                             onClick={() => playTrack(track)}
                                                         >
                                                             {isTrackPlaying(track) ? (
-                                                                <span className={styles.nowPlayingIndicator}>🎵 </span>
+                                                                <span className={styles.nowPlayingIndicator}>♪ </span>
                                                             ) : (
-                                                                <span style={{ opacity: 0.5, marginRight: 4 }}>{index + 1}.</span>
+                                                                <span className={styles.trackIndex}>{index + 1}.</span>
                                                             )}
                                                             <span className={styles.trackName}>
                                                                 {track.displayName || track.filename}

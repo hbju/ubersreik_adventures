@@ -1,0 +1,37 @@
+/* A price written as amounts and coin images. */
+
+.price {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    font-family: var(--font-ui);
+    color: #fff;
+    text-shadow: var(--shadow-text);
+}
+
+.coin {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.coin::after {
+    content: '';
+    width: 1.05em;
+    height: 1.05em;
+    flex: none;
+    background: center / contain no-repeat;
+}
+
+.gold::after {
+    background-image: url('../../../../shared/src/theme/wow/coin-gold.png');
+}
+
+.silver::after {
+    background-image: url('../../../../shared/src/theme/wow/coin-silver.png');
+}
+
+.copper::after {
+    background-image: url('../../../../shared/src/theme/wow/coin-copper.png');
+}

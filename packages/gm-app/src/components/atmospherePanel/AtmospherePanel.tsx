@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { Icon } from '@wfrp/shared';
 import styles from './AtmospherePanel.module.css';
 
 const musicTracks = [
@@ -150,6 +151,7 @@ const AtmospherePanel: React.FC<AtmospherePanelProps> = ({ onClose }) => {
             <audio ref={audioRef} loop />
 
             <div className={styles.buttons}>
+                <Icon name="gm.atmosphere" size={26} framed className={styles.panelIcon} />
                 {musicTracks.map(track =>
                     <button
                         key={track.id}
@@ -166,7 +168,7 @@ const AtmospherePanel: React.FC<AtmospherePanelProps> = ({ onClose }) => {
                     Stop
                 </button>
 
-                <button onClick={onClose} className={styles.closeButton}>✖</button>
+                <button onClick={onClose} className={`wow-close ${styles.closeButton}`} title="Close">✖</button>
 
             </div>
         </div>

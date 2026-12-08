@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { ShopDefinition, Location, useGameData } from '@wfrp/shared';
+import { ShopDefinition, Location, useGameData, Icon, IconName } from '@wfrp/shared';
+import { iconForGear } from '../CoinPrice';
 import { useTranslation } from 'react-i18next';
 import { ItemCatalog } from './ItemCatalog';
 import styles from './ShopEditor.module.css';
@@ -82,10 +83,11 @@ export const ShopEditor: React.FC<ShopEditorProps> = ({
     };
 
     // Get item type icon
-    const getItemTypeIcon = (itemId: string): string => {
-        if (weaponsById.has(itemId)) return '⚔️';
-        if (armorById.has(itemId)) return '🛡️';
-        return '📦';
+    const getItemTypeIcon = (itemId: string): IconName => {
+        const gear = { id: itemId, name: getItemName(itemId) };
+        if (weaponsById.has(itemId)) return iconForGear(gear, 'weapon');
+        if (armorById.has(itemId)) return iconForGear(gear, 'armor');
+        return iconForGear(gear, 'item');
     };
 
     // Handle adding item to stock
@@ -217,7 +219,7 @@ export const ShopEditor: React.FC<ShopEditorProps> = ({
                                 ) : (
                                     baseStock.map(itemId => (
                                         <div key={itemId} className={styles.stockItem}>
-                                            <span className={styles.itemIcon}>{getItemTypeIcon(itemId)}</span>
+                                            <span className={styles.itemIcon}><Icon name={getItemTypeIcon(itemId)} size={26} framed /></span>
                                             <span className={styles.itemName}>{getItemName(itemId)}</span>
                                             <button
                                                 className={styles.removeButton}

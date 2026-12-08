@@ -1,8 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import styles from './Footer.module.css';
-import { LanguageSwitcher, useCodex } from '@wfrp/shared';
+import { LanguageSwitcher, useCodex, Icon } from '@wfrp/shared';
+import type { IconName } from '@wfrp/shared';
 import { useTranslation } from 'react-i18next';
-import { is } from '@electron-toolkit/utils';
 
 interface FooterProps {
     ip: string,
@@ -26,32 +26,18 @@ interface FooterProps {
     onShowGameLog: () => void,
 }
 
+type MenuItem = { icon: IconName; label: string; onClick: () => void };
+
 interface DropUpMenuProps {
     label: string;
-    icon: string;
-    items: { icon: string; label: string; onClick: () => void }[];
-    variant?: 'green' | 'brown' | 'blue';
+    icon: IconName;
+    items: MenuItem[];
     shortcutKey?: string;
 }
 
-const DropUpMenu: React.FC<DropUpMenuProps> = ({ label, icon, items, variant = 'green', shortcutKey }) => {
+const DropUpMenu: React.FC<DropUpMenuProps> = ({ label, icon, items, shortcutKey }) => {
     const [isOpen, setIsOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
-
-    const variantStyles = {
-        green: {
-            background: '#2d5016',
-            border: '2px solid #3d6f1f',
-        },
-        brown: {
-            background: '#2c1810',
-            border: '2px solid #8b6914',
-        },
-        blue: {
-            background: '#1a3a5c',
-            border: '2px solid #4a7ba7',
-        },
-    };
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -93,25 +79,19 @@ const DropUpMenu: React.FC<DropUpMenuProps> = ({ label, icon, items, variant = '
                             className={styles.dropUpMenuItem}
                             onClick={() => handleItemClick(item.onClick)}
                         >
-                            {item.icon} {item.label}
+                            <Icon name={item.icon} size={26} framed />
+                            <span>{item.label}</span>
                         </button>
                     ))}
                 </div>
             )}
             <button
-                className={styles.categoryButton}
-                style={{
-                    ...variantStyles[variant],
-                    color: '#d4af37',
-                    borderRadius: '6px',
-                    cursor: 'pointer',
-                    fontWeight: 'bold',
-                    fontSize: '14px',
-                    padding: '10px 16px',
-                }}
+                className={`${styles.categoryButton} ${isOpen ? styles.open : ''}`}
                 onClick={() => setIsOpen(!isOpen)}
             >
-                {icon} {label} {isOpen ? '▲' : '▼'}
+                <Icon name={icon} size={30} framed />
+                <span className={styles.categoryLabel}>{label}</span>
+                {shortcutKey && <span className={styles.categoryKey}>{shortcutKey}</span>}
             </button>
         </div>
     );
@@ -143,87 +123,87 @@ export const Footer: React.FC<FooterProps> = ({
     const connectionCount = clients.length;
     const connectionStatusClass = connectionCount > 0 ? 'connected' : 'disconnected';
 
-    const sessionItems = [
-        { icon: '👤', label: t('menu.users'), onClick: onShowUserManager },
-        { icon: '💾', label: t('menu.backup'), onClick: onBackup },
-        { icon: '🌅', label: t('menu.startSession'), onClick: onStartSession },
+    const sessionItems: MenuItem[] = [
+        { icon: 'gm.users', label: t('menu.users'), onClick: onShowUserManager },
+        { icon: 'gm.backup', label: t('menu.backup'), onClick: onBackup },
+        { icon: 'gm.start-session', label: t('menu.startSession'), onClick: onStartSession },
     ];
 
-    const journalItems = [
-        { icon: '📜', label: t('menu.journal'), onClick: onShowJournal },
-        { icon: '📋', label: t('menu.quests', 'Quests'), onClick: onShowQuestJournal },
-        { icon: '📅', label: t('menu.calendar', 'Calendar'), onClick: onShowCalendar },
+    const journalItems: MenuItem[] = [
+        { icon: 'nav.journal', label: t('menu.journal'), onClick: onShowJournal },
+        { icon: 'nav.quests', label: t('menu.quests', 'Quests'), onClick: onShowQuestJournal },
+        { icon: 'nav.calendar', label: t('menu.calendar', 'Calendar'), onClick: onShowCalendar },
     ];
 
-    const commerceItems = [
-        { icon: '🏪', label: t('menu.shop'), onClick: onShowShop },
-        { icon: '⚙️', label: t('menu.shopConfig', 'Shop Config'), onClick: onShowShopConfigurator },
+    const commerceItems: MenuItem[] = [
+        { icon: 'action.shop', label: t('menu.shop'), onClick: onShowShop },
+        { icon: 'action.settings', label: t('menu.shopConfig', 'Shop Config'), onClick: onShowShopConfigurator },
     ];
 
-    const toolsItems = [
-        { icon: '🎲', label: t('menu.dice'), onClick: onShowDiceTray },
-        { icon: '🌅', label: t('menu.atmosphere'), onClick: onShowAtmospherePanel },
-        { icon: '💬', label: t('menu.chat', 'Chat'), onClick: onShowChat },
-        { icon: '📜', label: t('menu.gameLog', 'Game Log'), onClick: onShowGameLog },
-        { icon: '📚', label: t('menu.codex', 'Rules Codex'), onClick: () => openViewer('md:general/welcome') },
+    const toolsItems: MenuItem[] = [
+        { icon: 'action.roll', label: t('menu.dice'), onClick: onShowDiceTray },
+        { icon: 'gm.atmosphere', label: t('menu.atmosphere'), onClick: onShowAtmospherePanel },
+        { icon: 'nav.chat', label: t('menu.chat', 'Chat'), onClick: onShowChat },
+        { icon: 'gm.gamelog', label: t('menu.gameLog', 'Game Log'), onClick: onShowGameLog },
+        { icon: 'nav.codex', label: t('menu.codex', 'Rules Codex'), onClick: () => openViewer('md:general/welcome') },
     ];
 
-    const worldItems = [
-        { icon: '🏰', label: t('menu.factions'), onClick: onShowFactionManager },
-        { icon: '⚖️', label: t('menu.reputation'), onClick: onShowReputationPanel },
-        { icon: '👥', label: t('menu.templates', 'NPC Templates'), onClick: onShowTemplateManager },
-        { icon: '🎭', label: t('menu.dramatisPersonae', 'Dramatis Personae'), onClick: onShowDramatisPersonae },
+    const worldItems: MenuItem[] = [
+        { icon: 'nav.reputation', label: t('menu.factions'), onClick: onShowFactionManager },
+        { icon: 'gm.reputation', label: t('menu.reputation'), onClick: onShowReputationPanel },
+        { icon: 'gm.templates', label: t('menu.templates', 'NPC Templates'), onClick: onShowTemplateManager },
+        { icon: 'gm.dramatis', label: t('menu.dramatisPersonae', 'Dramatis Personae'), onClick: onShowDramatisPersonae },
     ];
 
     return (
         <div className={styles.serverStatus}>
             <div className={styles.statusIndicatorContainer}>
-                <span className={`${styles.statusIndicator} ${connectionStatusClass}`}></span>
-                <span>Server Listening on: <strong>{ip}:{port}</strong></span>
+                <span className={`${styles.statusIndicator} ${styles[connectionStatusClass]}`}></span>
+                <span>Server <strong>{ip}:{port}</strong></span>
             </div>
 
+            <div className={styles.menus}>
             <DropUpMenu
                 label={t('menu.session', 'Session')}
-                icon="📅"
+                icon="gm.start-session"
                 items={sessionItems}
-                variant="green"
                 shortcutKey="1"
             />
 
             <DropUpMenu
                 label={t('menu.journals', 'Journals')}
-                icon="📚"
+                icon="nav.journal"
                 items={journalItems}
-                variant="green"
                 shortcutKey="2"
             />
 
             <DropUpMenu
                 label={t('menu.commerce', 'Commerce')}
-                icon="💰"
+                icon="action.shop"
                 items={commerceItems}
-                variant="brown"
                 shortcutKey='3'
             />
 
             <DropUpMenu
                 label={t('menu.tools', 'Tools')}
-                icon="🛠️"
+                icon="item.tool"
                 items={toolsItems}
-                variant="brown"
                 shortcutKey='4'
             />
 
             <DropUpMenu
                 label={t('menu.world', 'World')}
-                icon="🌍"
+                icon="nav.map"
                 items={worldItems}
-                variant="brown"
                 shortcutKey='5'
             />
 
-            <LanguageSwitcher />
-            <span>Players Connected: <strong>{connectionCount}</strong></span>
+            </div>
+
+            <div className={styles.statusIndicatorContainer}>
+                <LanguageSwitcher />
+                <span>Players <strong>{connectionCount}</strong></span>
+            </div>
         </div>
     );
 };

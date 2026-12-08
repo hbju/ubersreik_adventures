@@ -397,14 +397,32 @@
     display: flex;
     justify-content: flex-end;
     padding: 6px 8px;
-    background: linear-gradient(90deg, rgba(140, 16, 16, 0.25), rgba(0, 0, 0, 0.4));
-    border: 1px solid var(--c-blood);
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #000;
     border-radius: 3px;
 }
 
-.gm-inventory-actions .gm-action-btn {
-    padding: 6px 12px;
-    font-size: 0.85rem;
+/* "Add item": a real (green) panel button, unlike the small +/- marks */
+.gm-inventory-actions .gm-action-btn.add-btn {
+    width: auto;
+    height: auto;
+    min-height: 24px;
+    margin: 0;
+    padding: 3px 10px 4px;
+    border: 0 solid transparent;
+    border-width: 0 12px;
+    border-image: var(--skin-button);
+    background: none;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
+    filter: hue-rotate(95deg) saturate(0.8);
+}
+
+.gm-inventory-actions .gm-action-btn.add-btn:hover {
+    color: #fff;
+    filter: hue-rotate(95deg) saturate(0.9) brightness(1.25);
 }
 
 .item-remove {

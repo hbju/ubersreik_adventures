@@ -20,6 +20,7 @@
     "dev": "vite",
     "build": "tsc && vite build && electron-builder",
     "preview": "vite preview",
+    "preview:ui": "vite --config preview/vite.config.ts",
     "pretest": "vite build --mode=test",
     "test": "vitest run"
   },

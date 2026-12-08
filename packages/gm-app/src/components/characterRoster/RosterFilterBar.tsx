@@ -1,4 +1,5 @@
 import React from 'react';
+import { Icon } from '@wfrp/shared';
 import styles from './RosterFilterBar.module.css';
 
 export type CharacterTypeFilter = 'all' | 'pcs' | 'npcs';
@@ -135,7 +136,7 @@ const RosterFilterBar: React.FC<RosterFilterBarProps> = ({
                     onClick={() => onViewModeChange('location')}
                     title="Group by Location"
                 >
-                    📍
+                    <Icon name="nav.map" size={18} />
                 </button>
             </div>
         </div>

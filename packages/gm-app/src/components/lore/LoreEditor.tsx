@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Character, CharacterLore, Motivation, Relationship } from '@wfrp/shared';
+import { Character, CharacterLore, Icon, IconName, Motivation, Relationship } from '@wfrp/shared';
 import styles from './LoreEditor.module.css';
 import { useTranslation } from 'react-i18next';
 
@@ -180,10 +180,10 @@ export const LoreEditor: React.FC<LoreEditorProps> = ({
     const selectedMotivation = motivations.find(m => m.id === lore.motivationKey);
 
 
-    const tabs: { key: TabKey; label: string; icon: string }[] = [
-        { key: 'identity', label: t('lore.tabs.identity', 'Identity'), icon: '👤' },
-        { key: 'psychology', label: t('lore.tabs.psychology', 'Psychology'), icon: '🧠' },
-        { key: 'relationships', label: t('lore.tabs.relationships', 'Relationships'), icon: '🔗' },
+    const tabs: { key: TabKey; label: string; icon: IconName }[] = [
+        { key: 'identity', label: t('lore.tabs.identity', 'Identity'), icon: 'nav.character' },
+        { key: 'psychology', label: t('lore.tabs.psychology', 'Psychology'), icon: 'skill.intuition' },
+        { key: 'relationships', label: t('lore.tabs.relationships', 'Relationships'), icon: 'weapon.net' },
     ];
 
     return (
@@ -191,9 +191,9 @@ export const LoreEditor: React.FC<LoreEditorProps> = ({
             <div className={styles.overlay} onClick={onClose} />
             <div className={styles.loreEditor}>
                 <div className={styles.header}>
-                    <h2>🎭 {t('lore.editLore', 'Edit Lore')}: {character.name}</h2>
-                    <button className={styles.closeButton} onClick={onClose}>
-                        ✖ {t('common.close', 'Close')}
+                    <h2><Icon name="gm.dramatis" size={28} framed /> {t('lore.editLore', 'Edit Lore')}: {character.name}</h2>
+                    <button className={`wow-close ${styles.closeButton}`} onClick={onClose} title={t('common.close', 'Close')}>
+                        {t('common.close', 'Close')}
                     </button>
                 </div>
 
@@ -205,7 +205,7 @@ export const LoreEditor: React.FC<LoreEditorProps> = ({
                                 <img src={imageDataUrl} alt={character.name} className={styles.imagePreview} />
                             ) : (
                                 <div className={styles.imagePlaceholder}>
-                                    <span>📷</span>
+                                    <span><Icon name="nav.character" size={56} /></span>
                                     <span>{t('lore.uploadImage', 'Upload Image')}</span>
                                 </div>
                             )}
@@ -213,10 +213,10 @@ export const LoreEditor: React.FC<LoreEditorProps> = ({
                         {lore.imageUrl && (
                             <div className={styles.imageActions}>
                                 <button className={styles.smallButton} onClick={handleImageUpload}>
-                                    📷 {t('lore.changeImage', 'Change')}
+                                    {t('lore.changeImage', 'Change')}
                                 </button>
                                 <button className={`${styles.smallButton} ${styles.dangerButton}`} onClick={handleRemoveImage}>
-                                    🗑️ {t('lore.removeImage', 'Remove')}
+                                    {t('lore.removeImage', 'Remove')}
                                 </button>
                             </div>
                         )}
@@ -245,12 +245,12 @@ export const LoreEditor: React.FC<LoreEditorProps> = ({
 
                         <div>
                             <div className={styles.fieldLabel}>{t('lore.species', 'Species')}</div>
-                            <div style={{ color: '#d4c9a8', fontSize: '13px' }}>{character.species}</div>
+                            <div className={styles.fieldValue}>{character.species}</div>
                         </div>
 
                         <div>
                             <div className={styles.fieldLabel}>{t('lore.tags', 'Tags')}</div>
-                            <div style={{ color: '#8b734a', fontSize: '12px' }}>
+                            <div className={styles.fieldValueDim}>
                                 {character.tags?.join(', ') || '—'}
                             </div>
                         </div>
@@ -265,7 +265,7 @@ export const LoreEditor: React.FC<LoreEditorProps> = ({
                                     className={`${styles.tab} ${activeTab === tab.key ? styles.tabActive : ''}`}
                                     onClick={() => setActiveTab(tab.key)}
                                 >
-                                    {tab.icon} {tab.label}
+                                    <Icon name={tab.icon} size={18} /> {tab.label}
                                 </button>
                             ))}
                         </div>
@@ -494,7 +494,7 @@ const RelationshipsTab: React.FC<RelationshipsTabProps> = ({
                                     onClick={() => onDeleteRelationship(rel.id)}
                                     title={t('lore.removeRelationship', 'Remove')}
                                 >
-                                    ✖
+                                    ×
                                 </button>
                             </div>
                         );
@@ -558,7 +558,7 @@ const RelationshipsTab: React.FC<RelationshipsTabProps> = ({
                     <label htmlFor="addReciprocal">
                         {t('lore.addInverse', 'Add inverse relationship')}
                         {newRelTarget && targetName && (
-                            <span style={{ color: '#8b734a' }}>
+                            <span className={styles.reciprocalHint}>
                                 {' '}({targetName} → {characterName} as {t(`lore.relType.${inverseType}`, inverseType)})
                             </span>
                         )}
@@ -566,7 +566,7 @@ const RelationshipsTab: React.FC<RelationshipsTabProps> = ({
                 </div>
 
                 {addReciprocal && (
-                    <div style={{ marginBottom: '10px' }}>
+                    <div className={styles.reciprocalField}>
                         <div className={styles.fieldLabel}>{t('lore.inverseDescription', 'Inverse Description (optional)')}</div>
                         <input
                             type="text"
@@ -584,7 +584,7 @@ const RelationshipsTab: React.FC<RelationshipsTabProps> = ({
                         onClick={onAddRelationship}
                         disabled={!newRelTarget}
                     >
-                        ➕ {t('lore.addRelButton', 'Add Relationship')}
+                        {t('lore.addRelButton', 'Add Relationship')}
                     </button>
                 </div>
             </div>

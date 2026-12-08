@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { ShopDefinition, Location, useGameData } from '@wfrp/shared';
+import { ShopDefinition, Location, useGameData, Icon, IconName } from '@wfrp/shared';
 import { useTranslation } from 'react-i18next';
 import { ShopEditor } from './ShopEditor';
 import styles from './ShopConfigurator.module.css';
@@ -10,15 +10,15 @@ interface ShopConfiguratorProps {
     onClose: () => void;
 }
 
-const getCategoryIcon = (category: ShopDefinition['category']): string => {
+const getCategoryIcon = (category: ShopDefinition['category']): IconName => {
     switch (category) {
-        case 'weapon': return '⚔️';
-        case 'armor': return '🛡️';
-        case 'general': return '🏪';
-        case 'apothecary': return '⚗️';
-        case 'tavern': return '🍺';
-        case 'specialty': return '✨';
-        default: return '🏬';
+        case 'weapon': return 'item.weapon';
+        case 'armor': return 'item.armor';
+        case 'general': return 'action.shop';
+        case 'apothecary': return 'item.potion';
+        case 'tavern': return 'item.drink';
+        case 'specialty': return 'item.gem';
+        default: return 'item.bag';
     }
 };
 
@@ -126,8 +126,8 @@ export const ShopConfigurator: React.FC<ShopConfiguratorProps> = ({
             <div className={styles.overlay} onClick={handleClose} />
             <div className={styles.configurator}>
                 <div className={styles.header}>
-                    <h2>🏪 {t('shops.config.title', 'Shop Configuration')}</h2>
-                    <button className={styles.closeButton} onClick={handleClose}>
+                    <h2>{t('shops.config.title', 'Shop Configuration')}</h2>
+                    <button className={`wow-close ${styles.closeButton}`} onClick={handleClose}>
                         {t('common.close', 'Close')}
                     </button>
                 </div>
@@ -140,7 +140,7 @@ export const ShopConfigurator: React.FC<ShopConfiguratorProps> = ({
                                 className={styles.createButton}
                                 onClick={handleCreateNew}
                             >
-                                ➕ {t('shops.config.createNew', 'Create New')}
+                                {t('shops.config.createNew', 'Create New')}
                             </button>
 
                             <select
@@ -149,12 +149,12 @@ export const ShopConfigurator: React.FC<ShopConfiguratorProps> = ({
                                 onChange={(e) => setFilterCategory(e.target.value as ShopDefinition['category'] | 'all')}
                             >
                                 <option value="all">{t('shops.config.allCategories', 'All Categories')}</option>
-                                <option value="weapon">{getCategoryIcon('weapon')} {t('shops.categories.weapon', 'Weapon')}</option>
-                                <option value="armor">{getCategoryIcon('armor')} {t('shops.categories.armor', 'Armor')}</option>
-                                <option value="general">{getCategoryIcon('general')} {t('shops.categories.general', 'General')}</option>
-                                <option value="apothecary">{getCategoryIcon('apothecary')} {t('shops.categories.apothecary', 'Apothecary')}</option>
-                                <option value="tavern">{getCategoryIcon('tavern')} {t('shops.categories.tavern', 'Tavern')}</option>
-                                <option value="specialty">{getCategoryIcon('specialty')} {t('shops.categories.specialty', 'Specialty')}</option>
+                                <option value="weapon">{t('shops.categories.weapon', 'Weapon')}</option>
+                                <option value="armor">{t('shops.categories.armor', 'Armor')}</option>
+                                <option value="general">{t('shops.categories.general', 'General')}</option>
+                                <option value="apothecary">{t('shops.categories.apothecary', 'Apothecary')}</option>
+                                <option value="tavern">{t('shops.categories.tavern', 'Tavern')}</option>
+                                <option value="specialty">{t('shops.categories.specialty', 'Specialty')}</option>
                             </select>
                         </div>
 
@@ -166,7 +166,7 @@ export const ShopConfigurator: React.FC<ShopConfiguratorProps> = ({
                                     onClick={() => handleSelectShop(shop.id)}
                                 >
                                     <div className={styles.shopIcon}>
-                                        {getCategoryIcon(shop.category)}
+                                        <Icon name={getCategoryIcon(shop.category)} size={30} framed />
                                     </div>
                                     <div className={styles.shopInfo}>
                                         <div className={styles.shopName}>{shop.name}</div>

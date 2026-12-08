@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Quest, QuestStatus, Location } from '@wfrp/shared';
+import { Quest, QuestStatus, Location, Icon } from '@wfrp/shared';
 import styles from './QuestJournalViewer.module.css';
 
 interface QuestJournalViewerProps {
@@ -48,9 +48,10 @@ export const QuestJournalViewer: React.FC<QuestJournalViewerProps> = ({
 
     return (
         <div className={styles.questJournalViewer}>
+            <div className={styles.window}>
             <div className={styles.header}>
-                <h2>📋 Party Quest Journal (Read-Only)</h2>
-                <button className={styles.closeButton} onClick={onClose}>
+                <h2><Icon name="nav.quests" size={30} framed /> Party Quest Journal (Read-Only)</h2>
+                <button className={`wow-close ${styles.closeButton}`} onClick={onClose} aria-label="Close">
                     Close
                 </button>
             </div>
@@ -114,7 +115,7 @@ export const QuestJournalViewer: React.FC<QuestJournalViewerProps> = ({
                 <div className={styles.questDetailPanel}>
                     {!selectedQuest ? (
                         <div className={styles.emptyState}>
-                            <p>📜</p>
+                            <p><Icon name="nav.quests" size={48} /></p>
                             <p>Select a quest to view details</p>
                         </div>
                     ) : (
@@ -144,7 +145,7 @@ export const QuestJournalViewer: React.FC<QuestJournalViewerProps> = ({
                                                     </span>
                                                     {objective.locationId && (
                                                         <div className={styles.objectiveLocation}>
-                                                            📍 {getLocationName(objective.locationId)}
+                                                            <Icon name="nav.map" size={16} /> {getLocationName(objective.locationId)}
                                                         </div>
                                                     )}
                                                 </div>
@@ -156,6 +157,7 @@ export const QuestJournalViewer: React.FC<QuestJournalViewerProps> = ({
                         </div>
                     )}
                 </div>
+            </div>
             </div>
         </div>
     );

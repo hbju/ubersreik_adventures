@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { JournalEntry, Character } from '@wfrp/shared';
+import { JournalEntry, Character, Icon } from '@wfrp/shared';
 import styles from './JournalManager.module.css';
 
 interface JournalManagerProps {
@@ -140,8 +140,8 @@ export const JournalManager: React.FC<JournalManagerProps> = ({
       <div className={styles.overlay} onClick={onClose} />
       <div className={styles.journalManager}>
         <div className={styles.header}>
-          <h2>📜 Journal Manager</h2>
-          <button className={styles.closeButton} onClick={onClose}>
+          <h2><Icon name="nav.journal" size={30} framed /> Journal Manager</h2>
+          <button className={`wow-close ${styles.closeButton}`} onClick={onClose} aria-label="Close">
             Close
           </button>
         </div>
@@ -151,7 +151,7 @@ export const JournalManager: React.FC<JournalManagerProps> = ({
           <div className={styles.sidebar}>
             <div className={styles.sidebarHeader}>
               <button className={styles.createButton} onClick={handleCreateEntry}>
-                ➕ Create New Entry
+                <Icon name="action.write" size={16} /> Create New Entry
               </button>
             </div>
 
@@ -174,7 +174,7 @@ export const JournalManager: React.FC<JournalManagerProps> = ({
                 </div>
               ))}
               {journal.length === 0 && (
-                <div style={{ padding: '20px', textAlign: 'center', color: '#888' }}>
+                <div className={styles.emptyList}>
                   No entries yet. Create one to get started!
                 </div>
               )}
@@ -185,7 +185,8 @@ export const JournalManager: React.FC<JournalManagerProps> = ({
           <div className={styles.editor}>
             {editingEntry ? (
               <>
-                <div className={styles.formGroup}>
+                <div className={styles.page}>
+                <div className={`${styles.formGroup} ${styles.titleGroup}`}>
                   <label>Title</label>
                   <input
                     type="text"
@@ -195,7 +196,7 @@ export const JournalManager: React.FC<JournalManagerProps> = ({
                   />
                 </div>
 
-                <div className={styles.formGroup}>
+                <div className={`${styles.formGroup} ${styles.contentGroup}`}>
                   <label>Content</label>
                   <textarea
                     value={editingEntry.content}
@@ -232,6 +233,7 @@ export const JournalManager: React.FC<JournalManagerProps> = ({
                     )}
                   </div>
                 </div>
+                </div>
 
                 <div className={styles.sharingSection}>
                   <h3>Share With</h3>
@@ -265,11 +267,11 @@ export const JournalManager: React.FC<JournalManagerProps> = ({
 
                 <div className={styles.actions}>
                   <button className={styles.saveButton} onClick={handleSaveEntry}>
-                    💾 Save Entry
+                    Save Entry
                   </button>
                   {journal.some((e) => e.id === editingEntry.id) && (
                     <button className={styles.deleteButton} onClick={handleDeleteEntry}>
-                      🗑️ Delete
+                      Delete
                     </button>
                   )}
                 </div>

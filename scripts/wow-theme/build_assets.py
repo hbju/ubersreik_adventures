@@ -268,8 +268,13 @@ def build_icons() -> None:
     for wow_name in sorted(set(manifest.values())):
         src = src_dir / f"{wow_name}.png"
         if not src.exists():
-            missing.append(wow_name)
-            continue
+            # Not an item/spell icon: look through the other interface folders
+            # (e.g. buttons/ui-grouploot-dice-up).
+            found = sorted((RAW / "interface").glob(f"*/{wow_name}.png"))
+            if not found:
+                missing.append(wow_name)
+                continue
+            src = found[0]
         shutil.copyfile(src, icon_dir / f"{wow_name}.png")
     print(f"  {len(set(manifest.values())) - len(missing)} icons copied")
     if missing:

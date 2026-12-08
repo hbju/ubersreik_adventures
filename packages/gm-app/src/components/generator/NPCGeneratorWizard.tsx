@@ -11,6 +11,7 @@ import {
     Talent,
     calculateCharacteristicValue,
     speciesData,
+    Icon,
 } from '@wfrp/shared';
 import styles from './NPCGeneratorWizard.module.css';
 
@@ -235,8 +236,8 @@ const NPCGeneratorWizard: React.FC<NPCGeneratorWizardProps> = ({ onClose, onComp
     // ── Render: Origin step ──
     const renderOriginStep = () => (
         <div className={styles.originStep}>
-            <h3 style={{ color: '#d4af37', margin: 0 }}>Step 1: Origin</h3>
-            <p style={{ color: '#aaa', fontSize: '0.9rem' }}>
+            <h3 className={styles.stepTitle}>Step 1: Origin</h3>
+            <p className={styles.stepHint}>
                 Choose the NPC's species and name. Base characteristics will be randomly rolled.
             </p>
 
@@ -261,7 +262,7 @@ const NPCGeneratorWizard: React.FC<NPCGeneratorWizardProps> = ({ onClose, onComp
                     placeholder="Enter name or randomize..."
                 />
                 <button className={styles.randomizeBtn} onClick={handleRandomizeName}>
-                    🎲 Random
+                    <Icon name="action.roll" size={16} /> Random
                 </button>
             </div>
 
@@ -499,7 +500,7 @@ const NPCGeneratorWizard: React.FC<NPCGeneratorWizardProps> = ({ onClose, onComp
                     disabled={!selectedCareerId || !selectedCareerLevel || hasSimulated}
                     onClick={handleSimulateLevel}
                 >
-                    ⚔ Simulate Level
+                    Simulate Level
                 </button>
             </div>
 
@@ -603,7 +604,7 @@ const NPCGeneratorWizard: React.FC<NPCGeneratorWizardProps> = ({ onClose, onComp
                         {character ? `: ${character.name} (${character.species})` : ''}
                     </h2>
                     <div className={styles.headerRight}>
-                        <button className={styles.closeBtn} onClick={onClose}>✕ Close</button>
+                        <button className={`wow-close ${styles.closeBtn}`} onClick={onClose} title="Close">✕ Close</button>
                     </div>
                 </div>
 

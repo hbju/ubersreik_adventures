@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapData } from '@wfrp/shared';
+import { MapData, Icon } from '@wfrp/shared';
 import { useTranslation } from 'react-i18next';
 import styles from './MapSelector.module.css';
 
@@ -43,7 +43,7 @@ export const MapSelector: React.FC<MapSelectorProps> = ({
             <div className={styles.mapSelectorPanel} onClick={e => e.stopPropagation()}>
                 <div className={styles.header}>
                     <h2 className={styles.title}>{t('map.selector.title', 'Map Selector')}</h2>
-                    <button className={styles.closeButton} onClick={onClose}>×</button>
+                    <button className={`wow-close ${styles.closeButton}`} onClick={onClose} aria-label="Close">×</button>
                 </div>
 
                 {activeMap && (
@@ -78,16 +78,16 @@ export const MapSelector: React.FC<MapSelectorProps> = ({
                                     }}
                                 />
                             ) : (
-                                <div className={styles.mapThumbnailPlaceholder}>🗺️</div>
+                                <div className={styles.mapThumbnailPlaceholder}><Icon name="nav.map" size={56} /></div>
                             )}
                             <div className={styles.mapInfo}>
                                 <div className={styles.mapName}>{map.name}</div>
                                 <div className={styles.mapMeta}>
                                     <span className={styles.mapMetaItem}>
-                                        📍 {map.locations?.length || 0} {t('map.selector.locations', 'locations')}
+                                        <Icon name="nav.map" size={14} /> {map.locations?.length || 0} {t('map.selector.locations', 'locations')}
                                     </span>
                                     <span className={styles.mapMetaItem}>
-                                        📏 {map.gridSize}x {t('map.selector.scale', 'scale')}
+                                        {map.gridSize}x {t('map.selector.scale', 'scale')}
                                     </span>
                                 </div>
                                 {map.id === activeMapId ? (

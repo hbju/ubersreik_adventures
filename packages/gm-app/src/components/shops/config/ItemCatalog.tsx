@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { Item, Weapon, Armor, useGameData } from '@wfrp/shared';
+import { Item, Weapon, Armor, useGameData, Icon } from '@wfrp/shared';
+import { CoinPrice, iconForGear } from '../CoinPrice';
 import { useTranslation } from 'react-i18next';
 import styles from './ItemCatalog.module.css';
 
@@ -97,14 +98,6 @@ export const ItemCatalog: React.FC<ItemCatalogProps> = ({
         });
     }, [catalogItems, excludeItemIds, filterCategory, searchTerm]);
 
-    const getTypeIcon = (type: 'weapon' | 'armor' | 'item') => {
-        switch (type) {
-            case 'weapon': return '⚔️';
-            case 'armor': return '🛡️';
-            case 'item': return '📦';
-        }
-    };
-
     return (
         <div className={styles.catalogContainer}>
             <div className={styles.catalogHeader}>
@@ -144,11 +137,11 @@ export const ItemCatalog: React.FC<ItemCatalogProps> = ({
                     filteredItems.map(item => (
                         <div key={item.id} className={styles.catalogItem}>
                             <div className={styles.itemInfo}>
-                                <span className={styles.typeIcon}>{getTypeIcon(item.type)}</span>
+                                <span className={styles.typeIcon}><Icon name={iconForGear(item, item.type)} size={28} framed /></span>
                                 <div className={styles.itemDetails}>
                                     <span className={styles.itemName}>{item.name}</span>
                                     <span className={styles.itemMeta}>
-                                        {item.price} {item.availability && `• ${item.availability}`}
+                                        <CoinPrice price={item.price} /> {item.availability && `• ${item.availability}`}
                                     </span>
                                 </div>
                             </div>

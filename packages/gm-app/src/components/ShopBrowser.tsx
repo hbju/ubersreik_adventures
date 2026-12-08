@@ -6,7 +6,9 @@ import {
     formatPriceFromBrass,
     ShopDefinition,
     Character,
+    Icon,
 } from '@wfrp/shared';
+import { CoinPrice, iconForGear } from './shops/CoinPrice';
 import styles from './ShopBrowser.module.css';
 
 interface ShopBrowserProps {
@@ -57,10 +59,16 @@ export const ShopBrowser: React.FC<ShopBrowserProps> = ({
 
         return (
             <div key={item.instanceId} className={styles.shopItem}>
+                <Icon
+                    className={styles.itemIcon}
+                    name={iconForGear({ id: item.baseItemId, name: displayName }, item.baseItemType)}
+                    size={40}
+                    framed
+                />
                 <div className={styles.itemHeader}>
-                    <h3 className={styles.itemName}>{displayName}</h3>
+                    <h3 className={`${styles.itemName} ${(isGm || item.isIdentified) && item.modification !== 'standard' ? styles[item.modification] : ''}`}>{displayName}</h3>
                     <span className={styles.itemPrice}>
-                        {priceDisplay}
+                        <CoinPrice price={priceDisplay} />
                     </span>
                 </div>
 
@@ -109,7 +117,7 @@ export const ShopBrowser: React.FC<ShopBrowserProps> = ({
             <div className={styles.modal}>
                 <div className={styles.header}>
                     <h2 className={styles.title}>{shopName}</h2>
-                    <button className={styles.closeButton} onClick={onClose}>×</button>
+                    <button className={`wow-close ${styles.closeButton}`} onClick={onClose}>×</button>
                 </div>
 
                 <div className={styles.inventory}>

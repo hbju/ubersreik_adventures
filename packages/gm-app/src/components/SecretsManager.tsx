@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Character, KnowledgeEntry, CharacterLore, User } from '@wfrp/shared';
+import { Character, Icon, KnowledgeEntry, CharacterLore, User } from '@wfrp/shared';
 import styles from './SecretsManager.module.css';
 
 interface SecretsManagerProps {
@@ -182,7 +182,7 @@ export const SecretsManager: React.FC<SecretsManagerProps> = ({
             {/* GM Private Notes */}
             <div className={styles.section}>
                 <h4 className={styles.sectionTitle}>
-                    <span className={styles.lockIcon}>🔒</span>
+                    <span className={styles.lockIcon}><Icon name="action.locked" size={20} framed /></span>
                     GM Notes (Private)
                 </h4>
                 <textarea
@@ -197,7 +197,7 @@ export const SecretsManager: React.FC<SecretsManagerProps> = ({
             {/* Knowledge Entries */}
             <div className={styles.section}>
                 <h4 className={styles.sectionTitle}>
-                    <span className={styles.bookIcon}>📖</span>
+                    <span className={styles.bookIcon}><Icon name="item.book" size={20} framed /></span>
                     Knowledge & Secrets
                 </h4>
 
@@ -297,14 +297,14 @@ export const SecretsManager: React.FC<SecretsManagerProps> = ({
                                             disabled={playersWithCharacters.length === 0}
                                             title="Share with all players"
                                         >
-                                            👥 All
+                                            All
                                         </button>
                                         <button
                                             className={styles.quickBtn}
                                             onClick={() => handleMakePrivate(entry.id)}
                                             title="Make private (GM only)"
                                         >
-                                            🔒 Private
+                                            Private
                                         </button>
                                     </div>
                                 </div>
@@ -316,13 +316,13 @@ export const SecretsManager: React.FC<SecretsManagerProps> = ({
                                         onClick={() => startEditing(entry)}
                                         disabled={editingEntryId === entry.id}
                                     >
-                                        ✏️ Edit
+                                        Edit
                                     </button>
                                     <button
                                         className={styles.deleteBtn}
                                         onClick={() => handleDeleteEntry(entry.id)}
                                     >
-                                        🗑️ Delete
+                                        Delete
                                     </button>
                                 </div>
                             </div>
@@ -335,7 +335,7 @@ export const SecretsManager: React.FC<SecretsManagerProps> = ({
             {character.userId && (
                 <div className={styles.section}>
                     <h4 className={styles.sectionTitle}>
-                        <span className={styles.noteIcon}>📝</span>
+                        <span className={styles.noteIcon}><Icon name="action.write" size={20} framed /></span>
                         Player's Notes
                     </h4>
                     <div className={styles.playerNotesDisplay}>

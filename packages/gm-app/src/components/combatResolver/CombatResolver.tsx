@@ -26,6 +26,7 @@ import {
     Talent,
     QueuedRoll,
     normalizeArmorLocations,
+    Icon,
 } from '@wfrp/shared';
 
 import CharacterSelector from './CharacterSelector';
@@ -471,7 +472,7 @@ const CombatResolver: React.FC<CombatResolverProps> = ({
 
     return (
         <div className={styles.resolverContainer}>
-            <button className={styles.closeButton} onClick={onClose}>×</button>
+            <button className={`wow-close ${styles.closeButton}`} onClick={onClose} title="Close">×</button>
 
             <div className={styles.headerBar}>
                 <h2>Opposed Test Resolver</h2>
@@ -482,7 +483,10 @@ const CombatResolver: React.FC<CombatResolverProps> = ({
                         onChange={(e) => setIsCombatMode(e.target.checked)}
                     />
                     <span className={styles.toggleSlider}></span>
-                    <span className={styles.modeLabel}>{isCombatMode ? '⚔️ Combat Mode' : '🎲 Skill Mode'}</span>
+                    <span className={styles.modeLabel}>
+                        <Icon name={isCombatMode ? 'action.attack' : 'action.roll'} size={20} framed />
+                        {isCombatMode ? 'Combat Mode' : 'Skill Mode'}
+                    </span>
                 </label>
             </div>
 
@@ -537,20 +541,20 @@ const CombatResolver: React.FC<CombatResolverProps> = ({
                         <div className={styles.criticalSection}>
                             {result.attackerCritical && (
                                 <button className={styles.criticalButton} onClick={() => result.hitLocation && result.damageDealt !== undefined && setShowCriticalModal({ location: result.hitLocation, wounds: result.damageDealt })}>
-                                    🎯 Attacker Critical!
+                                    <Icon name="stat.wounds" size={18} framed /> Attacker Critical!
                                 </button>
                             )}
                             {result.attackerFumble && (
                                 <button className={styles.fumbleBadge} onClick={() => setShowFumbleModal(result.attackerCritRoll || -1)}>
-                                    💀 Attacker Fumble!
+                                    <Icon name="stat.death" size={18} framed /> Attacker Fumble!
                                 </button>
                             )}
                             {result.defenderCritical && (
-                                <span className={styles.criticalBadge}>🛡️ Defender Critical!</span>
+                                <span className={styles.criticalBadge}><Icon name="action.defend" size={18} framed /> Defender Critical!</span>
                             )}
                             {result.defenderFumble && (
                                 <button className={styles.fumbleBadge} onClick={() => setShowFumbleModal(result.defenderCritRoll || -1)}>
-                                    💀 Defender Fumble!
+                                    <Icon name="stat.death" size={18} framed /> Defender Fumble!
                                 </button>
                             )}
                         </div>

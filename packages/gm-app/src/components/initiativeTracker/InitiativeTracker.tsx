@@ -10,7 +10,9 @@ import {
     Character,
     RequestConditionTestMessage,
     calculateSkillValue,
-    useGameData
+    useGameData,
+    Icon,
+    iconForCondition
 } from '@wfrp/shared';
 import styles from './InitiativeTracker.module.css';
 
@@ -245,15 +247,15 @@ const InitiativeTracker: React.FC<InitiativeTrackerProps> = ({
                 <div className={styles.advantageDisplay}>
                     {advantages && (
                         <div className={styles.advantageControls}>
-                            <span> Player Adv. : {advantages.playerAdvantage} </span>
-                            <span> Enemy Adv. : {advantages.enemyAdvantage} </span>
-                            <span>
-                                <button onClick={() => handleAdvantageChange(-1, advantages, 'player')} className={styles.advantageBtn}>-</button>
-                                <button onClick={() => handleAdvantageChange(1, advantages, 'player')} className={styles.advantageBtn}>+</button>
+                            <span className={styles.advantageLabel}> Player Adv. : <strong className={styles.advantageValue}>{advantages.playerAdvantage}</strong> </span>
+                            <span className={styles.advantageLabel}> Enemy Adv. : <strong className={styles.advantageValue}>{advantages.enemyAdvantage}</strong> </span>
+                            <span className={styles.advantageSteppers}>
+                                <button onClick={() => handleAdvantageChange(-1, advantages, 'player')} className={`${styles.advantageBtn} ${styles.minus}`}>-</button>
+                                <button onClick={() => handleAdvantageChange(1, advantages, 'player')} className={`${styles.advantageBtn} ${styles.plus}`}>+</button>
                             </span>
-                            <span>
-                                <button onClick={() => handleAdvantageChange(-1, advantages, 'enemy')} className={styles.advantageBtn}>-</button>
-                                <button onClick={() => handleAdvantageChange(1, advantages, 'enemy')} className={styles.advantageBtn}>+</button>
+                            <span className={styles.advantageSteppers}>
+                                <button onClick={() => handleAdvantageChange(-1, advantages, 'enemy')} className={`${styles.advantageBtn} ${styles.minus}`}>-</button>
+                                <button onClick={() => handleAdvantageChange(1, advantages, 'enemy')} className={`${styles.advantageBtn} ${styles.plus}`}>+</button>
                             </span>
                         </div>
                     )}
@@ -262,12 +264,19 @@ const InitiativeTracker: React.FC<InitiativeTrackerProps> = ({
                     {combatants.map(c => {
                         const conditionCounts = getConditionCounts(c.conditions || []);
                         const isExpanded = expandedCombatantId === c.id;
+                        const woundsRatio = c.maxWounds > 0 ? Math.max(0, Math.min(1, c.currentWounds / c.maxWounds)) : 0;
+                        const woundsClass = woundsRatio > 0.66 ? styles.healthy : woundsRatio > 0.33 ? styles.injured : styles.critical;
 
                         return (
-                            <li key={c.id} className={c.id === currentTurnId ? styles.activeTurn : ''}>
+                            <li key={c.id} className={`${c.id === currentTurnId ? styles.activeTurn : ''} ${c.isPlayer ? styles.isPlayer : styles.isEnemy} ${c.currentWounds <= 0 ? styles.isDown : ''}`}>
                                 <div className={styles.combatantRow}>
                                     <span className={styles.initiative}>{c.initiative ?? '-'}</span>
-                                    <span className={styles.name}>{c.name}</span>
+                                    <div className={styles.unit}>
+                                        <span className={styles.name} title={c.name}>{c.name}</span>
+                                        <div className={styles.woundsBar}>
+                                            <div className={`${styles.woundsFill} ${woundsClass}`} style={{ width: `${woundsRatio * 100}%` }} />
+                                        </div>
+                                    </div>
                                     <div className={styles.wounds}>
                                         <input
                                             type="number"
@@ -293,6 +302,7 @@ const InitiativeTracker: React.FC<InitiativeTrackerProps> = ({
                                                 className={styles.conditionBadge}
                                                 title={getConditionDescription(condId)}
                                             >
+                                                <Icon name={iconForCondition(condId)} size={14} />
                                                 {getConditionName(condId)}{count > 1 ? ` (${count})` : ''}
                                             </span>
                                         ))}
@@ -328,6 +338,7 @@ const InitiativeTracker: React.FC<InitiativeTrackerProps> = ({
                                                 <div className={styles.activeConditionsList}>
                                                     {(c.conditions || []).map((condId, index) => (
                                                         <div key={`${condId}-${index}`} className={styles.activeConditionItem}>
+                                                            <Icon name={iconForCondition(condId)} size={18} framed />
                                                             <span
                                                                 className={styles.conditionText}
                                                                 title={getConditionDescription(condId)}
@@ -336,7 +347,7 @@ const InitiativeTracker: React.FC<InitiativeTrackerProps> = ({
                                                             </span>
                                                             <button
                                                                 onClick={() => handleRemoveCondition(c.id, condId, index)}
-                                                                className={styles.removeConditionBtn}
+                                                                className={`wow-close ${styles.removeConditionBtn}`}
                                                                 title="Remove condition"
                                                             >
                                                                 ✕

@@ -10,7 +10,7 @@ interface LocationInfoPanelProps {
 const LocationInfoPanel: React.FC<LocationInfoPanelProps> = ({ location, onClose }) => {
   return (
     <div className={styles.panel}>
-        <button className={styles.closeButton} onClick={onClose}>
+        <button className={`wow-close ${styles.closeButton}`} onClick={onClose} aria-label="Close">
             &times;
         </button>
         <img src={location.image} alt={location.name} className={styles.locationImage} />

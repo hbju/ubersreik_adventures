@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAudio } from '../../context/AudioContext';
-import { AudioTrack, Playlist } from '@wfrp/shared';
+import { AudioTrack, Playlist, Icon } from '@wfrp/shared';
 import styles from './LibraryManager.module.css';
 
 interface LibraryManagerProps {
@@ -224,25 +224,27 @@ export const LibraryManager: React.FC<LibraryManagerProps> = ({ onClose }) => {
                 {/* Header */}
                 <div className={styles.header}>
                     <h2 className={styles.title}>
-                        🎵 {t('audio.libraryManager', 'Music Library')}
+                        <Icon name="gm.audio" size={30} framed /> {t('audio.libraryManager', 'Music Library')}
                     </h2>
                     <div className={styles.headerActions}>
                         <button
                             className={styles.actionButton}
                             onClick={handleRescan}
                             disabled={isLoading}
+                            title={t('audio.rescan', 'Rescan')}
                         >
-                            🔄
+                            ↻
                         </button>
                         <button
                             className={`${styles.actionButton} ${styles.primary}`}
                             onClick={() => scanDirectory()}
                             disabled={isLoading}
+                            title={t('audio.selectFolder', 'Select Folder')}
                         >
-                            📁
+                            <Icon name="item.bag" size={20} />
                         </button>
                         <button
-                            className={styles.closeButton}
+                            className={`wow-close ${styles.closeButton}`}
                             onClick={onClose}
                         >
                             ✕
@@ -278,7 +280,7 @@ export const LibraryManager: React.FC<LibraryManagerProps> = ({ onClose }) => {
                                     </div>
                                 ))}
                                 {allTags.length === 0 && (
-                                    <div style={{ color: '#666', fontSize: 12, padding: 8 }}>
+                                    <div className={styles.noTags}>
                                         {t('audio.noTagsYet', 'No tags yet')}
                                     </div>
                                 )}
@@ -314,7 +316,7 @@ export const LibraryManager: React.FC<LibraryManagerProps> = ({ onClose }) => {
                                         setShowTagModal(true);
                                     }}
                                 >
-                                    🏷️ {t('audio.addTags', 'Add Tags')}
+                                    {t('audio.addTags', 'Add Tags')}
                                 </button>
                                 <select
                                     className={styles.playlistSelect}
@@ -333,7 +335,7 @@ export const LibraryManager: React.FC<LibraryManagerProps> = ({ onClose }) => {
                                         if (playlistId) handleAddToPlaylist(playlistId);
                                     }}
                                 >
-                                    ➕ {t('audio.addToPlaylist', 'Add to Playlist')}
+                                    + {t('audio.addToPlaylist', 'Add to Playlist')}
                                 </button>
                             </div>
                         </div>
@@ -342,7 +344,7 @@ export const LibraryManager: React.FC<LibraryManagerProps> = ({ onClose }) => {
                         <div className={styles.tableContainer}>
                             {library.tracks.length === 0 ? (
                                 <div className={styles.emptyState}>
-                                    <div className={styles.emptyIcon}>🎶</div>
+                                    <div className={styles.emptyIcon}><Icon name="gm.audio" size={56} framed /></div>
                                     <div className={styles.emptyTitle}>
                                         {t('audio.noTracksTitle', 'No Music Files Found')}
                                     </div>
@@ -353,7 +355,7 @@ export const LibraryManager: React.FC<LibraryManagerProps> = ({ onClose }) => {
                                         className={`${styles.actionButton} ${styles.primary}`}
                                         onClick={() => scanDirectory()}
                                     >
-                                        📁 {t('audio.selectFolder', 'Select Folder')}
+                                        {t('audio.selectFolder', 'Select Folder')}
                                     </button>
                                 </div>
                             ) : (
@@ -423,7 +425,7 @@ export const LibraryManager: React.FC<LibraryManagerProps> = ({ onClose }) => {
                                                                 onClick={() => handleRemoveFromPlaylist(track.id)}
                                                                 title={t('audio.removeFromPlaylist', 'Remove from playlist')}
                                                             >
-                                                                ➖
+                                                                −
                                                             </button>
                                                         )}
                                                         <button
@@ -431,7 +433,7 @@ export const LibraryManager: React.FC<LibraryManagerProps> = ({ onClose }) => {
                                                             onClick={() => handleDeleteTrack(track.id)}
                                                             title={t('audio.remove', 'Remove')}
                                                         >
-                                                            🗑️
+                                                            ×
                                                         </button>
                                                     </div>
                                                 </td>
@@ -452,8 +454,8 @@ export const LibraryManager: React.FC<LibraryManagerProps> = ({ onClose }) => {
                                     selected: selectedTrackIds.size,
                                 })}
                                 {library.rootPath && (
-                                    <span style={{ marginLeft: 16, color: '#666' }}>
-                                        📁 {library.rootPath}
+                                    <span className={styles.rootPath}>
+                                        {library.rootPath}
                                     </span>
                                 )}
                             </div>
@@ -473,7 +475,7 @@ export const LibraryManager: React.FC<LibraryManagerProps> = ({ onClose }) => {
                                 className={`${styles.playlistItem} ${!selectedPlaylistId ? styles.selected : ''}`}
                                 onClick={() => setSelectedPlaylistId(null)}
                             >
-                                <span className={styles.playlistIcon}>📚</span>
+                                <span className={styles.playlistIcon}><Icon name="nav.codex" size={20} framed /></span>
                                 <span className={styles.playlistName}>
                                     {t('audio.allTracks', 'All Tracks')}
                                 </span>
@@ -484,7 +486,7 @@ export const LibraryManager: React.FC<LibraryManagerProps> = ({ onClose }) => {
                                     className={`${styles.playlistItem} ${selectedPlaylistId === playlist.id ? styles.selected : ''}`}
                                     onClick={() => setSelectedPlaylistId(playlist.id)}
                                 >
-                                    <span className={styles.playlistIcon}>📋</span>
+                                    <span className={styles.playlistIcon}><Icon name="item.scroll" size={20} framed /></span>
                                     <span className={styles.playlistName}>{playlist.name}</span>
                                     <div className={styles.playlistActions}>
                                         <button
@@ -495,7 +497,7 @@ export const LibraryManager: React.FC<LibraryManagerProps> = ({ onClose }) => {
                                             }}
                                             title={t('audio.editPlaylist', 'Edit')}
                                         >
-                                            ✏️
+                                            <Icon name="action.write" size={18} framed />
                                         </button>
                                         <button
                                             className={styles.playlistActionBtn}
@@ -505,7 +507,7 @@ export const LibraryManager: React.FC<LibraryManagerProps> = ({ onClose }) => {
                                             }}
                                             title={t('audio.deletePlaylist', 'Delete')}
                                         >
-                                            🗑️
+                                            ×
                                         </button>
                                     </div>
                                 </div>
@@ -626,7 +628,7 @@ export const LibraryManager: React.FC<LibraryManagerProps> = ({ onClose }) => {
                                 />
                             </div>
                             {showPlaylistModal === 'create' && selectedTrackIds.size > 0 && (
-                                <div style={{ fontSize: 12, color: '#888' }}>
+                                <div className={styles.modalNote}>
                                     {t('audio.willAddTracks', '{{count}} tracks will be added to this playlist', {
                                         count: selectedTrackIds.size,
                                     })}

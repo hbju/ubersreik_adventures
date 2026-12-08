@@ -6,7 +6,11 @@ import {
     useGameData,
     calculateCharacteristicValue,
     QualityTooltip,
-    calculateSkillValue
+    calculateSkillValue,
+    Icon,
+    iconForWeapon,
+    iconForSkill,
+    iconForCharacteristic
 } from '@wfrp/shared';
 import styles from './MinionSheet.module.css';
 
@@ -165,6 +169,11 @@ const MinionSheet: React.FC<MinionSheetProps> = ({
         });
     };
 
+    const woundsRatio = character.status.wounds.max > 0
+        ? Math.max(0, Math.min(1, character.status.wounds.current / character.status.wounds.max))
+        : 0;
+    const woundsClass = woundsRatio > 0.66 ? styles.healthy : woundsRatio > 0.33 ? styles.injured : styles.critical;
+
     const handleCharacteristicClick = (charKey: string, value: number) => {
         const charNames: Record<string, string> = {
             ws: 'Weapon Skill',
@@ -205,7 +214,7 @@ const MinionSheet: React.FC<MinionSheetProps> = ({
                         Full View
                     </button>
                     <button
-                        className={styles.closeButton}
+                        className={`wow-close ${styles.closeButton}`}
                         onClick={onClose}
                         title="Close"
                     >
@@ -219,7 +228,7 @@ const MinionSheet: React.FC<MinionSheetProps> = ({
                 <div className={styles.woundsControl}>
                     <span className={styles.statLabel}>Wounds:</span>
                     <button
-                        className={styles.woundButton}
+                        className={`${styles.woundButton} ${styles.minus}`}
                         onClick={() => handleWoundsChange(-1)}
                     >
                         −
@@ -228,11 +237,14 @@ const MinionSheet: React.FC<MinionSheetProps> = ({
                         {character.status.wounds.current}/{character.status.wounds.max}
                     </span>
                     <button
-                        className={styles.woundButton}
+                        className={`${styles.woundButton} ${styles.plus}`}
                         onClick={() => handleWoundsChange(1)}
                     >
                         +
                     </button>
+                </div>
+                <div className={styles.woundsBar}>
+                    <div className={`${styles.woundsFill} ${woundsClass}`} style={{ width: `${woundsRatio * 100}%` }} />
                 </div>
                 <div className={styles.quickStat}>
                     <span className={styles.statLabel}>Init:</span>
@@ -254,6 +266,7 @@ const MinionSheet: React.FC<MinionSheetProps> = ({
                             className={styles.charButton}
                             onClick={() => handleCharacteristicClick(charKey, value)}
                         >
+                            <Icon name={iconForCharacteristic(charKey)} size={20} framed />
                             <span className={styles.charLabel}>{charKey.toUpperCase()}</span>
                             <span className={styles.charValue}>{value}</span>
                         </button>
@@ -274,6 +287,7 @@ const MinionSheet: React.FC<MinionSheetProps> = ({
                                 className={styles.attackButton}
                                 onClick={() => handleWeaponClick(weapon)}
                             >
+                                <Icon name={iconForWeapon(weapon)} size={22} framed />
                                 <span className={styles.weaponName}>{weapon.name}</span>
                                 <span className={styles.weaponSkill}>{getWeaponSkillValue(weapon)}%</span>
                                 <span className={styles.weaponDamage}>Dmg: {getWeaponDamage(weapon)}</span>
@@ -286,6 +300,7 @@ const MinionSheet: React.FC<MinionSheetProps> = ({
                         className={styles.attackButton}
                         onClick={() => onSkillClick?.('melee', 'Punch (Melee)', calculateCharacteristicValue(character.characteristics.ws))}
                     >
+                        <Icon name="weapon.unarmed" size={22} framed />
                         <span className={styles.weaponName}>Punch</span>
                         <span className={styles.weaponSkill}>{ character.skills.find(s => s.id === 'melee_brawling') ?
                             calculateSkillValue(character.skills.find(s => s.id === 'melee_brawling')!, character) : calculateCharacteristicValue(character.characteristics.ws)
@@ -311,13 +326,13 @@ const MinionSheet: React.FC<MinionSheetProps> = ({
                             className={styles.defenceButton}
                             onClick={() => onSkillClick?.('dodge', 'Dodge', getDodgeValue())}
                         >
-                            Dodge: {getDodgeValue()}%
+                            <Icon name="action.dodge" size={18} /> Dodge: {getDodgeValue()}%
                         </button>
                         <button
                             className={styles.defenceButton}
                             onClick={() => onSkillClick?.('melee', 'Parry', getParryValue())}
                         >
-                            Parry: {getParryValue()}%
+                            <Icon name="action.parry" size={18} /> Parry: {getParryValue()}%
                         </button>
                     </div>
                 </div>
@@ -339,7 +354,9 @@ const MinionSheet: React.FC<MinionSheetProps> = ({
                             className={styles.skillItem}
                             onClick={() => onSkillClick?.(skill.id, skill.name, calculateSkillValue(skill, character))}
                         >
-                            {skill.name}: {calculateSkillValue(skill, character)}%
+                            <Icon name={iconForSkill(skill.id)} size={18} framed />
+                            <span className={styles.skillItemName}>{skill.name}:</span>
+                            <span className={styles.skillItemValue}>{calculateSkillValue(skill, character)}%</span>
                         </button>
                     ))}
                     {Object.keys(character.talents).length === 0 && notableSkills.length === 0 && (

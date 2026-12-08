@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { Armor, Weapon, Item, useGameData } from '@wfrp/shared';
+import { Armor, Weapon, Item, useGameData, Icon } from '@wfrp/shared';
+import { CoinPrice, iconForGear } from './shops/CoinPrice';
 import styles from './ItemSelectorModal.module.css'; // Reuse styles for now
 
 type ShopItem = (Armor | Weapon | Item) & { category: 'armor' | 'weapon' | 'item' };
@@ -44,10 +45,10 @@ export const ItemSelectorModal: React.FC<ItemSelectorModalProps> = ({ onClose, o
 
     return (
         <div className={styles.modalBackdrop} onClick={onClose}>
-            <div className={styles.modalContent} onClick={(e) => e.stopPropagation()} style={{ maxWidth: '800px' }}>
+            <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
                 <div className={styles.header}>
                     <h2>Select Item</h2>
-                    <button className={styles.closeButton} onClick={onClose}>&times;</button>
+                    <button className={`wow-close ${styles.closeButton}`} onClick={onClose}>&times;</button>
                 </div>
 
                 <div className={styles.controls}>
@@ -90,7 +91,7 @@ export const ItemSelectorModal: React.FC<ItemSelectorModalProps> = ({ onClose, o
                     </div>
                 </div>
 
-                <div className={styles.mainLayout} style={{ gridTemplateColumns: '1fr' }}>
+                <div className={styles.mainLayout}>
                     <div className={styles.itemsPanel}>
                         <div className={styles.itemsList}>
                             {filteredItems.length === 0 ? (
@@ -101,12 +102,12 @@ export const ItemSelectorModal: React.FC<ItemSelectorModalProps> = ({ onClose, o
                                         key={item.id}
                                         className={styles.itemCard}
                                         onClick={() => onSelect(item)}
-                                        style={{ cursor: 'pointer' }}
                                     >
+                                        <Icon name={iconForGear(item, item.category)} size={34} framed />
                                         <div className={styles.itemInfo}>
                                             <div className={styles.itemHeader}>
                                                 <span className={styles.itemName}>{item.name}</span>
-                                                <span className={styles.itemPrice}>{item.price}</span>
+                                                <span className={styles.itemPrice}><CoinPrice price={item.price} /></span>
                                             </div>
                                             <div className={styles.itemMeta}>
                                                 <span className={styles.itemCategory}>{item.category}</span>

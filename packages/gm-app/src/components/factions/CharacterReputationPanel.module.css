@@ -1,244 +1,267 @@
+/* Reputation panel: a dark window over the map. Each faction is a stone card
+   with a Classic reputation bar and the GM's controls under it. */
+
+.overlay {
+  position: fixed;
+  inset: 0 0 var(--gm-footer, 54px) 0;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1009;
+}
+
 .panel {
   position: fixed;
-  top: 50%;
+  top: calc((100vh - var(--gm-footer, 54px)) / 2);
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 95%;
-  max-width: 1400px;
-  height: 85vh;
-  background: linear-gradient(135deg, #2c1810 0%, #3e2723 100%);
-  border: 3px solid #8b6914;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+  width: min(1400px, 95vw);
+  height: min(900px, calc(100vh - var(--gm-footer, 54px) - 36px));
+  box-sizing: border-box;
+  border: 12px solid transparent;
+  border-image: var(--skin-dialog);
+  filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.9));
   display: flex;
   flex-direction: column;
   z-index: 1010;
-  color: #d4af37;
-  font-family: 'Cinzel', serif;
+  color: var(--c-text);
+  font-family: var(--font-ui);
 }
 
 .header {
+  position: relative;
+  flex: none;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  padding: 15px 25px;
-  background: rgba(0, 0, 0, 0.3);
-  border-bottom: 2px solid #8b6914;
+  padding: 6px 40px 0;
+  border-bottom: 1px solid #000;
+  box-shadow: 0 1px 0 rgba(160, 150, 130, 0.25);
 }
 
 .header h2 {
-  margin: 0;
-  color: #d4af37;
-  font-size: 24px;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--c-gold);
+  text-shadow: var(--shadow-text);
 }
 
 .headerActions {
   display: flex;
-  gap: 10px;
-  align-items: center;
+  align-items: flex-end;
+  gap: 2px;
+  align-self: flex-start;
+  margin-left: -32px;
 }
 
+/* View switch: Classic tabs sitting on the header rule. */
 .viewButton {
-  background: rgba(0, 0, 0, 0.4);
-  color: #888;
-  border: 2px solid #555;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: all 0.2s;
+  min-width: 96px;
+  min-height: 0;
+  padding: 6px 16px 5px;
+  border: 1px solid #000;
+  border-bottom: 0;
+  border-image: none;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, #2b2620, #14110e);
+  box-shadow: inset 0 0 0 1px rgba(150, 140, 120, 0.3);
+  color: var(--c-text-dim);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  text-shadow: var(--shadow-text);
+  filter: none;
+  transition: color 0.12s, background 0.12s;
 }
 
 .viewButton:hover {
-  background: rgba(139, 105, 20, 0.2);
-  border-color: #8b6914;
-  color: #d4af37;
+  color: #fff;
+  background: linear-gradient(180deg, #3a332a, #1a1612);
+  filter: none;
 }
 
 .viewButton.active {
-  background: rgba(139, 105, 20, 0.3);
-  border-color: #d4af37;
-  color: #d4af37;
+  color: var(--c-gold);
+  background: linear-gradient(180deg, #5a4a2c, #26201a);
+  box-shadow: inset 0 0 0 1px rgba(255, 209, 0, 0.45), 0 -2px 8px rgba(255, 196, 60, 0.18);
 }
 
 .closeButton {
-  background: #8b0000;
-  color: #fff;
-  border: 2px solid #660000;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: all 0.2s;
-  margin-left: 10px;
-}
-
-.closeButton:hover {
-  background: #a00000;
-  transform: scale(1.05);
+  position: absolute;
+  top: 2px;
+  right: 2px;
 }
 
 .content {
   flex: 1;
-  overflow: hidden;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 20px;
+  gap: 10px;
+  padding: 10px 8px 8px;
 }
 
+/* ---- Character bar ---------------------------------------------------------- */
+
 .characterSelector {
+  flex: none;
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 15px;
-  background: rgba(0, 0, 0, 0.3);
-  border-radius: 8px;
-  margin-bottom: 20px;
+  gap: 12px;
+  padding: 4px 10px;
+  border: 5px solid transparent;
+  border-image: var(--skin-panel-slate);
 }
 
 .characterSelector label {
-  font-weight: bold;
-  color: #d4af37;
+  color: var(--c-gold);
+  text-shadow: var(--shadow-text);
 }
 
 .characterSelector select {
-  padding: 10px 15px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 2px solid #8b6914;
-  border-radius: 6px;
-  color: #d4af37;
-  font-family: inherit;
-  font-size: 14px;
-  min-width: 200px;
+  min-width: 220px;
 }
 
 .quickActions {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   margin-left: auto;
 }
 
 .revealButton {
-  background: #2d5016;
-  color: #d4af37;
-  border: 2px solid #3d6f1f;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: all 0.2s;
-}
-
-.revealButton:hover {
-  background: #3d6f1f;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .resetButton {
-  background: rgba(139, 105, 20, 0.3);
-  color: #d4af37;
-  border: 2px solid #8b6914;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: all 0.2s;
+  filter: grayscale(1) brightness(1.15);
 }
 
-.resetButton:hover {
-  background: rgba(139, 105, 20, 0.5);
-}
+/* ---- Faction cards ---------------------------------------------------------- */
 
 .factionsList {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
-  gap: 15px;
-  padding-right: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  align-content: start;
+  gap: 8px;
+  padding-right: 4px;
 }
 
 .factionCard {
-  background: rgba(0, 0, 0, 0.3);
-  border: 2px solid #8b6914;
-  border-radius: 8px;
-  padding: 15px;
-  transition: all 0.2s;
-}
-
-.factionCard:hover {
-  border-color: #d4af37;
-  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+  padding: 6px 8px 8px;
+  border: 5px solid transparent;
+  border-image: var(--skin-panel-slate);
 }
 
 .factionHeader {
   display: flex;
   align-items: center;
-  margin-bottom: 15px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #555;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #000;
+  box-shadow: 0 1px 0 rgba(160, 150, 130, 0.2);
 }
 
 .factionIcon {
-  font-size: 32px;
-  margin-right: 12px;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
 }
 
 .factionIconImage {
   width: 40px;
   height: 40px;
-  border-radius: 20px;
+  box-sizing: border-box;
+  border-radius: 3px;
   object-fit: cover;
+  border: 1px solid #000;
+  box-shadow: 0 0 0 1px rgba(150, 140, 120, 0.6), 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
 .factionInfo {
   flex: 1;
+  min-width: 0;
 }
 
 .factionName {
-  font-weight: bold;
-  color: #d4af37;
-  font-size: 16px;
+  font-size: 1.02rem;
+  line-height: 1.15;
+  color: var(--c-gold);
+  text-shadow: var(--shadow-text);
 }
 
 .factionCategory {
-  font-size: 12px;
-  color: #888;
+  font-size: 0.78rem;
+  color: var(--c-text-dim);
 }
 
+/* Standing: the bar carries the level name, the number sits beside it. */
 .reputationBadge {
-  padding: 8px 12px;
-  border-radius: 6px;
-  font-weight: bold;
-  font-size: 18px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  min-width: 80px;
+  gap: 8px;
+  flex: none;
+  --bar-color: var(--c-gold);
 }
 
-.reputationLabel {
-  font-size: 10px;
-  margin-top: 2px;
-  opacity: 0.8;
+.reputationBadge[data-tier='hostile'],
+.reputationCell[data-tier='hostile'] { --bar-color: var(--c-bad); }
+.reputationBadge[data-tier='wary'],
+.reputationCell[data-tier='wary'] { --bar-color: var(--c-warn); }
+.reputationBadge[data-tier='neutral'],
+.reputationCell[data-tier='neutral'] { --bar-color: var(--c-gold); }
+.reputationBadge[data-tier='friendly'],
+.reputationCell[data-tier='friendly'] { --bar-color: var(--c-good); }
+.reputationBadge[data-tier='trusted'],
+.reputationCell[data-tier='trusted'] { --bar-color: var(--c-good); }
+.reputationBadge[data-tier='champion'],
+.reputationCell[data-tier='champion'] { --bar-color: var(--c-info); }
+
+.standingBar {
+  width: 150px;
+  height: 18px;
+}
+
+.reputationBadge .reputationLabel {
+  font-size: 0.78rem;
+  line-height: 16px;
+}
+
+.standingValue {
+  min-width: 38px;
+  font-size: 1.05rem;
+  text-align: right;
+  color: #fff;
+  text-shadow: var(--shadow-text);
 }
 
 .factionControls {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .controlGroup {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  gap: 8px;
 }
 
 .controlGroup label {
-  font-size: 12px;
-  color: #888;
-  font-weight: bold;
+  font-size: 0.8rem;
+  color: var(--c-text-dim);
 }
 
 .sliderContainer {
@@ -247,106 +270,117 @@
   gap: 10px;
 }
 
-.sliderContainer input[type="range"] {
+.sliderContainer input[type='range'] {
   flex: 1;
+  min-width: 0;
   -webkit-appearance: none;
   appearance: none;
-  height: 8px;
-  background: linear-gradient(to right, #8b0000, #eab308, #22c55e);
-  border-radius: 4px;
-  cursor: pointer;
+  height: 16px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
-.sliderContainer input[type="range"]::-webkit-slider-thumb {
+.sliderContainer input[type='range']::-webkit-slider-runnable-track {
+  height: 6px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid #000;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(160, 150, 130, 0.45);
+}
+
+.sliderContainer input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
+  width: 12px;
   height: 18px;
-  background: #d4af37;
-  border: 2px solid #8b6914;
-  border-radius: 50%;
-  cursor: pointer;
+  margin-top: -7px;
+  background: linear-gradient(90deg, var(--c-gold-dim), var(--c-gold-soft) 45%, var(--c-gold-dim));
+  border: 1px solid #000;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  cursor: var(--cursor-pointer);
 }
 
 .numberInput {
-  width: 60px;
-  padding: 6px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 2px solid #8b6914;
-  border-radius: 4px;
-  color: #d4af37;
+  width: 64px;
+  padding: 3px 4px;
   text-align: center;
-  font-weight: bold;
 }
 
+/* Knowledge level: a three-way switch. */
 .knowledgeButtons {
   display: flex;
-  gap: 8px;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #000;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 1px rgba(150, 140, 120, 0.4);
 }
 
 .knowledgeButton {
   flex: 1;
-  padding: 8px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 2px solid #555;
-  border-radius: 4px;
-  color: #888;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: bold;
-  transition: all 0.2s;
+  min-height: 0;
+  padding: 3px 8px 4px;
+  border: 0;
+  border-image: none;
+  border-radius: 2px;
+  background: none;
+  filter: none;
+  font-size: 0.8rem;
+  color: var(--c-text-mute);
+  text-shadow: var(--shadow-text);
 }
 
-.knowledgeButton:hover {
-  border-color: #8b6914;
-  color: #d4af37;
+.knowledgeButton:hover:not(:disabled) {
+  color: #fff;
+  filter: none;
 }
 
-.badgeUnknown {
-  background: rgba(100, 100, 100, 0.4) !important;
-  border-color: #666 !important;
-  color: #999 !important;
+.knowledgeButton.badgeUnknown {
+  color: var(--c-metal-light);
+  background: linear-gradient(180deg, rgba(201, 196, 180, 0.3), rgba(201, 196, 180, 0.08));
 }
 
-.badgeRumored {
-  background: rgba(139, 105, 20, 0.3) !important;
-  border-color: #8b6914 !important;
-  color: #d4af37 !important;
+.knowledgeButton.badgeRumored {
+  color: var(--c-gold);
+  background: linear-gradient(180deg, rgba(255, 196, 60, 0.3), rgba(255, 196, 60, 0.08));
 }
 
-.badgeKnown {
-  background: rgba(45, 80, 22, 0.4) !important;
-  border-color: #3d6f1f !important;
-  color: #84cc16 !important;
+.knowledgeButton.badgeKnown {
+  color: var(--c-good);
+  background: linear-gradient(180deg, rgba(51, 201, 74, 0.3), rgba(51, 201, 74, 0.08));
 }
 
 .notesInput {
-  width: 90%;
-  padding: 8px;
-  background: rgba(0, 0, 0, 0.4);
-  border: 2px solid #555;
-  border-radius: 4px;
-  color: #d4af37;
-  font-size: 12px;
-}
-
-.notesInput:focus {
-  outline: none;
-  border-color: #8b6914;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  font-family: var(--font-prose);
+  font-size: 1rem;
 }
 
 .emptyMessage {
   grid-column: 1 / -1;
   text-align: center;
   padding: 40px;
-  color: #888;
+  color: var(--c-text-mute);
   font-style: italic;
 }
 
-/* Matrix View Styles */
+/* ---- Matrix view ------------------------------------------------------------ */
+
 .matrixContainer {
   flex: 1;
+  min-height: 0;
   overflow: auto;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid #000;
+  border-radius: 3px;
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
 .matrix {
@@ -357,15 +391,16 @@
 
 .matrix th,
 .matrix td {
-  border: 1px solid #555;
-  padding: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.9);
+  padding: 6px 8px;
   text-align: center;
+  font-weight: 400;
 }
 
 .cornerCell {
-  background: rgba(0, 0, 0, 1);
-  color: #888;
-  font-weight: bold;
+  background: var(--c-stone-800);
+  color: var(--c-text-dim);
+  font-size: 0.82rem;
   min-width: 150px;
   position: sticky;
   left: 0;
@@ -373,85 +408,85 @@
 }
 
 .factionHeaderCell {
-  background: rgba(0, 0, 0, 0.3);
-  min-width: 100px;
+  background: var(--c-stone-800);
+  min-width: 96px;
   max-width: 120px;
   vertical-align: top;
-  padding: 8px;
 }
 
 .matrixFactionIcon {
-  display: block;
-  font-size: 24px;
+  display: flex;
+  justify-content: center;
   margin-bottom: 4px;
+}
+
+.matrixFactionIcon .factionIconImage {
+  width: 32px;
+  height: 32px;
 }
 
 .matrixFactionName {
   display: block;
-  font-size: 11px;
-  color: #d4af37;
-  word-wrap: break-word;
+  font-size: 0.75rem;
+  color: var(--c-gold);
+  text-shadow: var(--shadow-text);
+  overflow-wrap: break-word;
   line-height: 1.2;
 }
 
 .characterCell {
-  background: rgba(0, 0, 0, 1);
-  font-weight: bold;
-  color: #d4af37;
+  background: var(--c-stone-800);
+  color: var(--c-gold);
+  text-shadow: var(--shadow-text);
   text-align: left;
-  padding-left: 15px;
+  padding-left: 12px;
   position: sticky;
   left: 0;
   z-index: 1;
 }
 
+.matrix td.characterCell {
+  text-align: left;
+}
+
 .reputationCell {
-  transition: all 0.2s;
+  --bar-color: var(--c-gold);
+  background: color-mix(in srgb, var(--bar-color) 16%, transparent);
   cursor: default;
 }
 
 .cellContent {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cellValue {
+  min-width: 32px;
+  color: var(--bar-color);
+  text-shadow: var(--shadow-text);
 }
 
 .knowledgeIndicator {
-  font-size: 12px;
-  padding: 2px 6px;
-  border-radius: 4px;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #000;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.5);
+  font-size: 0.72rem;
+  line-height: 1;
+  color: var(--c-text-mute);
 }
 
-.overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
-  z-index: 1009;
+.knowledgeIndicator.badgeRumored {
+  color: var(--c-gold);
 }
 
-/* Scrollbar styling */
-.factionsList::-webkit-scrollbar,
-.matrixContainer::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-.factionsList::-webkit-scrollbar-track,
-.matrixContainer::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.3);
-}
-
-.factionsList::-webkit-scrollbar-thumb,
-.matrixContainer::-webkit-scrollbar-thumb {
-  background: #8b6914;
-  border-radius: 5px;
-}
-
-.factionsList::-webkit-scrollbar-thumb:hover,
-.matrixContainer::-webkit-scrollbar-thumb:hover {
-  background: #d4af37;
+.knowledgeIndicator.badgeKnown {
+  color: var(--c-good);
 }

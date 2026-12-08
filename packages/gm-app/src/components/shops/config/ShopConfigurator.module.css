@@ -1,153 +1,134 @@
+/* Shop configuration — list of shops on the left, editor on the right. */
+
 .overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0 0 var(--gm-footer) 0;
     background: rgba(0, 0, 0, 0.7);
     z-index: 1000;
 }
 
 .configurator {
     position: fixed;
-    top: 50%;
+    top: calc((100vh - var(--gm-footer)) / 2);
     left: 50%;
     transform: translate(-50%, -50%);
+    box-sizing: border-box;
     width: 95%;
     max-width: 1400px;
-    height: 90vh;
-    background: linear-gradient(135deg, #2c1810 0%, #3e2723 100%);
-    border: 3px solid #8b6914;
-    border-radius: 12px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    height: calc(100vh - var(--gm-footer) - 40px);
+    max-height: 960px;
     display: flex;
     flex-direction: column;
+    border: 12px solid transparent;
+    border-image: var(--skin-dialog);
+    filter: drop-shadow(0 12px 40px rgba(0, 0, 0, 0.9));
     z-index: 1010;
-    color: #d4af37;
-    font-family: 'Cinzel', serif;
+    font-family: var(--font-ui);
+    color: var(--c-text);
+    text-shadow: var(--shadow-text-soft);
 }
 
 .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 30px;
-    background: rgba(0, 0, 0, 0.3);
-    border-bottom: 2px solid #8b6914;
+    flex: none;
+    margin: 0 18px;
+    padding: 10px 30px 16px;
+    text-align: center;
+    background: var(--tex-divider) center bottom / 100% 16px no-repeat;
 }
 
 .header h2 {
     margin: 0;
-    color: #d4af37;
-    font-size: 28px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
-.closeButton {
-    background: #8b0000;
-    color: #fff;
-    border: 2px solid #660000;
-    padding: 8px 16px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: all 0.2s;
-}
-
-.closeButton:hover {
-    background: #a00000;
-    transform: scale(1.05);
+.closeButton,
+button.closeButton {
+    position: absolute;
+    top: 4px;
+    right: 4px;
 }
 
 .content {
-    display: flex;
     flex: 1;
-    overflow: hidden;
+    min-height: 0;
+    display: flex;
+    gap: 10px;
+    padding: 6px 14px 14px;
 }
 
-/* Sidebar */
+/* ---- Shop list --------------------------------------------------------- */
+
 .sidebar {
-    width: 350px;
-    background: rgba(0, 0, 0, 0.2);
-    border-right: 2px solid #8b6914;
+    flex: none;
+    width: 320px;
     display: flex;
     flex-direction: column;
+    min-height: 0;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-slate);
 }
 
 .sidebarHeader {
-    padding: 15px;
-    background: rgba(0, 0, 0, 0.3);
-    border-bottom: 2px solid #8b6914;
+    flex: none;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    padding: 6px 6px 8px;
 }
 
 .createButton {
     width: 100%;
-    background: #2d5016;
-    color: #d4af37;
-    border: 2px solid #3d6f1f;
-    padding: 12px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 16px;
-    transition: all 0.2s;
-}
-
-.createButton:hover {
-    background: #3d6f1f;
-    transform: scale(1.02);
 }
 
 .filterSelect {
     width: 100%;
-    padding: 10px;
-    background: rgba(0, 0, 0, 0.4);
-    border: 2px solid #8b6914;
-    border-radius: 6px;
-    color: #d4af37;
-    font-family: inherit;
+    box-sizing: border-box;
 }
 
 .filterSelect option {
-    background: #2c1810;
+    background: var(--c-stone-800);
+    color: var(--c-text);
 }
 
 .shopList {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
-    padding: 10px;
+    margin: 0 6px;
+    padding: 3px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.07);
 }
 
 .shopItem {
     display: flex;
     align-items: center;
-    padding: 12px 15px;
-    margin-bottom: 8px;
-    background: rgba(44, 24, 16, 0.6);
-    border: 2px solid #5a4a32;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.2s ease;
+    gap: 10px;
+    padding: 4px 6px;
+    border-radius: 3px;
+    cursor: var(--cursor-pointer);
 }
 
 .shopItem:hover {
-    background: rgba(44, 24, 16, 0.9);
-    border-color: #8b6914;
+    background: linear-gradient(90deg, rgba(255, 196, 60, 0.2), rgba(255, 196, 60, 0.04));
 }
 
 .shopItem.selected {
-    background: rgba(139, 105, 20, 0.3);
-    border-color: #d4af37;
-    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+    background: linear-gradient(90deg, rgba(255, 196, 60, 0.38), rgba(255, 196, 60, 0.08));
+    box-shadow: inset 2px 0 0 var(--c-gold);
 }
 
 .shopIcon {
-    font-size: 24px;
-    margin-right: 12px;
-    flex-shrink: 0;
+    flex: none;
+    display: flex;
 }
 
 .shopInfo {
@@ -156,52 +137,66 @@
 }
 
 .shopName {
-    color: #d4af37;
-    font-weight: 600;
-    font-size: 14px;
+    font-size: 0.97rem;
+    color: #fff;
+    text-shadow: var(--shadow-text);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
+.shopItem.selected .shopName {
+    color: var(--c-gold);
+}
+
 .shopLocation {
-    color: rgba(212, 175, 55, 0.6);
-    font-size: 12px;
-    margin-top: 2px;
+    font-size: 0.8rem;
+    color: var(--c-text-mute);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .stockBadge {
-    background: rgba(0, 0, 0, 0.4);
-    color: #d4af37;
-    padding: 4px 8px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: bold;
-    flex-shrink: 0;
+    flex: none;
+    min-width: 22px;
+    padding: 1px 4px;
+    box-sizing: border-box;
+    text-align: center;
+    border: 1px solid #000;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.55);
+    box-shadow: 0 0 0 1px rgba(150, 140, 120, 0.4);
+    font-size: 0.8rem;
+    color: var(--c-gold-soft);
 }
 
 .emptyMessage {
-    padding: 20px;
+    padding: 24px 10px;
     text-align: center;
-    color: rgba(212, 175, 55, 0.5);
+    font-family: var(--font-prose);
     font-style: italic;
+    font-size: 1.05rem;
+    color: var(--c-text-mute);
 }
 
 .sidebarFooter {
-    padding: 10px 15px;
-    background: rgba(0, 0, 0, 0.3);
-    border-top: 1px solid #8b6914;
+    flex: none;
+    padding: 6px 8px 2px;
+    text-align: center;
 }
 
 .shopCount {
-    color: rgba(212, 175, 55, 0.6);
-    font-size: 12px;
+    font-size: 0.82rem;
+    color: var(--c-text-dim);
 }
 
-/* Editor Panel */
+/* ---- Editor ------------------------------------------------------------ */
+
 .editorPanel {
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+    min-width: 0;
+    min-height: 0;
+    border: 5px solid transparent;
+    border-image: var(--skin-panel-slate);
 }

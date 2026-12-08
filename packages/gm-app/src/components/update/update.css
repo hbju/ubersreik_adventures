@@ -1,24 +1,94 @@
+/* Auto-update: small check button and the dialog's content (same look as the player app). */
+
 .modal-slot {
+  padding: 4px 8px 8px;
+  font-family: var(--font-ui);
+  font-size: 0.93rem;
+  color: var(--c-text);
+
   .update-progress {
     display: flex;
   }
 
-  .new-version__target,
+  .new-version__target {
+    margin-bottom: 10px;
+    color: #fff;
+  }
+
   .update__progress {
-    margin-left: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .progress__title {
     margin-right: 10px;
-  }
-
-  .progress__bar {
-    width: 0;
-    flex-grow: 1;
+    color: var(--c-gold);
+    white-space: nowrap;
   }
 
   .can-not-available {
-    padding: 20px;
+    padding: 12px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--c-text-dim);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .update-error {
+    padding: 12px;
+    color: var(--c-bad);
     text-align: center;
   }
+
+  .can-available {
+    padding: 12px;
+    text-align: center;
+  }
+
+  .last-version {
+    margin-bottom: 6px;
+    color: var(--c-gold);
+  }
+}
+
+.check-update-btn,
+button.check-update-btn {
+  /* Bottom right, just above the footer bar: clear of the sidebar and menus. */
+  position: fixed;
+  right: 8px;
+  bottom: calc(var(--gm-footer, 54px) + 6px);
+  z-index: 5;
+  min-height: 0;
+  padding: 2px 8px;
+  border: 1px solid #000;
+  border-image: none;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 1px rgba(150, 140, 120, 0.3);
+  filter: none;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--c-text-mute);
+  text-shadow: none;
+  opacity: 0.75;
+  transition: color 0.12s ease, opacity 0.12s ease;
+}
+
+button.check-update-btn:hover:not(:disabled),
+button.check-update-btn:active:not(:disabled) {
+  padding: 2px 8px;
+  border-image: none;
+  filter: none;
+  color: var(--c-gold);
+  opacity: 1;
+}
+
+button.check-update-btn:disabled {
+  border-image: none;
+  color: var(--c-text-mute);
+  opacity: 0.5;
 }

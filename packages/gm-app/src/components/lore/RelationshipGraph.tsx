@@ -22,6 +22,7 @@ import '@xyflow/react/dist/style.css';
 import dagre from 'dagre';
 import {
     Character,
+    Icon,
     convertCharactersToGraph,
     filterByDegree,
     filterByTag,
@@ -135,7 +136,7 @@ const CharacterNodeComponent: React.FC<NodeProps<Node<CharacterNodeData>>> = ({ 
                     <img src={data.imageDataUrl} alt={data.label} className={styles.nodeImage} />
                 ) : (
                     <span className={styles.nodePlaceholder}>
-                        {data.isPC ? '⚔️' : data.isMinion ? '💀' : '🎭'}
+                        <Icon name={data.isPC ? 'skill.melee' : data.isMinion ? 'stat.death' : 'gm.dramatis'} size={50} />
                     </span>
                 )}
             </div>
@@ -165,7 +166,7 @@ const RelationshipEdgeComponent: React.FC<EdgeProps<Edge<RelationshipEdgeData>>>
     targetY,
     data,
 }) => {
-    const color = data ? RELATIONSHIP_COLORS[data.relType] || '#5c4a2a' : '#5c4a2a';
+    const color = data ? RELATIONSHIP_COLORS[data.relType] || 'var(--c-metal)' : 'var(--c-metal)';
     const [edgePath, labelX, labelY] = getStraightPath({
         sourceX,
         sourceY,
@@ -330,16 +331,16 @@ const InnerGraph: React.FC<InnerGraphProps> = ({
         <div className={styles.graphContainer}>
             {/* Header */}
             <div className={styles.header}>
-                <h2>🕸️ {t('lore.relationshipWeb', 'Relationship Web')}</h2>
+                <h2><Icon name="weapon.net" size={28} framed /> {t('lore.relationshipWeb', 'Relationship Web')}</h2>
+                <button className={`wow-close ${styles.closeButton}`} onClick={onClose} title={t('common.close', 'Close')}>
+                    {t('common.close', 'Close')}
+                </button>
                 <div className={styles.headerActions}>
                     <button className={styles.toolbarButton} onClick={applyLayout}>
-                        📐 {t('lore.autoLayout', 'Auto-Layout')}
+                        {t('lore.autoLayout', 'Auto-Layout')}
                     </button>
                     <button className={styles.toolbarButton} onClick={handleResetAll}>
-                        🔄 {t('lore.resetView', 'Reset')}
-                    </button>
-                    <button className={styles.closeButton} onClick={onClose}>
-                        ✖ {t('common.close', 'Close')}
+                        {t('lore.resetView', 'Reset')}
                     </button>
                 </div>
             </div>
@@ -381,8 +382,8 @@ const InnerGraph: React.FC<InnerGraphProps> = ({
                     <>
                         <div className={styles.separator} />
                         <div className={styles.focusIndicator}>
-                            🎯 {focusCharName}
-                            <button className={styles.clearFocusButton} onClick={handleResetFocus}>✖</button>
+                            <Icon name="action.search" size={16} /> {focusCharName}
+                            <button className={styles.clearFocusButton} onClick={handleResetFocus}>×</button>
                         </div>
                     </>
                 )}
@@ -391,9 +392,9 @@ const InnerGraph: React.FC<InnerGraphProps> = ({
             {/* Canvas */}
             {isEmpty ? (
                 <div className={styles.emptyState}>
-                    <span className={styles.emptyIcon}>🕸️</span>
+                    <span className={styles.emptyIcon}><Icon name="weapon.net" size={56} framed /></span>
                     <p>{t('lore.noRelationships', 'No relationships to display.')}</p>
-                    <p style={{ fontSize: '13px' }}>
+                    <p className={styles.emptyHint}>
                         {t('lore.addRelationshipsHint', 'Add relationships in the Lore Editor to see them here.')}
                     </p>
                 </div>
@@ -417,14 +418,13 @@ const InnerGraph: React.FC<InnerGraphProps> = ({
                         nodesConnectable={false}
                         elementsSelectable
                     >
-                        <Background color="#3e2723" gap={24} size={1} />
+                        <Background color="rgba(255, 255, 255, 0.1)" gap={24} size={1} />
                         <Controls showInteractive={false} />
                         <MiniMap
                             nodeColor={(node) =>
-                                node.data?.isPC ? '#d4af37' : node.data?.isMinion ? '#8b0000' : '#5c4a2a'
+                                node.data?.isPC ? 'var(--c-gold)' : node.data?.isMinion ? 'var(--c-blood-bright)' : 'var(--c-metal)'
                             }
                             maskColor="rgba(0, 0, 0, 0.7)"
-                            style={{ background: 'rgba(30, 18, 10, 0.9)' }}
                         />
                     </ReactFlow>
 

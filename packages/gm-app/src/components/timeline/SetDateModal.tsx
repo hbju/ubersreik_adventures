@@ -37,7 +37,7 @@ export const SetDateModal: React.FC<SetDateModalProps> = ({
       <div className={styles.modalSmall} onClick={e => e.stopPropagation()}>
         <div className={styles.modalHeader}>
           <h2>Set Date</h2>
-          <button className={styles.modalClose} onClick={onClose}>×</button>
+          <button className={`wow-close ${styles.modalClose}`} onClick={onClose} aria-label="Close">×</button>
         </div>
 
         <form onSubmit={handleSubmit}>

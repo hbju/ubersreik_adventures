@@ -122,8 +122,9 @@ const CareerManager: React.FC<CareerManagerProps> = ({ character, onCharacterUpd
     return (
         <div className={styles.careerManager}>
             <h2 className={styles.title}>Career Management</h2>
-            <button className={styles.closeButton} onClick={onClose}>Close</button>
+            <button className={`wow-close ${styles.closeButton}`} onClick={onClose}>Close</button>
 
+            <div className={styles.scrollBody}>
             {/* Current Career Info */}
             <div className={styles.section}>
                 <h3>Current Career</h3>
@@ -318,6 +319,7 @@ const CareerManager: React.FC<CareerManagerProps> = ({ character, onCharacterUpd
                         </span>
                     </div>
                 </div>
+            </div>
             </div>
         </div>
     );

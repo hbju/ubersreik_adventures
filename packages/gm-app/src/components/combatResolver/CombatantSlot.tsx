@@ -1,10 +1,11 @@
 import React from 'react';
 import styles from './CombatantSlot.module.css';
-import { QueuedRoll, Character, Combatant, Talent } from '@wfrp/shared';
+import { QueuedRoll, Character, Combatant, Talent, Icon, iconForSkill } from '@wfrp/shared';
 
 interface AssignedRoll {
     characterId: string;
     characterName: string;
+    skillId?: string;
     skillName: string;
     rollResult: number;
     targetNumber: number;
@@ -73,32 +74,53 @@ export const CombatantSlot: React.FC<CombatantSlotProps> = ({
 
     const selectedNpc = npcs.find(n => n.id === selectedNpcId);
 
+    const roleIcon = <Icon name={role === 'attacker' ? 'action.attack' : 'action.defend'} size={22} framed />;
+
     if (assignedRoll) {
         const totalSL = assignedRoll.successLevel;
         const slSign = totalSL >= 0 ? '+' : '';
+
+        // Wounds of whoever made the roll, for the health bar (display only)
+        const combatant = combatants.find(c => c.sourceId === assignedRoll.characterId);
+        const sheetWounds = characters.find(c => c.id === assignedRoll.characterId)?.status?.wounds;
+        const wounds = combatant
+            ? { current: combatant.currentWounds, max: combatant.maxWounds }
+            : sheetWounds ? { current: sheetWounds.current, max: sheetWounds.max } : null;
+        const woundsRatio = wounds && wounds.max > 0 ? Math.max(0, Math.min(1, wounds.current / wounds.max)) : 0;
+        const woundsClass = woundsRatio > 0.66 ? styles.healthy : woundsRatio > 0.33 ? styles.injured : styles.critical;
         return (
             <div className={`${styles.slot} ${roleClass} ${styles.filled}`}>
                 <div className={styles.header}>
+                    {roleIcon}
                     <span className={styles.roleLabel}>{roleLabel}</span>
-                    <button className={styles.clearBtn} onClick={onClear} title="Clear">×</button>
+                    <button className={`wow-close ${styles.clearBtn}`} onClick={onClear} title="Clear">×</button>
                 </div>
                 <div className={styles.content}>
-                    <div className={styles.characterName}>{assignedRoll.characterName}</div>
-                    {assignedRoll.isNpc && <span className={styles.npcBadge}>NPC</span>}
+                    <div className={styles.nameRow}>
+                        <div className={styles.characterName}>{assignedRoll.characterName}</div>
+                        {assignedRoll.isNpc && <span className={styles.npcBadge}>NPC</span>}
+                    </div>
+                    {wounds && (
+                        <div className={styles.woundsBar} title="Wounds">
+                            <div className={`${styles.woundsFill} ${woundsClass}`} style={{ width: `${woundsRatio * 100}%` }} />
+                            <span className={styles.woundsText}>{wounds.current} / {wounds.max}</span>
+                        </div>
+                    )}
                     <div className={styles.skillInfo}>
+                        {assignedRoll.skillId && <Icon name={iconForSkill(assignedRoll.skillId)} size={20} framed />}
                         <span className={styles.skillName}>{assignedRoll.skillName}</span>
                         {assignedRoll.weaponName && (
                             <span className={styles.weaponName}>({assignedRoll.weaponName})</span>
                         )}
                     </div>
                     <div className={styles.rollDetails}>
-                        <span>Roll: {assignedRoll.rollResult}</span>
-                        <span>Target: {assignedRoll.targetNumber}</span>
+                        <span className={styles.rollStat}>Roll: <strong className={styles.rollValue}>{assignedRoll.rollResult}</strong></span>
+                        <span className={styles.rollStat}>Target: <strong className={styles.rollValue}>{assignedRoll.targetNumber}</strong></span>
                     </div>
                     {
                         assignedRoll.usedTalents && assignedRoll.usedTalents.length > 0 && (
                             <div className={styles.usedTalentsContainer}>
-                                Used Talents:
+                                <span className={styles.usedTalentsLabel}>Used Talents:</span>
                                 {assignedRoll.usedTalents.map(t => {
                                     return (
                                         <span key={t.name} className={styles.usedTalent}>
@@ -110,20 +132,22 @@ export const CombatantSlot: React.FC<CombatantSlotProps> = ({
                         )
                     }
                     <div className={`${styles.successLevel} ${totalSL >= 0 ? styles.success : styles.failure}`}>
-                    SL {slSign}{totalSL}
+                        SL {slSign}{totalSL}
                     </div>
                     {onChangeFudge && (
                         <div className={styles.fudgeControls}>
                             <span className={styles.fudgeLabel}>GM Modifier:</span>
                             <button
-                                className={styles.fudgeBtn}
+                                className={`${styles.fudgeBtn} ${styles.minus}`}
+                                title="-10"
                                 onClick={() => onChangeFudge(fudge - 10)}
                             >−</button>
                             <span className={`${styles.fudgeValue} ${fudge !== 0 ? styles.fudgeActive : ''}`}>
                                 {fudge >= 0 ? '+' : ''}{fudge}
                             </span>
                             <button
-                                className={styles.fudgeBtn}
+                                className={`${styles.fudgeBtn} ${styles.plus}`}
+                                title="+10"
                                 onClick={() => onChangeFudge(fudge + 10)}
                             >+</button>
                             <button
@@ -169,6 +193,7 @@ export const CombatantSlot: React.FC<CombatantSlotProps> = ({
     return (
         <div className={`${styles.slot} ${roleClass} ${styles.empty}`}>
             <div className={styles.header}>
+                {roleIcon}
                 <span className={styles.roleLabel}>{roleLabel}</span>
             </div>
             <div className={styles.emptyContent}>
@@ -230,7 +255,7 @@ const NpcQuickActions: React.FC<NpcQuickActionsProps> = ({ character, role, onRo
                                     className={styles.actionBtn}
                                     onClick={() => onRoll(character.id, skill.id)}
                                 >
-                                    ⚔️ {skill.name}
+                                    <Icon name="action.attack" size={18} /> {skill.name}
                                 </button>
                             ))
                         ) : (
@@ -238,7 +263,7 @@ const NpcQuickActions: React.FC<NpcQuickActionsProps> = ({ character, role, onRo
                                 className={styles.actionBtn}
                                 onClick={() => onRoll(character.id, 'ws')}
                             >
-                                ⚔️ WS
+                                <Icon name="action.attack" size={18} /> WS
                             </button>
                         )}
                         {rangedSkills.length > 0 && (
@@ -248,7 +273,7 @@ const NpcQuickActions: React.FC<NpcQuickActionsProps> = ({ character, role, onRo
                                     className={styles.actionBtn}
                                     onClick={() => onRoll(character.id, skill.id)}
                                 >
-                                    🏹 {skill.name}
+                                    <Icon name="action.ranged" size={18} /> {skill.name}
                                 </button>
                             ))
                         )}
@@ -259,17 +284,17 @@ const NpcQuickActions: React.FC<NpcQuickActionsProps> = ({ character, role, onRo
                     <div className={styles.actionGroup}>
                         <span className={styles.actionLabel}>Defend:</span>
                         <button
-                            className={styles.actionBtn}
+                            className={`${styles.actionBtn} ${styles.defenceBtn}`}
                             onClick={() => onRoll(character.id, dodgeSkill?.id || 'ag')}
                         >
-                            🏃 Dodge
+                            <Icon name="action.dodge" size={18} /> Dodge
                         </button>
                         {meleeSkills.length > 0 && (
                             <button
-                                className={styles.actionBtn}
+                                className={`${styles.actionBtn} ${styles.defenceBtn}`}
                                 onClick={() => onRoll(character.id, meleeSkills[0].id)}
                             >
-                                🛡️ Parry
+                                <Icon name="action.parry" size={18} /> Parry
                             </button>
                         )}
                     </div>

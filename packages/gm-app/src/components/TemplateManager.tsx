@@ -6,7 +6,11 @@ import {
     TemplateSkill,
     useGameData,
     generateCharacterFromTemplate,
-    Character
+    Character,
+    Icon,
+    iconForWeapon,
+    iconForArmor,
+    iconForItem
 } from '@wfrp/shared';
 import styles from './TemplateManager.module.css';
 
@@ -269,7 +273,7 @@ export const TemplateManager: React.FC<TemplateManagerProps> = ({
             <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
                 <div className={styles.header}>
                     <h2>NPC Template Manager</h2>
-                    <button className={styles.closeButton} onClick={onClose}>&times;</button>
+                    <button className={`wow-close ${styles.closeButton}`} onClick={onClose}>&times;</button>
                 </div>
 
                 <div className={styles.mainLayout}>
@@ -319,21 +323,21 @@ export const TemplateManager: React.FC<TemplateManagerProps> = ({
                                                 onClick={(e) => { e.stopPropagation(); handleEditTemplate(template); }}
                                                 title="Edit"
                                             >
-                                                ✏️
+                                                <Icon name="action.write" size={22} framed />
                                             </button>
                                             <button
                                                 className={styles.iconButton}
                                                 onClick={(e) => { e.stopPropagation(); handleDuplicateTemplate(template); }}
                                                 title="Duplicate"
                                             >
-                                                📋
+                                                <Icon name="item.scroll" size={22} framed />
                                             </button>
                                             <button
                                                 className={styles.iconButton}
                                                 onClick={(e) => { e.stopPropagation(); handleDeleteTemplate(template.id); }}
                                                 title="Delete"
                                             >
-                                                🗑️
+                                                <Icon name="stat.death" size={22} framed />
                                             </button>
                                         </div>
                                     </div>
@@ -489,13 +493,13 @@ const TemplatePreview: React.FC<TemplatePreviewProps> = ({
                     <h4>Trappings</h4>
                     <div className={styles.trappingsList}>
                         {template.trappings.weapons.map(id => (
-                            <span key={id} className={styles.weaponTag}>⚔️ {getItemName(id, weapons)}</span>
+                            <span key={id} className={styles.weaponTag}><Icon name={iconForWeapon({ id, name: getItemName(id, weapons) })} size={20} framed /> {getItemName(id, weapons)}</span>
                         ))}
                         {template.trappings.armor.map(id => (
-                            <span key={id} className={styles.armorTag}>🛡️ {getItemName(id, armor)}</span>
+                            <span key={id} className={styles.armorTag}><Icon name={iconForArmor({ id, name: getItemName(id, armor) })} size={20} framed /> {getItemName(id, armor)}</span>
                         ))}
                         {template.trappings.items.map(id => (
-                            <span key={id} className={styles.itemTag}>📦 {getItemName(id, items)}</span>
+                            <span key={id} className={styles.itemTag}><Icon name={iconForItem({ id, name: getItemName(id, items) })} size={20} framed /> {getItemName(id, items)}</span>
                         ))}
                     </div>
                 </div>

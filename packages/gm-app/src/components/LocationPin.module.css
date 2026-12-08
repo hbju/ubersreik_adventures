@@ -1,57 +1,31 @@
+/* Map pin: a small diamond stud. Green = discovered, grey and faded = hidden. */
+
 .pin {
   position: absolute;
   width: 10px;
   height: 10px;
-  background: radial-gradient(circle, var(--color-gold-light), var(--color-gold));
-  border-radius: 0;
-  border: 3px solid var(--color-leather-dark);
-  box-shadow: 
-    inset 0 0 0 1px var(--color-gold-light),
-    0 4px 12px rgba(0, 0, 0, 0.8),
-    0 0 20px rgba(212, 175, 55, 0.6);
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  background: radial-gradient(circle, var(--c-gold), var(--c-gold-dim));
+  border: 3px solid var(--c-stone-900);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 3px 8px rgba(0, 0, 0, 0.8);
+  cursor: var(--cursor-pointer);
+  transition: filter 0.12s ease, opacity 0.12s ease;
   transform: translate(-50%, -50%) rotate(45deg);
 }
 
 .pin:hover {
-  transform: translate(-50%, -50%) rotate(45deg) scale(1.2);
-  background: radial-gradient(circle, var(--color-gold-light), var(--color-gold));
-  box-shadow: 
-    inset 0 0 0 1px var(--color-gold-light),
-    0 6px 16px rgba(0, 0, 0, 0.9),
-    0 0 30px rgba(212, 175, 55, 0.9);
+  filter: brightness(1.25) drop-shadow(0 0 5px rgba(255, 196, 60, 0.7));
 }
 
 /* Visual indicator for discovered/hidden state (GM only) */
 .pin.discovered {
-  background: radial-gradient(circle, #4ade80, #22c55e);
-  box-shadow: 
-    inset 0 0 0 1px #4ade80,
-    0 4px 12px rgba(0, 0, 0, 0.8),
-    0 0 20px rgba(74, 222, 128, 0.6);
-}
-
-.pin.discovered:hover {
-  box-shadow: 
-    inset 0 0 0 1px #4ade80,
-    0 6px 16px rgba(0, 0, 0, 0.9),
-    0 0 30px rgba(74, 222, 128, 0.9);
+  background: radial-gradient(circle, var(--c-good), var(--c-good-deep));
 }
 
 .pin.hidden {
-  background: radial-gradient(circle, #888, #555);
-  box-shadow: 
-    inset 0 0 0 1px #888,
-    0 4px 12px rgba(0, 0, 0, 0.8),
-    0 0 20px rgba(136, 136, 136, 0.4);
-  opacity: 0.5;
+  background: radial-gradient(circle, var(--c-metal-light), var(--c-metal));
+  opacity: 0.55;
 }
 
 .pin.hidden:hover {
-  opacity: 0.8;
-  box-shadow: 
-    inset 0 0 0 1px #888,
-    0 6px 16px rgba(0, 0, 0, 0.9),
-    0 0 30px rgba(136, 136, 136, 0.6);
+  opacity: 0.9;
 }

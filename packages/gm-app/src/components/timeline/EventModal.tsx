@@ -3,7 +3,8 @@ import {
   GameDate,
   TimelineEvent,
   formatDate,
-  DEFAULT_EVENT_TAGS
+  DEFAULT_EVENT_TAGS,
+  Icon
 } from '@wfrp/shared';
 import styles from './TimelineManager.module.css';
 
@@ -84,9 +85,9 @@ export const EventModal: React.FC<EventModalProps> = ({
         <div className={styles.modalHeader}>
           <h2>{isEditing ? 'Edit Event' : 'Create Event'}</h2>
           <div className={styles.modalDate}>
-            📅 {formatDate(event?.date || date, true)}
+            {formatDate(event?.date || date, true)}
           </div>
-          <button className={styles.modalClose} onClick={onClose}>×</button>
+          <button className={`wow-close ${styles.modalClose}`} onClick={onClose} aria-label="Close">×</button>
         </div>
 
         <div className={styles.modalBody}>
@@ -125,8 +126,7 @@ export const EventModal: React.FC<EventModalProps> = ({
                     borderColor: DEFAULT_EVENT_TAGS[tag] || '#6c757d',
                     backgroundColor: selectedTags.includes(tag)
                       ? (DEFAULT_EVENT_TAGS[tag] || '#6c757d')
-                      : 'transparent',
-                    color: selectedTags.includes(tag) ? '#fff' : '#d4af37'
+                      : 'transparent'
                   }}
                 >
                   {tag}
@@ -147,7 +147,7 @@ export const EventModal: React.FC<EventModalProps> = ({
             </div>
 
             <div className={styles.formGroup}>
-              <label className={styles.formLabel}>
+              <label className={`${styles.formLabel} ${styles.formCheck}`}>
                 <input
                   type="checkbox"
                   checked={isHidden}
@@ -158,13 +158,13 @@ export const EventModal: React.FC<EventModalProps> = ({
             </div>
 
             <div className={styles.formGroup}>
-              <label className={styles.formLabel}>
+              <label className={`${styles.formLabel} ${styles.formCheck}`}>
                 <input
                   type="checkbox"
                   checked={isVisibleToPlayers}
                   onChange={e => setIsVisibleToPlayers(e.target.checked)}
                 />
-                👁️ Reveal to Players
+                <Icon name="action.reveal" size={18} framed /> Reveal to Players
               </label>
             </div>
           </div>

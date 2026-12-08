@@ -2,63 +2,68 @@
   width: 100vw;
   height: 100vh;
   align-content: center;
-  position: relative; 
+  position: relative;
   overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #1a1410;
+  background: var(--c-void);
 }
 
 .mapImage {
   height: 100%;
   object-fit: cover;
-  filter: sepia(0.15) contrast(1.1);
 }
 
-/* Context Menu Styles */
+/* Context menu: a tooltip-style panel */
 .contextMenu {
   position: fixed;
-  background: linear-gradient(135deg, #2c1810 0%, #3e2723 100%);
-  border: 2px solid #8b6914;
-  border-radius: 8px;
-  padding: 8px 0;
   min-width: 200px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+  padding: 2px;
+  border: 5px solid transparent;
+  border-image: var(--skin-panel);
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.85));
   z-index: 10000;
-  color: #d4af37;
-  font-family: 'Cinzel', serif;
+  font-family: var(--font-ui);
+  color: var(--c-text);
 }
 
 .contextMenuHeader {
-  padding: 10px 16px;
-  font-weight: bold;
-  font-size: 14px;
-  color: #d4af37;
-  border-bottom: 1px solid #8b6914;
-  margin-bottom: 4px;
+  padding: 3px 8px 5px;
+  font-size: 0.95rem;
+  color: var(--c-gold);
+  text-shadow: var(--shadow-text);
 }
 
 .contextMenuItem {
-  width: 100%;
-  padding: 10px 16px;
-  background: transparent;
-  border: none;
-  color: #d4af37;
-  text-align: left;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 13px;
-  transition: background 0.2s;
   display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 5px 8px;
+  border: 0;
+  border-image: none;
+  border-radius: 2px;
+  background: none;
+  filter: none;
+  font-family: var(--font-ui);
+  font-size: 0.87rem;
+  color: var(--c-text);
+  text-align: left;
+  text-shadow: var(--shadow-text-soft);
 }
 
-.contextMenuItem:hover {
-  background: rgba(139, 105, 20, 0.3);
+.contextMenuItem:hover:not(:disabled),
+.contextMenuItem:active:not(:disabled) {
+  padding: 5px 8px;
+  border-image: none;
+  filter: none;
+  color: #fff;
+  background: linear-gradient(90deg, rgba(255, 196, 60, 0.3), transparent 90%);
 }
 
 .contextMenuDivider {
   height: 1px;
-  background: #8b6914;
-  margin: 4px 8px;
+  margin: 3px 4px;
+  background: #000;
+  box-shadow: 0 1px 0 rgba(160, 150, 130, 0.25);
 }

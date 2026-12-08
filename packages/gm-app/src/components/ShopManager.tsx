@@ -12,8 +12,11 @@ import {
     generateDailyStock,
     formatPriceFromBrass,
     Character,
-    QualityTooltip
+    QualityTooltip,
+    Icon,
+    IconName
 } from '@wfrp/shared';
+import { CoinPrice, iconForGear } from './shops/CoinPrice';
 import styles from './ShopManager.module.css';
 
 interface ShopManagerProps {
@@ -23,6 +26,17 @@ interface ShopManagerProps {
     characters: Character[];
     shops: ShopDefinition[];
 }
+
+const categoryIcon = (category: ShopDefinition['category']): IconName => {
+    switch (category) {
+        case 'weapon': return 'item.weapon';
+        case 'armor': return 'item.armor';
+        case 'apothecary': return 'item.potion';
+        case 'tavern': return 'item.drink';
+        case 'specialty': return 'item.gem';
+        default: return 'action.shop';
+    }
+};
 
 export const ShopManager: React.FC<ShopManagerProps> = ({ 
     onClose, 
@@ -290,6 +304,7 @@ export const ShopManager: React.FC<ShopManagerProps> = ({
 
         return (
             <div key={item.instanceId} className={styles.inventoryItem}>
+                <Icon name={iconForGear({ id: item.baseItemId, name: baseName }, item.baseItemType)} size={34} framed />
                 <div className={styles.itemDetails}>
                     <div className={styles.itemMainInfo}>
                         <span className={`${styles.itemName} ${item.modification !== 'standard' ? styles[item.modification] : ''}`}>
@@ -303,7 +318,7 @@ export const ShopManager: React.FC<ShopManagerProps> = ({
                     </div>
                     <div className={styles.itemMeta}>
                         <span className={styles.quantity}>Qty: {item.quantity}</span>
-                        <span className={styles.price}>{priceDisplay}</span>
+                        <span className={styles.price}><CoinPrice price={priceDisplay} /></span>
                         {item.qualities.length > 0 && (
                             <span className={styles.qualities}>
                                 + {item.qualities.map(q => 
@@ -332,17 +347,18 @@ export const ShopManager: React.FC<ShopManagerProps> = ({
                         onClick={() => handleToggleIdentified(shopId, item.instanceId)}
                         title={item.isIdentified ? 'Hide from players' : 'Reveal to players'}
                     >
-                        {item.isIdentified ? '👁️ Revealed' : '🔒 Hidden'}
+                        <Icon name={item.isIdentified ? 'action.reveal' : 'action.locked'} size={18} />
+                        {item.isIdentified ? 'Revealed' : 'Hidden'}
                     </button>
                     <div className={styles.quantityControls}>
                         <button
-                            className={styles.quantityButton}
+                            className={`${styles.quantityButton} ${styles.minus}`}
                             onClick={() => handleAdjustQuantity(shopId, item.instanceId, -1)}
                         >
                             -
                         </button>
                         <button
-                            className={styles.quantityButton}
+                            className={`${styles.quantityButton} ${styles.plus}`}
                             onClick={() => handleAdjustQuantity(shopId, item.instanceId, 1)}
                         >
                             +
@@ -365,7 +381,7 @@ export const ShopManager: React.FC<ShopManagerProps> = ({
             <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
                 <div className={styles.header}>
                     <h2>Shop Manager</h2>
-                    <button className={styles.closeButton} onClick={onClose}>&times;</button>
+                    <button className={`wow-close ${styles.closeButton}`} onClick={onClose}>&times;</button>
                 </div>
 
                 <div className={styles.controls}>
@@ -374,7 +390,7 @@ export const ShopManager: React.FC<ShopManagerProps> = ({
                             className={styles.restockAllButton}
                             onClick={handleRestockAll}
                         >
-                            🔄 Restock Day (All Shops)
+                            Restock Day (All Shops)
                         </button>
                         {shopInventory?.lastGlobalRestock && (
                             <span className={styles.lastRestock}>
@@ -399,6 +415,7 @@ export const ShopManager: React.FC<ShopManagerProps> = ({
                                 >
                                     <div className={styles.shopInfo}>
                                         <span className={styles.expandIcon}>{isExpanded ? '▼' : '▶'}</span>
+                                        <Icon name={categoryIcon(shop.category)} size={28} framed />
                                         <h3 className={styles.shopName}>{shop.name}</h3>
                                         <span className={styles.shopCategory}>{shop.category}</span>
                                         <span className={styles.itemCount}>
@@ -417,7 +434,7 @@ export const ShopManager: React.FC<ShopManagerProps> = ({
                                             }}
                                             title="Restock this shop"
                                         >
-                                            🔄
+                                            <Icon name="action.roll" size={24} framed />
                                         </button>
                                     </div>
                                 </div>

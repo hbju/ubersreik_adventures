@@ -1,259 +1,318 @@
+/* Audio sidebar — tags and playlists as rows, transport docked at the bottom. */
+
 .audioSidebar {
     position: relative;
+    z-index: 1001;
     display: flex;
     flex-direction: column;
-    height: 90vh;
-    background: linear-gradient(135deg, #1a1410 0%, #2a1f15 100%);
-    color: #e8d5b5;
-    z-index: 1001;
+    height: 100%;
+    box-sizing: border-box;
+    background: var(--tex-marble);
+    border-right: 1px solid #000;
+    box-shadow: inset -1px 0 0 rgba(160, 150, 130, 0.35);
+    color: var(--c-text);
+    font-family: var(--font-ui);
 }
 
 .header {
-    padding: 16px;
-    border-bottom: 2px solid #8b4513;
-    background: linear-gradient(135deg, #2a1f15 0%, #3a2f1e 100%);
+    padding: 8px 10px 9px;
+    border-bottom: 1px solid #000;
+    box-shadow: 0 1px 0 rgba(160, 150, 130, 0.3);
 }
 
 .title {
-    font-size: 16px;
-    font-weight: bold;
-    color: #d4af37;
-    margin: 0 0 12px 0;
     display: flex;
     align-items: center;
     gap: 8px;
+    margin: 0 0 6px;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .searchBox {
+    box-sizing: border-box;
     width: 100%;
-    padding: 8px 12px;
-    background: #1a1410;
-    border: 1px solid #444;
-    border-radius: 6px;
-    color: #e8d5b5;
-    font-size: 13px;
-}
-
-.searchBox::placeholder {
-    color: #666;
-}
-
-.searchBox:focus {
-    outline: none;
-    border-color: #d4af37;
 }
 
 .content {
     flex: 1;
+    min-height: 0;
     overflow-y: auto;
-    padding: 12px;
+    padding: 8px 6px;
 }
 
 .section {
-    margin-bottom: 16px;
+    margin-bottom: 12px;
 }
 
 .sectionHeader {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 0;
-    font-size: 12px;
-    font-weight: 600;
-    color: #888;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    border-bottom: 1px solid #333;
-    margin-bottom: 8px;
+    gap: 6px;
+    margin-bottom: 4px;
+    padding: 0 4px 3px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.8);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+    font-size: 0.95rem;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
 .sectionIcon {
-    font-size: 14px;
+    display: inline-flex;
 }
 
-.tagList, .playlistList {
+.tagList,
+.playlistList {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 1px;
+    padding: 3px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid #000;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
-.tagItem, .playlistItem {
+.tagItem,
+.playlistItem {
     display: flex;
     align-items: center;
-    padding: 8px 12px;
-    background: #2a2018;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s;
+    gap: 4px;
+    padding: 3px 4px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    cursor: var(--cursor-pointer);
 }
 
-.tagItem:hover, .playlistItem:hover {
-    background: #3a3028;
+.tagItem:hover,
+.playlistItem:hover {
+    background: linear-gradient(90deg, rgba(255, 196, 60, 0.2), rgba(255, 196, 60, 0.04));
 }
 
-.tagItem.expanded {
-    background: #3a3028;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
+.tagItem.expanded,
+.playlistItem.expanded {
+    background: linear-gradient(90deg, rgba(255, 196, 60, 0.3), rgba(255, 196, 60, 0.06));
+    border-color: rgba(255, 209, 0, 0.3);
 }
 
-.tagName, .playlistName {
+.tagName,
+.playlistName {
     flex: 1;
-    font-size: 13px;
-    font-weight: 500;
-    color: #e8d5b5;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.93rem;
+    color: #fff;
+    text-shadow: var(--shadow-text);
+}
+
+.tagItem.expanded .tagName,
+.playlistItem.expanded .playlistName {
+    color: var(--c-gold);
 }
 
 .trackCount {
-    font-size: 11px;
-    color: #666;
-    margin-right: 8px;
+    flex: none;
+    font-size: 0.78rem;
+    color: var(--c-text-mute);
 }
 
-.playButton {
-    width: 28px;
-    height: 28px;
-    border: none;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #d4af37 0%, #b8942c 100%);
-    color: #1a1410;
-    font-size: 12px;
-    cursor: pointer;
+/* Small round-cornered metal button, as on the transport below. */
+.playButton,
+button.playButton {
+    flex: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s;
-    margin-left: 8px;
-}
-
-.playButton:hover {
-    background: linear-gradient(135deg, #e4bf47 0%, #c8a43c 100%);
-    transform: scale(1.1);
-}
-
-.expandButton {
     width: 24px;
-    height: 24px;
-    border: none;
-    background: transparent;
-    color: #888;
-    font-size: 12px;
-    cursor: pointer;
+    height: 22px;
+    min-height: 0;
+    padding: 0 0 0 1px;
+    border: 1px solid #000;
+    border-image: none;
+    border-radius: 3px;
+    background: linear-gradient(180deg, var(--c-stone-500), var(--c-stone-700));
+    box-shadow: inset 0 0 0 1px rgba(201, 196, 180, 0.3);
+    filter: none;
+    font-size: 0.65rem;
+    line-height: 1;
+    color: var(--c-gold);
+    text-shadow: 1px 1px 0 #000;
+}
+
+button.playButton:hover:not(:disabled),
+button.playButton:active:not(:disabled) {
+    padding: 0 0 0 1px;
+    border-image: none;
+    filter: brightness(1.3);
+    color: #fff;
+}
+
+button.playButton:disabled {
+    border-image: none;
+    opacity: 0.4;
+}
+
+.expandButton,
+button.expandButton {
+    flex: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.2s;
+    width: 18px;
+    height: 20px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-image: none;
+    background: none;
+    filter: none;
+    font-size: 0.6rem;
+    color: var(--c-gold-dim);
+    transition: transform 0.15s ease;
+}
+
+button.expandButton:hover:not(:disabled),
+button.expandButton:active:not(:disabled) {
+    padding: 0;
+    border-image: none;
+    filter: none;
+    color: var(--c-gold);
 }
 
 .expandButton.expanded {
     transform: rotate(90deg);
 }
 
-.expandButton:hover {
-    color: #d4af37;
-}
-
 .trackList {
-    background: #1a1410;
-    border-radius: 0 0 6px 6px;
-    padding: 4px;
-    margin-bottom: 4px;
+    margin: 0 0 3px 12px;
+    padding: 2px 0 2px 4px;
+    border-left: 1px solid rgba(168, 135, 58, 0.4);
 }
 
 .trackItem {
     display: flex;
     align-items: center;
-    padding: 6px 8px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background 0.2s;
+    gap: 4px;
+    padding: 2px 4px 2px 6px;
+    border-radius: 2px;
+    cursor: var(--cursor-pointer);
 }
 
 .trackItem:hover {
-    background: #2a2018;
+    background: rgba(255, 255, 255, 0.07);
 }
 
 .trackItem.playing {
-    background: #3a3020;
+    background: linear-gradient(90deg, rgba(255, 196, 60, 0.22), rgba(255, 196, 60, 0.04));
+}
+
+.trackIndex {
+    flex: none;
+    font-size: 0.78rem;
+    color: var(--c-text-mute);
 }
 
 .trackName {
     flex: 1;
-    font-size: 12px;
-    color: #aaa;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    font-size: 0.85rem;
+    color: var(--c-text-dim);
+}
+
+.trackItem:hover .trackName {
+    color: #fff;
 }
 
 .trackItem.playing .trackName {
-    color: #d4af37;
+    color: var(--c-gold);
+    text-shadow: var(--shadow-text);
 }
 
-.trackPlayButton {
-    width: 22px;
-    height: 22px;
-    border: none;
-    border-radius: 50%;
-    background: transparent;
-    color: #888;
-    font-size: 10px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.trackPlayButton,
+button.trackPlayButton {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-image: none;
+    background: none;
+    filter: none;
+    font-size: 0.6rem;
+    color: var(--c-gold);
     opacity: 0;
-    transition: all 0.2s;
+}
+
+button.trackPlayButton:hover:not(:disabled),
+button.trackPlayButton:active:not(:disabled) {
+    padding: 0;
+    border-image: none;
+    filter: none;
+    color: #fff;
 }
 
 .trackItem:hover .trackPlayButton {
     opacity: 1;
 }
 
-.trackPlayButton:hover {
-    background: #d4af37;
-    color: #1a1410;
+.emptyState {
+    padding: 24px 14px;
+    text-align: center;
 }
 
-.emptyState {
-    text-align: center;
-    padding: 32px 16px;
-    color: #666;
+.trackList .emptyState,
+.tagList .emptyState,
+.playlistList .emptyState {
+    padding: 8px;
 }
 
 .emptyIcon {
-    font-size: 48px;
     margin-bottom: 12px;
-    opacity: 0.5;
+    opacity: 0.6;
 }
 
 .emptyText {
-    font-size: 13px;
-    margin-bottom: 16px;
+    margin: 0 0 12px;
+    font-family: var(--font-prose);
+    font-style: italic;
+    font-size: 1.02rem;
+    line-height: 1.4;
+    color: var(--c-text-mute);
 }
 
-.setupButton {
-    padding: 10px 20px;
-    background: linear-gradient(135deg, #4a3020 0%, #2a1810 100%);
-    border: 2px solid #8b4513;
-    border-radius: 6px;
-    color: #d4af37;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.2s;
+.trackList .emptyText,
+.tagList .emptyText,
+.playlistList .emptyText {
+    margin: 0;
 }
 
-.setupButton:hover {
-    background: linear-gradient(135deg, #5a4030 0%, #3a2820 100%);
-    color: #d4af37;    
+.setupButton,
+button.setupButton {
+    display: block;
+    min-width: 200px;
+    min-height: 30px;
+    margin: 0 auto 8px;
 }
 
 .controlsContainer {
     flex-shrink: 0;
-    border-top: 2px solid #8b4513;
 }
 
 .nowPlayingIndicator {
+    flex: none;
+    color: var(--c-gold);
     animation: pulse 2s ease-in-out infinite;
 }
 

@@ -107,7 +107,7 @@ export default function SecretPartyCheck({ party }: { party: Character[] }) {
                                     {test ? (
                                         <>
                                             <td>{test.roll} / {test.target}</td>
-                                            <td className={test.success ? styles.partySuccess : undefined}>
+                                            <td className={test.success ? styles.partySuccess : styles.partyFailure}>
                                                 {t(test.success ? 'partyCheck.success' : 'partyCheck.failure')}
                                                 {' '}({formatModifier(test.sl)} {t('partyCheck.sl')})
                                             </td>

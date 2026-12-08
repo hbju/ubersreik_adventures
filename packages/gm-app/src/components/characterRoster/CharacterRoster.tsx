@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Character, User, Location, Faction, useGameData } from '@wfrp/shared';
 import { MapToken } from '@wfrp/shared/src/types/wfrp.types';
+import { Icon } from '@wfrp/shared';
 import styles from './CharacterRoster.module.css';
 import RosterFilterBar, { CharacterTypeFilter, ViewMode } from './RosterFilterBar';
 
@@ -152,66 +153,59 @@ const CharacterRoster: React.FC<CharacterRosterProps> = ({
         const characterToken = tokens.find(t => t.characterId === character.id);
 
         return (
-            <li key={character.id} className={styles.characterItem}>
-                <span className={styles.characterName}>
-                    {character.name}
-                    {assignedUser && (
-                        <span className={styles.userBadge}>
-                            👤 {assignedUser.username}
-                        </span>
-                    )}
-                    {hasToken && (
-                        <span className={styles.tokenBadge} title="Token on map">
-                            🎯
-                        </span>
-                    )}
-                    {(character.tags && character.tags.length > 0) && (
-                        <span className={styles.tagBadges}>
-                            {character.tags.slice(0, 2).map(tag => (
-                                <span key={tag} className={styles.tagBadge}>{tag}</span>
-                            ))}
-                            {character.tags.length > 2 && (
-                                <span className={styles.tagBadge}>+{character.tags.length - 2}</span>
-                            )}
-                        </span>
-                    )}
-                </span>
-                <div className={styles.itemActions}>
-                    {(character.tags && character.tags.length > 0) && (
-                        <span className={styles.tagBadges}>
-                            {character.tags.slice(0, 2).map(tag => (
-                                <span key={tag} className={styles.tagBadge}>{tag}</span>
-                            ))}
-                            {character.tags.length > 2 && (
-                                <span className={styles.tagBadge}>+{character.tags.length - 2}</span>
-                            )}
-                        </span>
-                    )}
+            <li key={character.id} className={`${styles.characterItem} ${isOpen ? styles.isOpen : ''} ${assignedUser ? styles.isPlayer : ''}`}>
+                <div className={styles.rowMain}>
+                    <span className={styles.characterName}>
+                        {character.name}
+                        {hasToken && (
+                            <span className={styles.tokenBadge} title="Token on map">
+                                <Icon name="nav.map" size={14} />
+                            </span>
+                        )}
+                    </span>
+                    <button
+                        onClick={() => onToggleCharacterSheet(character.id)}
+                        className={isOpen ? styles.closeBtn : styles.openBtn}>
+                        {isOpen ? 'Close' : 'Open'}
+                    </button>
                 </div>
+                {(assignedUser || (character.tags && character.tags.length > 0)) && (
+                    <div className={styles.tagBadges}>
+                        {assignedUser && (
+                            <span className={styles.userBadge}>{assignedUser.username}</span>
+                        )}
+                        {(character.tags || []).slice(0, 3).map(tag => (
+                            <span key={tag} className={styles.tagBadge}>{tag}</span>
+                        ))}
+                        {(character.tags || []).length > 3 && (
+                            <span className={styles.tagBadge}>+{character.tags!.length - 3}</span>
+                        )}
+                    </div>
+                )}
                 <div className={styles.itemActions}>
                     {onPlaceToken && !hasToken && (
-                        <button 
-                            onClick={() => onPlaceToken(character.id)} 
+                        <button
+                            onClick={() => onPlaceToken(character.id)}
                             className={styles.tokenBtn}
                             title="Place token on map"
                         >
-                            🎯
+                            <Icon name="nav.map" size={22} framed />
                         </button>
                     )}
                     {onRemoveToken && hasToken && characterToken && (
-                        <button 
-                            onClick={() => onRemoveToken(characterToken.id)} 
+                        <button
+                            onClick={() => onRemoveToken(characterToken.id)}
                             className={styles.removeTokenBtn}
                             title="Remove token from map"
                         >
-                            ❌
+                            <Icon name="nav.map" size={22} framed />
                         </button>
                     )}
-                    <button onClick={() => onAddCombatant(character)} className={styles.combatBtn}>
-                        ⚔️
+                    <button onClick={() => onAddCombatant(character)} className={styles.combatBtn} title="Add to combat">
+                        <Icon name="action.attack" size={22} framed />
                     </button>
-                    <select 
-                        value={character.userId || ''} 
+                    <select
+                        value={character.userId || ''}
                         onChange={(e) => handleAssignChange(character, e)}
                         className={styles.assignSelect}
                     >
@@ -223,13 +217,9 @@ const CharacterRoster: React.FC<CharacterRosterProps> = ({
                         ))}
                     </select>
                     <button
-                        onClick={() => onToggleCharacterSheet(character.id)}
-                        className={isOpen ? styles.closeBtn : styles.openBtn}>
-                        {isOpen ? 'Close' : 'Open'}
-                    </button>
-                    <button
                         onClick={() => onDeleteCharacter(character.id)}
-                        className={styles.deleteBtn}>
+                        className={styles.deleteBtn}
+                        title="Delete character">
                         Del
                     </button>
                 </div>

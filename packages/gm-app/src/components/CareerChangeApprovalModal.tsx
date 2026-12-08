@@ -62,7 +62,7 @@ const CareerChangeApprovalModal: React.FC<CareerChangeApprovalModalProps> = ({
       <div className={styles.modal} onClick={e => e.stopPropagation()}>
         <div className={styles.header}>
           <h2>Career Change Request</h2>
-          <button className={styles.closeButton} onClick={handleCancel}>×</button>
+          <button className={`wow-close ${styles.closeButton}`} onClick={handleCancel}>×</button>
         </div>
 
         <div className={styles.content}>
