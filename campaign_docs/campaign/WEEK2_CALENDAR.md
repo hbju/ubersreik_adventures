@@ -9,9 +9,9 @@ Final week of the campaign. One anchor event per day. Everything accelerates tow
 | **Wellentag 13th (done, through S18)** | Grodni's deal accepted; powder delivered. Felix rescued; Hog Pit destroyed. Kaspar's attack on Felix stopped. Thucydion locates Kessel's Chandlery north of the Teufel; Ursula stops the proposed assault; party watches until dawn. | Mercy's bounty known; Carmello's follower unnoticed. Bram and Elsbeth dead; Mab and Oswin escaped. Three neighboring homes lost/condemned; about fifteen households displaced; four civilians dead and two missing. Idol stays inside during watch; guards hide tabards under civilian clothes. |
 | **Aubentag 14th (night, S19 endpoint)** | Silvi's 30 GC received. Council held; Cordelia's silver powder; Friedrich invites Pieter for the 15th. **Red Moon Burning played**: Tah-Ra destroyed, Shrinq, Thikad, Carmello and five men dead, one goon fled; **the Red Moon explodes c. 22:00**. Franz unconscious (1 Wound) outside; Thucydion holds *Saif al-Janub*. Kaspar, Pieter, Ludwig on 1 Wound. | Third fire in under a week: Watch on high alert, hunting a 'mad arsonist', questioning bystanders. Ottokar on the scent. Some civilian victims. Jacob gone to the Grey Mountains. |
 | **Marktag 15th (done — S20/S21)** | Franz escaped by boat (10 GC; Nacht hinted). Herald special edition (7 dead; tall elf + curved sword). Bridge House breakfast; Metalworkers' Guild shopping (26 GC left). **Engel at the Red Moon ruins**: warpstone named, coffer/talismans/vial given; PCs lied to him. **Ottokar overheard their confession**; Kaspar intimidated him; Ludwig's anonymous letter delivered. **Reikhardt beaten unconscious at the Wolf & Hobgoblin** after Kaspar's unprovoked attack; Kaspar, Thucydion, Silas at 0 Wounds (Fate burned); Ludwig mutating. **Evening (S21)**: arrested by Vielfrass's patrol, taken to the Barracks; individual interrogations (five contradictory statements; Denvater, Silvi and the Temple of Sigmar named; Skaven not mentioned); Reikhardt pays his own bail and leaves; Thucydion/Ludwig brawl, Thucydion isolated; Pfeffer's visit (confirms Rudi's shady contacts, mocks the rest); Thucydion hears the noise under the gaol. Poetry Circle + Friedrich's soirée **missed**. | Guilds petition for Pfeffer's resignation; Watch 5 GC reward; **crier announces Pfeffer's Sigmartag review before the Barracks**. Funerals at Morr's Garden (Ursula there). Engel follows false leads (dwarven powder, Ratman, residues → Cordelia). Not played: Silvi's intel, Melina's rendezvous, Ursula's deal, Pious Cup. |
-| **Backertag 16th** | Released at sunset after Kretschmer and Silvi withdrew support. Pieter left for the Tin Spur. The others went to Cordelia’s, raided the Chandlery with Ursula, and slept at the Temple. | Kaspar stole and drank the potion. Six defenders died, Geldrecht was captured and Ursula took the statuette. Pieter’s bout awaits play. |
-| **Bezahltag 17th (early afternoon)** | Ludwig’s face reached phase 2. Silas stayed with him outside town. Thucydion returned for provisions. Ursula pledged to join the expedition. Kaspar sold the mail and received Johanna’s note on the bridge. | Pieter’s morning awaits play. Kaspar proposed a sewer assault tonight. The Pious Cup and Stiegler house remain open. Wahlund’s scout and its consequences are GM prep. |
-| **Konigstag 18th - SIGMARTAG** | **K&H DETONATE THE WATCH BARRACKS** during Pfeffer's public review — unless stopped. Ludwig's eagle head complete. | Campaign climax. GM intent: Watch and Temple burn Geldrecht together; "brave watchmen" promoted for the Chandlery, Ursula congratulated (may miss the expedition). |
+| **Backertag 16th** | Released at sunset after Kretschmer and Silvi withdrew support. Pieter left for the Tin Spur. The others went to Cordelia’s, raided the Chandlery with Ursula, and slept at the Temple. | Kaspar stole and drank the potion. Six defenders died, Geldrecht was captured and Ursula took the statuette. Pieter beat Eisfange. Silvi named Pfennig. Felix beat Gunnar in front of Otto. |
+| **Bezahltag 17th (evening, S23)** | Pieter repaid Cordelia. The five reunited and deferred the Pious Cup. Around 19:00 Elsa put Silas under guard. Kaspar went to Johanna, fought Otto and survived. Johanna paid Grat. | Otto lost his left ear. The gang believes Kaspar dead. Rolf holds Silas’s message. Wahlund returned from scouting with Mårten wounded. |
+| **Konigstag 18th - SIGMARTAG** | Dawn at Wahlund’s Guild. Mårten out. **K&H DETONATE THE WATCH BARRACKS** during Pfeffer's public review — unless stopped. Ludwig's eagle head complete. | Campaign climax. GM intent: Watch and Temple burn Geldrecht together; "brave watchmen" promoted for the Chandlery, Ursula congratulated (must leave the expedition early). |
 
 ## Countdown pressure levers (use as needed)
 - Wendt/Pfeffer: each day her file grows; a PC approach WITH EVIDENCE now lands differently than in S11.
@@ -20,21 +20,21 @@ Final week of the campaign. One anchor event per day. Everything accelerates tow
 - Wahlund's debrief: happened, but Wahlund kept his true Stromfels faith hidden behind a Manann cover story — the players still lack full vocabulary (warpstone, Rasknitt's true nature) to read the map they saw.
 - Giordano's 20 GC: buys Skaven tactical lore + the Bastards' swords for the finale.
 - **New — Red Moon Burning**: Franz's mission adds urgency AND a gunpowder thread. Carmello's crew watching the PCs is a ticking clock for the 14th's surprise factor.
-- **Kaspar's deadline — 16th**: Felix rescued; Kaspar tried to kill him at the Crooked Hammer, but fellow PCs and Crosses intervened. No material immediate alliance damage. Otto's knowledge unconfirmed; Kaspar must handle his failed order before Felix's public return.
+- **Otto** saw Felix’s return and punished Kaspar on the 17th. What happens if the gang sees Kaspar alive?
 - **Fire aftermath (canonized)**: the Hog Pit and three neighboring dwellings were lost or condemned; about fifteen households are displaced; four civilians are confirmed dead and two remain missing. The Good Wife shelters survivors. Ottokar is collecting testimony, but nobody has publicly identified Kaspar as the fire-setter.
-- **Next opening (S23)**: Pieter’s bout on the 16th, then his morning on the 17th. Rejoin the others at the delivery of Johanna’s note.
-- **Allies lost (S21)**: Kretschmer (named to the Watch) and Silvi (insulted by Pieter) are both gone. Silvi may relent only if they come back humbled and Pieter fights. Giordano's 20 GC is out of reach.
-- **Reikhardt's charges**: none yet; pressed if Pieter does not fight. Trial at least a week away.
+- **Next opening (S24)**: before dawn, give Silas time to act alone under guard. Kaspar needs gear.
+- **Allies**: Kretschmer remains estranged. Silvi gave one concrete lead after Pieter fought. No wider agreement.
+- **Reikhardt** survived without revealing himself. No charges reported.
 - **Red Moon aftermath**: third fire in under a week (Heske's shop, the Hog Pit, the Red Moon). City-centre blast: heavy damage, some civilian victims; crowds and the Watch are fighting the fires. The fled Carmello goon goes to ground: long-term risk to the false death.
-- **Kaspar's deal with Silvi** (S17): dead since the S21 break. Felix reappears on the night of the 16th.
+- **Kaspar's deal with Silvi** (S17): dead since the S21 break. Felix reappeared on the night of the 16th.
 
-## Unscheduled commitments after Session 22
+## Commitments after Session 23
 
-- **Sewer expedition**: Wahlund, Anders, Mårten, Rickard and Melina reconfirmed; Gunnar already pledged. Still no agreed departure or rendezvous. Not at dawn on the 17th; Wahlund scouts alone that day. The expedition itself is planned as a dedicated dungeon-crawl session. Ursula has pledged to join. Kaspar proposed that evening to her. Confirm the rendezvous with the other allies.
-- **Temple inquiry**: Ursula revealed that Hannah and Ingrid are at the Pious Cup. The party deferred going there.
-- **Silvi's intelligence**: never delivered; off the table since the S21 break.
+- **Sewer expedition**: dawn on the 18th at the Rat Catchers’ Guild. Wahlund, Anders, Rickard, Melina and Gunnar expected. Ursula must leave for Geldrecht’s burning. Check who received the revised hour.
+- **Temple inquiry**: Ursula revealed that Hannah and Ingrid are at the Pious Cup. The party deferred going there. Pieter chose to wait until after the expedition. Decide Hannah and Ingrid’s Sigmartag moves.
+- **Silvi’s intelligence**: Pfennig and the second ledger disclosed to Pieter, passed on by Silas to Elsa. Verification pending.
 - **Ursula’s deal**: fulfilled on the 16th. The Temple provided one night’s shelter.
-- **Elsa's summons**: Ludwig and Silas, together, as soon as possible. Unanswered.
+- **Elsa**: Silas confined to the Dunkelfeucht under guard. Ludwig stayed away. Rolf’s response unresolved.
 
 ## Custody clock (S20–S21) — resolved
 
