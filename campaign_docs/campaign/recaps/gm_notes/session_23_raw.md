@@ -33,3 +33,5 @@ Kaspar, lui, est parti chez Johanna, à la demande de celle-ci. La scène s'est 
 8. Departure expected at dawn. Missing line: the session ended with Wahlund coming back up, Mårten a bit wounded, telling Thucydion they would plan the expedition before dawn and leave early in the morning.
 9. Other sheets: see the table. The −1 Corruption was given.
 10. Elsa is the least of Ludwig's problems: he might be punished later, but he does not intend to go back to the gang now that he is a mutant.
+11. Correction: the table above has Fate and Resilience inverted for Kaspar and Pieter.
+12. Ursula was contacted, like Gunnar, and told they depart at dawn. She might have to leave early to attend the public execution of Geldrecht, which is when K&H will strike.
