@@ -13,3 +13,23 @@ Les joueurs se sont ensuite regroupés aux portes des égouts de Sigmar. Là, il
 Du reste, après avoir discuté de la suite, Kaspar et Silas ont décidé d'essayer d'aller voir Elsa pour lui donner les informations que Silvi avait pu donner sur Otto et son comptable. Ludwig, ne souhaitant bien sûr pas montrer son visage, n'est pas venu. Ils se sont grimmés en mendiants pour passer incognito dans la ville, et sont allés jusqu'au Dunkelfeucht. Là, ils se sont révélés aux hommes devant l'entrepôt d'Elsa. Ceux-ci ont dit à Kaspar de se tirer avant qu'Otto ne le croise. Silas est donc monté seul. Il était déjà trop tard pour que Elsa puisse l'envoyer chez les Stiegler (les joueurs ont attendu les alentours de 19h, soit une cloche avant le rendez-vous prévu). J'ai dû donc improviser : Silas est arrivé avec des informations concrètes, sur le comptable et le registre d'Otto. Elsa a donc pris cela comme preuve de bonne foi et a dit que dès que cette information serait vérifiée, elle pourrait laisser Silas en paix. En attendant, celui-ci resterait au Dunkelfeucht afin de s'occuper de ses tâches auprès du gang, qu'il avait bien trop laissées de côté ces derniers temps. Silas est donc actuellement assigné à résidence avec un homme de main d'Elsa qui lui est assigné pour le surveiller. Il a réussi à glisser un mot à Rolf demandant à alerter ses compagnons ; reste à celui-ci de le faire parvenir s'il le peut - et le veut. 
 
 Kaspar, lui, est parti chez Johanna, à la demande de celle-ci. La scène s'est jouée à peu près comme prévu, Kaspar ne se doutant de rien jusqu'à ce qu'il entre dans le salon où Otto l'attendait. Il s'est fait retirer son armure et ses armes par les hommes de celui-ci, et a été immobilisé. Au moment de se faire écraser la main, le joueur a essayé de retirer sa main au dernier moment, malgré les hommes qui le tenaient : il a réussi à se libérer et à se jeter sur Otto. Usant d'intimidation, et d'un point de résilience, il a convaincu le reste des hommes de Otto de leur laisser un un-contre-un. Mais cela n'a pas été suffisant : si Otto était à peine plus fort que Kaspar, et qu'en temps normal celui-ci aurait eu une vraie chance face à son ancien patron, cette fois-ci, nu et désarmé, il n'avait aucune chance. Il a utilisé son deuxième et dernier point de résilience pour infliger un critique à Otto (déchirement oriculaire, ce qui a fait perdre à Otto son oreille gauche), mais cela n'a clairement pas été suffisant. Kaspar a été laissé pour mort, perdant un point de destin. Aux portes de Morr, alors qu'il basculait entre conscience et inconscience, Johanna l'a amené chez Theodosia Grat afin de le sortir de son état critique.  
+
+| PJ | Point Blessure | Destin | Résilience | Corruption | Argent |
+| Ludwig | 10/10 | 2 | 0 | 2/6 | 3/- |
+| Silas | 12/13 | 2 | 2 | 8/7 | 0 |
+| Kaspar | 9/15 | 0 | 2 | 7/7 | 9/- |
+| Pieter | 6/28 | 0 | 3 | 12/8 | 0 |
+| Thucydion | 23/23 | 0 | 1 | 6/9 | 1/- |
+
+## GM answers (post-session Q&A)
+
+1. Points: see the table above.
+2. Pieter's sheet: see the table. He took a good lot of Corruption and passed the Endurance test every time.
+3. Reikhardt is just beaten, though he took quite a beating. Not revealed as Eisfange yet. The fight ends the threat of charges.
+4. Silvi's information was a one-off thank-you. The bookkeeper is Kurt Pfennig. Undecided: a final gesture from Silvi, such as paying the Bastards of the Reik — but that would somewhat reward the players for not going after Hannah's head.
+5. Kaspar lost his armour and weapons in the beating. *Saif al-Janub* was not with him (not asked beforehand; otherwise too punishing). To clear up at the start of next session.
+6. Johanna feels a lot of guilt towards Kaspar. She will not show herself yet and hides in her mansion. When Kaspar wakes, Grat explains that his treatment was paid by the woman who brought him. Grat treats him honestly — no new plot.
+7. End of session: Ludwig in the sewers beneath the Rat Catchers' Guild; Thucydion and Pieter in the Guild (given a bed). They do not know the fate of their friends.
+8. Departure expected at dawn. Missing line: the session ended with Wahlund coming back up, Mårten a bit wounded, telling Thucydion they would plan the expedition before dawn and leave early in the morning.
+9. Other sheets: see the table. The −1 Corruption was given.
+10. Elsa is the least of Ludwig's problems: he might be punished later, but he does not intend to go back to the gang now that he is a mutant.
