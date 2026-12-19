@@ -17,8 +17,8 @@ Kaspar, lui, est parti chez Johanna, à la demande de celle-ci. La scène s'est 
 | PJ | Point Blessure | Destin | Résilience | Corruption | Argent |
 | Ludwig | 10/10 | 2 | 0 | 2/6 | 3/- |
 | Silas | 12/13 | 2 | 2 | 8/7 | 0 |
-| Kaspar | 9/15 | 0 | 2 | 7/7 | 9/- |
-| Pieter | 6/28 | 0 | 3 | 12/8 | 9GC 10/- |
+| Kaspar | 9/15 | 1 | 0 | 7/7 | 9/- |
+| Pieter | 6/28 | 3 | 0 | 12/8 | 9GC 10/- |
 | Thucydion | 23/23 | 0 | 1 | 6/9 | 1/- |
 
 ## GM answers (post-session Q&A)
